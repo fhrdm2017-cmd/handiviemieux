@@ -66,14 +66,9 @@ body.mode-dys {
 --word-spacing: 0.16em;
 }
 * { box-sizing: border-box; }
-html {
-margin: 0;
-padding: 0;
-scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 body {
 margin: 0;
-padding: 0;
 min-height: 100vh;
 background: var(--bg-page);
 background-color: var(--bg-solid);
@@ -183,7 +178,7 @@ min-height: 42px;
 padding: 7px 13px;
 font-size: 0.88em;
 }
-.shell { max-width: 1160px; margin: 0 auto; padding: 18px 14px 120px; }
+.shell { max-width: 1160px; margin: 0 auto; padding: 18px 14px 110px; }
 .hero-banner {
 background: var(--surface);
 border: 1.5px solid var(--border);
@@ -244,7 +239,7 @@ display: grid;
 grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
 gap: 8px;
 margin-bottom: 18px;
-scroll-margin-top: 84px;
+scroll-margin-top: 82px;
 }
 .module-tab {
 background: var(--surface);
@@ -266,22 +261,15 @@ border: 1.5px solid var(--border);
 border-radius: var(--radius-xl);
 padding: 22px;
 box-shadow: var(--shadow-lg);
-scroll-margin-top: 84px;
+scroll-margin-top: 82px;
 }
 .module-panel.active {
 display: block;
-animation: panelSlideIn 0.34s ease;
+animation: panelGlisse 0.3s ease;
 }
-@keyframes panelSlideIn {
-0% { opacity: 0.4; transform: translateY(14px); }
-100% { opacity: 1; transform: translateY(0); }
-}
-.slide-focus-ring {
-animation: focusPulse 0.65s ease;
-}
-@keyframes focusPulse {
-0% { box-shadow: 0 0 0 0 rgba(30, 58, 138, 0.4); }
-100% { box-shadow: 0 0 0 10px rgba(30, 58, 138, 0); }
+@keyframes panelGlisse {
+from { opacity: 0.35; transform: translateY(12px); }
+to { opacity: 1; transform: translateY(0); }
 }
 .panel-title { margin: 0 0 6px; font-size: 1.35em; font-weight: 800; }
 .panel-sub { margin: 0 0 16px; color: var(--muted); }
@@ -297,7 +285,7 @@ border: 1.5px solid var(--border-strong);
 border-radius: var(--radius-lg);
 padding: 16px;
 margin-bottom: 14px;
-scroll-margin-top: 84px;
+scroll-margin-top: 82px;
 }
 .stage-text { font-size: 1.35em; font-weight: 800; min-height: 42px; margin-bottom: 12px; }
 .row-flex { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
@@ -334,7 +322,7 @@ border-radius: var(--radius-xl);
 padding: 22px;
 text-align: center;
 margin-bottom: 16px;
-scroll-margin-top: 84px;
+scroll-margin-top: 82px;
 }
 .box-card {
 background: var(--surface-2);
@@ -342,7 +330,7 @@ border: 1.5px solid var(--border);
 border-radius: var(--radius-lg);
 padding: 16px;
 margin-bottom: 14px;
-scroll-margin-top: 84px;
+scroll-margin-top: 82px;
 }
 .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
 .item-strip {
@@ -375,7 +363,7 @@ padding: 12px;
 transition: transform 3.8s ease-in-out;
 }
 body.mode-contrast .orb-breath { color: #000000; }
-.simon-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 420px; margin: 14px auto; scroll-margin-top: 84px; }
+.simon-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 420px; margin: 14px auto; scroll-margin-top: 82px; }
 .simon-pad {
 min-height: 92px;
 border-radius: var(--radius-lg);
@@ -409,7 +397,7 @@ border-radius: var(--radius-lg);
 padding: 14px;
 margin-top: 14px;
 color: var(--text);
-scroll-margin-top: 84px;
+scroll-margin-top: 82px;
 }
 .modal-overlay {
 position: fixed;
@@ -530,7 +518,7 @@ display: grid;
 grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
 gap: 20px;
 align-items: center;
-scroll-margin-top: 84px;
+scroll-margin-top: 82px;
 }
 .coach-arena.rest-mode {
 background: linear-gradient(180deg, #064e3b 0%, #0f172a 100%);
@@ -597,7 +585,7 @@ text-align: center;
 margin-bottom: 14px;
 display: none;
 animation: popIn 0.35s ease;
-scroll-margin-top: 84px;
+scroll-margin-top: 82px;
 }
 .sport-celebration.show { display: block; }
 @keyframes popIn { 0% { transform: scale(0.92); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
@@ -760,7 +748,7 @@ border: 1.5px solid #38bdf8;
 <button type="button" class="btn-soft" id="btnClearFalc">Effacer</button>
 </div>
 <div id="falcStats" style="font-size:0.9em;color:var(--muted);margin-bottom:8px;">Mots : 0</div>
-<div id="falcOutput" style="font-size:1.2em;font-weight:700;padding:12px;background:var(--surface);border-radius:10px;border:1px solid var(--border);scroll-margin-top:84px;"></div>
+<div id="falcOutput" style="font-size:1.2em;font-weight:700;padding:12px;background:var(--surface);border-radius:10px;border:1px solid var(--border);scroll-margin-top:82px;"></div>
 </div>
 <div class="box-card">
 <h3 style="margin-top:0;">Numéros d'urgence accessibles</h3>
@@ -1477,25 +1465,16 @@ return { '&': '&', '<': '<', '>': '>', '"': '"', "'": ''' }[m];
 function sanitizeTel(tel) {
 return String(tel || '').replace(/[^0-9+*#]/g, '') || '114';
 }
-​/* === GLISSEMENT AUTOMATIQUE FLUIDE === */
-function slideToElement(target, extraOffset, highlight) {
-const el = typeof target === 'string' ? document.getElementById(target) : target;
+​/* === GLISSEMENT AUTOMATIQUE SIMPLE ET FIABLE === */
+function glisserVers(idOuElement, decalageSup) {
+const el = typeof idOuElement === 'string' ? document.getElementById(idOuElement) : idOuElement;
 if (!el) return;
-​if (highlight !== false) {
-el.classList.remove('slide-focus-ring');
-void el.offsetWidth;
-el.classList.add('slide-focus-ring');
-}
-​const header = document.querySelector('.topbar');
-const headerH = header ? header.getBoundingClientRect().height : 62;
-const offset = headerH + 14 + (extraOffset || 0);
+const header = document.querySelector('.topbar');
+const hHeader = header ? header.offsetHeight : 60;
+const topActuel = window.scrollY || window.pageYOffset || 0;
 const rect = el.getBoundingClientRect();
-const currentY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
-const targetY = Math.max(0, currentY + rect.top - offset);
-​window.scrollTo({
-top: targetY,
-behavior: 'smooth'
-});
+const cibleY = Math.max(0, topActuel + rect.top - hHeader - 14 + (decalageSup || 0));
+window.scrollTo({ top: cibleY, behavior: 'smooth' });
 }
 ​function showToast(msg) {
 const t = document.getElementById('toastMsg');
@@ -1556,20 +1535,20 @@ window.speechSynthesis.speak(u);
 }
 showToast(text);
 }
-function openTab(key, shouldSlide) {
+function openTab(key, autoGlisser) {
 document.querySelectorAll('.module-tab').forEach(function (b) {
 b.classList.toggle('active', b.dataset.tab === key);
 });
-let activePanel = null;
+let panneauActif = null;
 document.querySelectorAll('.module-panel').forEach(function (p) {
-const isMatch = p.id === 'panel-' + key;
-p.classList.toggle('active', isMatch);
-if (isMatch) activePanel = p;
+const actif = p.id === 'panel-' + key;
+p.classList.toggle('active', actif);
+if (actif) panneauActif = p;
 });
-if (shouldSlide !== false && activePanel) {
+if (autoGlisser !== false && panneauActif) {
 setTimeout(function () {
-slideToElement(activePanel);
-}, 20);
+glisserVers(panneauActif);
+}, 30);
 }
 }
 ​function renderCaa() {
@@ -1583,7 +1562,7 @@ b.className = 'caa-tile';
 b.innerHTML = '<span style="font-weight:800;color:var(--primary);">#' + escapeHtml(c.e) + '</span><span>' + escapeHtml(c.t) + '</span>';
 b.addEventListener('click', function () {
 speak(c.t, true);
-slideToElement('phraseStageBox');
+glisserVers('phraseStageBox');
 });
 wrap.appendChild(b);
 });
@@ -1715,7 +1694,7 @@ async function runPlaceSearch(queryOverride) {
 const q = (queryOverride || document.getElementById('gpsSearchInput').value || '').trim();
 const box = document.getElementById('gpsResultsBox');
 const mapLink = document.getElementById('gpsMapLink');
-slideToElement(box);
+glisserVers(box);
 if (!q) { box.textContent = 'Saisissez un endroit à rechercher (ex. : pharmacie, hôpital, parking, mairie).'; return; }
 if (!navigator.onLine) {
 box.innerHTML = '<span style="color:var(--danger);font-weight:700;">Hors ligne.</span> Activez le Wi-Fi ou les données mobiles pour rechercher des endroits.';
@@ -1828,7 +1807,7 @@ document.getElementById('btnSimonStart').addEventListener('click', function () {
 clearSimonTimers();
 simonSeq = [];
 nextSimonRound();
-slideToElement('simonBoard');
+glisserVers('simonBoard');
 });
 document.getElementById('btnSimonReplay').addEventListener('click', function () {
 if (!simonSeq.length) { showToast('Appuyez d’abord sur Démarrer'); return; }
@@ -2350,9 +2329,9 @@ store.scanIdx = 0;
 store.scanId = setInterval(function () {
 targets.forEach(function (el) { el.classList.remove('scan-active'); });
 if (targets.length) {
-const curTarget = targets[store.scanIdx % targets.length];
-curTarget.classList.add('scan-active');
-slideToElement(curTarget, 40, false);
+const cible = targets[store.scanIdx % targets.length];
+cible.classList.add('scan-active');
+glisserVers(cible, 30);
 store.scanIdx++;
 }
 }, 1500);
@@ -2401,7 +2380,7 @@ store.fontSize = 18;
 }
 document.body.style.fontSize = store.fontSize + 'px';
 showToast('Profil appliqué');
-slideToElement('moduleNav');
+glisserVers('moduleNav');
 });
 });
 ​document.getElementById('btnSpeakNow').addEventListener('click', function () { speak(document.getElementById('phraseDisplay').textContent, true); });
@@ -2412,7 +2391,7 @@ const inp = document.getElementById('customInput');
 if (!inp.value.trim()) return;
 speak(inp.value.trim(), true);
 inp.value = '';
-slideToElement('phraseStageBox');
+glisserVers('phraseStageBox');
 });
 document.getElementById('btnFullscreenText').addEventListener('click', function () {
 document.getElementById('fullModalContent').textContent = document.getElementById('phraseDisplay').textContent || LANGS[store.lang].defaultMsg;
@@ -2428,12 +2407,12 @@ rec.lang = LANGS[store.lang].voice;
 rec.onresult = function (ev) { document.getElementById('phraseDisplay').textContent = ev.results[0][0].transcript; };
 rec.start();
 showToast('Écoute active...');
-slideToElement('phraseStageBox');
+glisserVers('phraseStageBox');
 } catch (_) { showToast('Micro indisponible'); }
 });
 ​document.getElementById('prioPresetSelect').addEventListener('change', function (e) {
 document.getElementById('prioCardBody').textContent = e.target.value;
-slideToElement('priorityCardBox');
+glisserVers('priorityCardBox');
 });
 document.getElementById('btnTriggerSignal').addEventListener('click', function () { flashScreen(); speak(document.getElementById('prioCardBody').textContent); });
 document.getElementById('btnQuickAlarm').addEventListener('click', function () { flashScreen(); showToast('Signal visuel déclenché'); });
@@ -2471,7 +2450,7 @@ return w.replace(/([aeiouyàâéèêëîïôùûü])([^aeiouyàâéèêëîïô�
 }).join(' ');
 document.getElementById('falcOutput').textContent = syll;
 speak(raw);
-slideToElement('falcOutput');
+glisserVers('falcOutput');
 });
 document.getElementById('btnReadFalcOnly').addEventListener('click', function () {
 const raw = document.getElementById('falcInput').value.trim();
@@ -2479,7 +2458,7 @@ if (!raw) return;
 updateFalcStats(raw);
 document.getElementById('falcOutput').textContent = raw;
 speak(raw);
-slideToElement('falcOutput');
+glisserVers('falcOutput');
 });
 document.getElementById('btnClearFalc').addEventListener('click', function () {
 document.getElementById('falcInput').value = '';
@@ -2556,12 +2535,12 @@ refreshConnectionUI();
 const info = readConnectionInfo();
 document.getElementById('gpsResultsBox').innerHTML = '<strong>' + escapeHtml(info.text) + '</strong>';
 showToast(info.text);
-slideToElement('gpsResultsBox');
+glisserVers('gpsResultsBox');
 });
 document.getElementById('btnGpsHere').addEventListener('click', async function () {
 const box = document.getElementById('gpsResultsBox');
 box.textContent = 'Recherche de votre position GPS...';
-slideToElement(box);
+glisserVers(box);
 try {
 const c = await requestGpsPromise();
 document.getElementById('gpsMapLink').href = 'https://www.google.com/maps/search/?api=1&query=' + c.lat + ',' + c.lon;
@@ -2605,7 +2584,7 @@ needs: document.getElementById('iceNeeds').value.trim()
 safeSet('hv5_ice', store.ice);
 renderIce();
 showToast('Fiche ICE enregistrée');
-slideToElement('icePreviewBox');
+glisserVers('icePreviewBox');
 });
 ​document.getElementById('btnOpenSub').addEventListener('click', function () { document.getElementById('subModal').classList.add('open'); });
 document.getElementById('btnCloseSub').addEventListener('click', function () { document.getElementById('subModal').classList.remove('open'); });
@@ -2852,7 +2831,7 @@ if (sportState.day > days) sportState.day = days;
 saveSportState();
 renderSportUI();
 showToast('Défi ' + days + ' jours sélectionné');
-slideToElement('coachArenaBox');
+glisserVers('coachArenaBox');
 });
 chalGrid.appendChild(b);
 });
@@ -2940,7 +2919,7 @@ sportState.currentSet = 1;
 sportState.exIdx = idx;
 renderSportUI();
 speak('Exercice sélectionné : ' + item.name + '. ' + item.desc);
-slideToElement('coachArenaBox');
+glisserVers('coachArenaBox');
 });
 right.appendChild(btnChoose);
 row.append(left, right);
@@ -2960,7 +2939,7 @@ sportState.isWarmup = false;
 saveSportState();
 renderSportUI();
 speak('Programme adapté sélectionné : ' + SPORT_PROGRAMS[sportState.handicap].label);
-slideToElement('coachArenaBox');
+glisserVers('coachArenaBox');
 });
 });
 ​document.querySelectorAll('.sport-pace-btn').forEach(function (btn) {
@@ -2969,7 +2948,7 @@ stopSportTimer();
 sportState.pace = Number(btn.dataset.pace) || 1;
 renderSportUI();
 showToast('Rythme coach : ' + btn.textContent);
-slideToElement('coachArenaBox');
+glisserVers('coachArenaBox');
 });
 });
 ​document.getElementById('btnSportWarmup').addEventListener('click', function () {
@@ -2980,7 +2959,7 @@ sportState.isRestPhase = false;
 sportState.currentSet = 1;
 renderSportUI();
 speak('Échauffement express prêt. Appuyez sur Démarrer pour 30 secondes de mobilité douce.');
-slideToElement('coachArenaBox');
+glisserVers('coachArenaBox');
 });
 ​document.getElementById('btnSportDayPrev').addEventListener('click', function () {
 if (sportState.day > 1) {
@@ -3052,7 +3031,7 @@ flashScreen();
 document.getElementById('sportCelebTitle').textContent = 'Félicitations ! Exercice terminé !';
 document.getElementById('sportCelebMsg').textContent = 'Bravo ! Vous avez complété toutes les séries de « ' + ex.name + ' » (Jour ' + sportState.day + ').';
 celebBox.classList.add('show');
-slideToElement(celebBox);
+glisserVers(celebBox);
 speak('Félicitations ! Exercice terminé ! Bravo pour votre régularité.');
 }
 ​document.getElementById('btnSportSkipPhase').addEventListener('click', function () {
@@ -3087,7 +3066,7 @@ const prog = SPORT_PROGRAMS[sportState.handicap];
 const ex = prog.exercises[sportState.exIdx] || prog.exercises[0];
 const sets = getProgressiveSets(ex.sets);
 document.getElementById('sportCelebrationBox').classList.remove('show');
-slideToElement('coachArenaBox');
+glisserVers('coachArenaBox');
 if (sportState.timeLeft <= 0) {
 sportState.totalTime = sportState.isRestPhase ? 10 : getProgressiveDuration(ex.baseSec);
 sportState.timeLeft = sportState.totalTime;
@@ -3165,7 +3144,7 @@ const prog = SPORT_PROGRAMS[sportState.handicap];
 document.getElementById('sportCelebrationBox').classList.remove('show');
 sportState.currentSet = 1;
 sportState.isRestPhase = false;
-slideToElement('coachArenaBox');
+glisserVers('coachArenaBox');
 if (sportState.exIdx < prog.exercises.length - 1) {
 sportState.exIdx++;
 renderSportUI();
