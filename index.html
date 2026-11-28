@@ -66,10 +66,17 @@ body.mode-dys {
 --word-spacing: 0.16em;
 }
 * { box-sizing: border-box; }
-html, body {
+html {
 margin: 0;
-min-height: 100%;
-overflow-y: auto;
+padding: 0;
+height: auto;
+overflow-y: scroll;
+}
+body {
+margin: 0;
+padding: 0;
+min-height: 100vh;
+height: auto;
 background: var(--bg-page);
 background-color: var(--bg-solid);
 color: var(--text);
@@ -1467,7 +1474,7 @@ return { '&': '&', '<': '<', '>': '>', '"': '"', "'": ''' }[m];
 function sanitizeTel(tel) {
 return String(tel || '').replace(/[^0-9+*#]/g, '') || '114';
 }
-​/* === MOTEUR DE GLISSEMENT AUTOMATIQUE UNIVERSEL (JS ANIMATION + MULTI-CONTENEURS) === */
+​/* === MOTEUR DE GLISSEMENT AUTOMATIQUE === */
 let activeScrollAnim = null;
 ​function getScrollableAncestors(el) {
 const list = [];
@@ -1489,7 +1496,6 @@ const startTime = performance.now();
 function step(now) {
 const elapsed = now - startTime;
 const progress = Math.min(1, elapsed / durationMs);
-// Courbe douce easeOutCubic
 const ease = 1 - Math.pow(1 - progress, 3);
 setter(startVal + delta * ease);
 if (progress < 1) {
@@ -1544,11 +1550,9 @@ targetY,
 380
 );
 }
-​// Déclencheur global sur les boutons interactifs (filet de sécurité pour tout clic)
-document.addEventListener('click', function (e) {
+​document.addEventListener('click', function (e) {
 const btn = e.target.closest('button');
 if (!btn) return;
-// On laisse les gestionnaires spécifiques s'exécuter en premier, puis on glisse vers la cible logique si rien n'a glissé
 setTimeout(function () {
 if (btn.classList.contains('module-tab')) {
 slideToElement('panel-' + btn.dataset.tab);
@@ -1565,7 +1569,6 @@ slideToElement(btn.id === 'btnTopIce' ? 'panel-ice' : 'icePreviewBox');
 } else if (btn.classList.contains('profile-pill')) {
 slideToElement(document.querySelector('.module-nav'));
 } else {
-// Pour tout autre bouton dans une carte ou un module, recentrer doucement la carte si elle est partiellement masquée
 const card = btn.closest('.box-card, .stage-box, .priority-card, .coach-arena');
 if (card) {
 const r = card.getBoundingClientRect();
