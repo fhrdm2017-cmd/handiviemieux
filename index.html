@@ -69,14 +69,12 @@ body.mode-dys {
 html {
 margin: 0;
 padding: 0;
-height: auto;
-overflow-y: scroll;
+scroll-behavior: smooth;
 }
 body {
 margin: 0;
 padding: 0;
 min-height: 100vh;
-height: auto;
 background: var(--bg-page);
 background-color: var(--bg-solid);
 color: var(--text);
@@ -246,6 +244,7 @@ display: grid;
 grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
 gap: 8px;
 margin-bottom: 18px;
+scroll-margin-top: 84px;
 }
 .module-tab {
 background: var(--surface);
@@ -271,18 +270,18 @@ scroll-margin-top: 84px;
 }
 .module-panel.active {
 display: block;
-animation: panelSlideIn 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+animation: panelSlideIn 0.34s ease;
 }
 @keyframes panelSlideIn {
-0% { opacity: 0.3; transform: translateY(18px); }
+0% { opacity: 0.4; transform: translateY(14px); }
 100% { opacity: 1; transform: translateY(0); }
 }
 .slide-focus-ring {
-animation: focusPulse 0.7s ease;
+animation: focusPulse 0.65s ease;
 }
 @keyframes focusPulse {
-0% { box-shadow: 0 0 0 0 rgba(30, 58, 138, 0.45); }
-100% { box-shadow: 0 0 0 12px rgba(30, 58, 138, 0); }
+0% { box-shadow: 0 0 0 0 rgba(30, 58, 138, 0.4); }
+100% { box-shadow: 0 0 0 10px rgba(30, 58, 138, 0); }
 }
 .panel-title { margin: 0 0 6px; font-size: 1.35em; font-weight: 800; }
 .panel-sub { margin: 0 0 16px; color: var(--muted); }
@@ -298,6 +297,7 @@ border: 1.5px solid var(--border-strong);
 border-radius: var(--radius-lg);
 padding: 16px;
 margin-bottom: 14px;
+scroll-margin-top: 84px;
 }
 .stage-text { font-size: 1.35em; font-weight: 800; min-height: 42px; margin-bottom: 12px; }
 .row-flex { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
@@ -334,6 +334,7 @@ border-radius: var(--radius-xl);
 padding: 22px;
 text-align: center;
 margin-bottom: 16px;
+scroll-margin-top: 84px;
 }
 .box-card {
 background: var(--surface-2);
@@ -374,7 +375,7 @@ padding: 12px;
 transition: transform 3.8s ease-in-out;
 }
 body.mode-contrast .orb-breath { color: #000000; }
-.simon-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 420px; margin: 14px auto; }
+.simon-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 420px; margin: 14px auto; scroll-margin-top: 84px; }
 .simon-pad {
 min-height: 92px;
 border-radius: var(--radius-lg);
@@ -408,6 +409,7 @@ border-radius: var(--radius-lg);
 padding: 14px;
 margin-top: 14px;
 color: var(--text);
+scroll-margin-top: 84px;
 }
 .modal-overlay {
 position: fixed;
@@ -595,6 +597,7 @@ text-align: center;
 margin-bottom: 14px;
 display: none;
 animation: popIn 0.35s ease;
+scroll-margin-top: 84px;
 }
 .sport-celebration.show { display: block; }
 @keyframes popIn { 0% { transform: scale(0.92); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
@@ -661,7 +664,7 @@ border: 1.5px solid #38bdf8;
 <button type="button" class="profile-pill" data-prof="cognitive">Cognitif / DYS</button>
 <button type="button" class="profile-pill" data-prof="reset">Standard</button>
 </div>
-​<nav class="module-nav" aria-label="Navigation principale">
+​<nav class="module-nav" id="moduleNav" aria-label="Navigation principale">
 <button type="button" class="module-tab active" data-tab="speak" id="navSpeak"><span>Parler & Écouter</span></button>
 <button type="button" class="module-tab" data-tab="priority" id="navPriority"><span>Pass Prioritaire</span></button>
 <button type="button" class="module-tab" data-tab="health" id="navHealth"><span>Pilulier & Jour</span></button>
@@ -677,7 +680,7 @@ border: 1.5px solid #38bdf8;
 <section class="module-panel active" id="panel-speak">
 <h2 class="panel-title" id="speakHead">Communication Parlée, Pictogrammes & Sous-titres</h2>
 <p class="panel-sub" id="speakLead">Construisez une phrase avec les cartes, faites-la lire à voix haute ou transcrivez la voix de votre interlocuteur.</p>
-<div class="stage-box">
+<div class="stage-box" id="phraseStageBox">
 <div class="stage-text" id="phraseDisplay" aria-live="polite">Bonjour, j'ai besoin d'aide s'il vous plaît.</div>
 <div class="row-flex" style="margin-bottom:0;">
 <button type="button" class="btn-blue" id="btnSpeakNow">Parler</button>
@@ -702,7 +705,7 @@ border: 1.5px solid #38bdf8;
 <section class="module-panel" id="panel-priority">
 <h2 class="panel-title" id="prioHead">Pass Prioritaire Visuel & Sonore (File d'attente / Caisse)</h2>
 <p class="panel-sub" id="prioLead">Signalez votre priorité ou votre besoin d'aménagement sans avoir à vous justifier oralement.</p>
-<div class="priority-card">
+<div class="priority-card" id="priorityCardBox">
 <span class="pill-tag tag-warn" style="margin-bottom:8px;">CARTE MOBILITÉ INCLUSION / PRIORITÉ</span>
 <h3 id="prioCardTitle" style="margin:6px 0 10px;font-size:1.5em;">Accès Prioritaire Demandé</h3>
 <p id="prioCardBody" style="margin:0 0 16px;">Je suis titulaire d'une carte de priorité / mobilité inclusion. Merci de me faciliter le passage ou de m'accorder un accueil adapté.</p>
@@ -757,7 +760,7 @@ border: 1.5px solid #38bdf8;
 <button type="button" class="btn-soft" id="btnClearFalc">Effacer</button>
 </div>
 <div id="falcStats" style="font-size:0.9em;color:var(--muted);margin-bottom:8px;">Mots : 0</div>
-<div id="falcOutput" style="font-size:1.2em;font-weight:700;padding:12px;background:var(--surface);border-radius:10px;border:1px solid var(--border);"></div>
+<div id="falcOutput" style="font-size:1.2em;font-weight:700;padding:12px;background:var(--surface);border-radius:10px;border:1px solid var(--border);scroll-margin-top:84px;"></div>
 </div>
 <div class="box-card">
 <h3 style="margin-top:0;">Numéros d'urgence accessibles</h3>
@@ -802,7 +805,7 @@ border: 1.5px solid #38bdf8;
 <div class="box-card" style="text-align:center;">
 <h3 style="margin-top:0;">1. Mémoire Visuelle & Sonore</h3>
 <p id="simonStatus" style="color:var(--muted);margin:0 0 8px;">Appuyez sur Démarrer pour observer la suite.</p>
-<div class="simon-grid">
+<div class="simon-grid" id="simonBoard">
 <button type="button" class="simon-pad" data-pad="0">1 • Nord</button>
 <button type="button" class="simon-pad" data-pad="1">2 • Est</button>
 <button type="button" class="simon-pad" data-pad="2">3 • Ouest</button>
@@ -870,7 +873,7 @@ border: 1.5px solid #38bdf8;
 </div>
 </div>
 </section>
-​<!-- MODULE 7: SPORT, FITNESS & SANTÉ ADAPTÉ (VERSION ENRICHIE) -->
+​<!-- MODULE 7: SPORT, FITNESS & SANTÉ ADAPTÉ -->
 <section class="module-panel" id="panel-sport">
 <div class="sport-hero">
 <div class="row-flex" style="justify-content:space-between;margin-bottom:6px;">
@@ -1474,45 +1477,10 @@ return { '&': '&', '<': '<', '>': '>', '"': '"', "'": ''' }[m];
 function sanitizeTel(tel) {
 return String(tel || '').replace(/[^0-9+*#]/g, '') || '114';
 }
-​/* === MOTEUR DE GLISSEMENT AUTOMATIQUE === */
-let activeScrollAnim = null;
-​function getScrollableAncestors(el) {
-const list = [];
-let p = el ? el.parentElement : null;
-while (p && p !== document.body && p !== document.documentElement) {
-const st = window.getComputedStyle(p);
-if ((st.overflowY === 'auto' || st.overflowY === 'scroll') && p.scrollHeight > p.clientHeight + 4) {
-list.push(p);
-}
-p = p.parentElement;
-}
-return list;
-}
-​function animateScrollValue(getter, setter, targetVal, durationMs) {
-const startVal = getter();
-const delta = targetVal - startVal;
-if (Math.abs(delta) < 3) return;
-const startTime = performance.now();
-function step(now) {
-const elapsed = now - startTime;
-const progress = Math.min(1, elapsed / durationMs);
-const ease = 1 - Math.pow(1 - progress, 3);
-setter(startVal + delta * ease);
-if (progress < 1) {
-activeScrollAnim = requestAnimationFrame(step);
-} else {
-activeScrollAnim = null;
-}
-}
-activeScrollAnim = requestAnimationFrame(step);
-}
-​function slideToElement(target, extraOffset, highlight) {
+​/* === GLISSEMENT AUTOMATIQUE FLUIDE === */
+function slideToElement(target, extraOffset, highlight) {
 const el = typeof target === 'string' ? document.getElementById(target) : target;
 if (!el) return;
-​if (activeScrollAnim) {
-cancelAnimationFrame(activeScrollAnim);
-activeScrollAnim = null;
-}
 ​if (highlight !== false) {
 el.classList.remove('slide-focus-ring');
 void el.offsetWidth;
@@ -1521,66 +1489,14 @@ el.classList.add('slide-focus-ring');
 ​const header = document.querySelector('.topbar');
 const headerH = header ? header.getBoundingClientRect().height : 62;
 const offset = headerH + 14 + (extraOffset || 0);
-​const ancestors = getScrollableAncestors(el);
-if (ancestors.length > 0) {
-const container = ancestors[0];
-const cRect = container.getBoundingClientRect();
-const eRect = el.getBoundingClientRect();
-const targetTop = container.scrollTop + (eRect.top - cRect.top) - 16;
-animateScrollValue(
-function () { return container.scrollTop; },
-function (v) { container.scrollTop = v; },
-Math.max(0, targetTop),
-380
-);
-return;
+const rect = el.getBoundingClientRect();
+const currentY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+const targetY = Math.max(0, currentY + rect.top - offset);
+​window.scrollTo({
+top: targetY,
+behavior: 'smooth'
+});
 }
-​const rect = el.getBoundingClientRect();
-const currentY = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
-const maxScroll = Math.max(0, Math.max(document.body.scrollHeight, document.documentElement.scrollHeight) - window.innerHeight);
-const targetY = Math.min(maxScroll, Math.max(0, currentY + rect.top - offset));
-​animateScrollValue(
-function () { return window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0; },
-function (v) {
-window.scrollTo(0, v);
-document.documentElement.scrollTop = v;
-document.body.scrollTop = v;
-},
-targetY,
-380
-);
-}
-​document.addEventListener('click', function (e) {
-const btn = e.target.closest('button');
-if (!btn) return;
-setTimeout(function () {
-if (btn.classList.contains('module-tab')) {
-slideToElement('panel-' + btn.dataset.tab);
-} else if (btn.classList.contains('caa-tile') || btn.id === 'btnAddSpeak' || btn.id === 'btnLiveCaptions') {
-slideToElement('phraseDisplay');
-} else if (btn.classList.contains('sport-h-card') || btn.classList.contains('sport-chal-btn') || btn.classList.contains('sport-pace-btn') || btn.id === 'btnSportWarmup' || btn.id === 'btnSportStart') {
-slideToElement('coachArenaBox');
-} else if (btn.classList.contains('gps-quick') || btn.id === 'btnDoGpsSearch' || btn.id === 'btnGpsHere' || btn.id === 'btnCheckConn') {
-slideToElement('gpsResultsBox');
-} else if (btn.id === 'btnProcessFalc' || btn.id === 'btnReadFalcOnly') {
-slideToElement('falcOutput');
-} else if (btn.id === 'btnSaveIce' || btn.id === 'btnTopIce') {
-slideToElement(btn.id === 'btnTopIce' ? 'panel-ice' : 'icePreviewBox');
-} else if (btn.classList.contains('profile-pill')) {
-slideToElement(document.querySelector('.module-nav'));
-} else {
-const card = btn.closest('.box-card, .stage-box, .priority-card, .coach-arena');
-if (card) {
-const r = card.getBoundingClientRect();
-const header = document.querySelector('.topbar');
-const minTop = (header ? header.getBoundingClientRect().height : 62) + 8;
-if (r.top < minTop || r.bottom > window.innerHeight - 10) {
-slideToElement(card, 0, false);
-}
-}
-}
-}, 30);
-}, true);
 ​function showToast(msg) {
 const t = document.getElementById('toastMsg');
 const log = document.getElementById('uiActivityLog');
@@ -1651,9 +1567,9 @@ p.classList.toggle('active', isMatch);
 if (isMatch) activePanel = p;
 });
 if (shouldSlide !== false && activePanel) {
-requestAnimationFrame(function () {
+setTimeout(function () {
 slideToElement(activePanel);
-});
+}, 20);
 }
 }
 ​function renderCaa() {
@@ -1667,7 +1583,7 @@ b.className = 'caa-tile';
 b.innerHTML = '<span style="font-weight:800;color:var(--primary);">#' + escapeHtml(c.e) + '</span><span>' + escapeHtml(c.t) + '</span>';
 b.addEventListener('click', function () {
 speak(c.t, true);
-slideToElement('phraseDisplay');
+slideToElement('phraseStageBox');
 });
 wrap.appendChild(b);
 });
@@ -1912,7 +1828,7 @@ document.getElementById('btnSimonStart').addEventListener('click', function () {
 clearSimonTimers();
 simonSeq = [];
 nextSimonRound();
-slideToElement(document.querySelector('.simon-grid'));
+slideToElement('simonBoard');
 });
 document.getElementById('btnSimonReplay').addEventListener('click', function () {
 if (!simonSeq.length) { showToast('Appuyez d’abord sur Démarrer'); return; }
@@ -2485,7 +2401,7 @@ store.fontSize = 18;
 }
 document.body.style.fontSize = store.fontSize + 'px';
 showToast('Profil appliqué');
-slideToElement(document.querySelector('.module-nav'));
+slideToElement('moduleNav');
 });
 });
 ​document.getElementById('btnSpeakNow').addEventListener('click', function () { speak(document.getElementById('phraseDisplay').textContent, true); });
@@ -2496,7 +2412,7 @@ const inp = document.getElementById('customInput');
 if (!inp.value.trim()) return;
 speak(inp.value.trim(), true);
 inp.value = '';
-slideToElement('phraseDisplay');
+slideToElement('phraseStageBox');
 });
 document.getElementById('btnFullscreenText').addEventListener('click', function () {
 document.getElementById('fullModalContent').textContent = document.getElementById('phraseDisplay').textContent || LANGS[store.lang].defaultMsg;
@@ -2512,12 +2428,12 @@ rec.lang = LANGS[store.lang].voice;
 rec.onresult = function (ev) { document.getElementById('phraseDisplay').textContent = ev.results[0][0].transcript; };
 rec.start();
 showToast('Écoute active...');
-slideToElement('phraseDisplay');
+slideToElement('phraseStageBox');
 } catch (_) { showToast('Micro indisponible'); }
 });
 ​document.getElementById('prioPresetSelect').addEventListener('change', function (e) {
 document.getElementById('prioCardBody').textContent = e.target.value;
-slideToElement(document.querySelector('.priority-card'));
+slideToElement('priorityCardBox');
 });
 document.getElementById('btnTriggerSignal').addEventListener('click', function () { flashScreen(); speak(document.getElementById('prioCardBody').textContent); });
 document.getElementById('btnQuickAlarm').addEventListener('click', function () { flashScreen(); showToast('Signal visuel déclenché'); });
