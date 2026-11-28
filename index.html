@@ -66,10 +66,10 @@ body.mode-dys {
 --word-spacing: 0.16em;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
+html, body {
 margin: 0;
-min-height: 100vh;
+min-height: 100%;
+overflow-y: auto;
 background: var(--bg-page);
 background-color: var(--bg-solid);
 color: var(--text);
@@ -178,7 +178,7 @@ min-height: 42px;
 padding: 7px 13px;
 font-size: 0.88em;
 }
-.shell { max-width: 1160px; margin: 0 auto; padding: 18px 14px 96px; }
+.shell { max-width: 1160px; margin: 0 auto; padding: 18px 14px 120px; }
 .hero-banner {
 background: var(--surface);
 border: 1.5px solid var(--border);
@@ -264,11 +264,18 @@ scroll-margin-top: 84px;
 }
 .module-panel.active {
 display: block;
-animation: panelSlideIn 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+animation: panelSlideIn 0.36s cubic-bezier(0.22, 1, 0.36, 1);
 }
 @keyframes panelSlideIn {
-0% { opacity: 0.35; transform: translateY(14px); }
+0% { opacity: 0.3; transform: translateY(18px); }
 100% { opacity: 1; transform: translateY(0); }
+}
+.slide-focus-ring {
+animation: focusPulse 0.7s ease;
+}
+@keyframes focusPulse {
+0% { box-shadow: 0 0 0 0 rgba(30, 58, 138, 0.45); }
+100% { box-shadow: 0 0 0 12px rgba(30, 58, 138, 0); }
 }
 .panel-title { margin: 0 0 6px; font-size: 1.35em; font-weight: 800; }
 .panel-sub { margin: 0 0 16px; color: var(--muted); }
@@ -1460,24 +1467,117 @@ return { '&': '&', '<': '<', '>': '>', '"': '"', "'": ''' }[m];
 function sanitizeTel(tel) {
 return String(tel || '').replace(/[^0-9+*#]/g, '') || '114';
 }
-​/* === GLISSEMENT AUTOMATIQUE DE L'ÉCRAN AU CLIC === */
-function slideToElement(target, extraOffset) {
+​/* === MOTEUR DE GLISSEMENT AUTOMATIQUE UNIVERSEL (JS ANIMATION + MULTI-CONTENEURS) === */
+let activeScrollAnim = null;
+​function getScrollableAncestors(el) {
+const list = [];
+let p = el ? el.parentElement : null;
+while (p && p !== document.body && p !== document.documentElement) {
+const st = window.getComputedStyle(p);
+if ((st.overflowY === 'auto' || st.overflowY === 'scroll') && p.scrollHeight > p.clientHeight + 4) {
+list.push(p);
+}
+p = p.parentElement;
+}
+return list;
+}
+​function animateScrollValue(getter, setter, targetVal, durationMs) {
+const startVal = getter();
+const delta = targetVal - startVal;
+if (Math.abs(delta) < 3) return;
+const startTime = performance.now();
+function step(now) {
+const elapsed = now - startTime;
+const progress = Math.min(1, elapsed / durationMs);
+// Courbe douce easeOutCubic
+const ease = 1 - Math.pow(1 - progress, 3);
+setter(startVal + delta * ease);
+if (progress < 1) {
+activeScrollAnim = requestAnimationFrame(step);
+} else {
+activeScrollAnim = null;
+}
+}
+activeScrollAnim = requestAnimationFrame(step);
+}
+​function slideToElement(target, extraOffset, highlight) {
 const el = typeof target === 'string' ? document.getElementById(target) : target;
 if (!el) return;
-const header = document.querySelector('.topbar');
-const headerH = header ? header.getBoundingClientRect().height : 64;
+​if (activeScrollAnim) {
+cancelAnimationFrame(activeScrollAnim);
+activeScrollAnim = null;
+}
+​if (highlight !== false) {
+el.classList.remove('slide-focus-ring');
+void el.offsetWidth;
+el.classList.add('slide-focus-ring');
+}
+​const header = document.querySelector('.topbar');
+const headerH = header ? header.getBoundingClientRect().height : 62;
 const offset = headerH + 14 + (extraOffset || 0);
-const rect = el.getBoundingClientRect();
-const absoluteTop = rect.top + window.scrollY;
-const desiredY = Math.max(0, absoluteTop - offset);
-​// Si l'élément est déjà bien visible dans la zone supérieure de l'écran, on évite un mouvement parasite
-if (Math.abs(rect.top - offset) < 28) return;
-​try {
-window.scrollTo({ top: desiredY, behavior: 'smooth' });
-} catch (_) {
-window.scrollTo(0, desiredY);
+​const ancestors = getScrollableAncestors(el);
+if (ancestors.length > 0) {
+const container = ancestors[0];
+const cRect = container.getBoundingClientRect();
+const eRect = el.getBoundingClientRect();
+const targetTop = container.scrollTop + (eRect.top - cRect.top) - 16;
+animateScrollValue(
+function () { return container.scrollTop; },
+function (v) { container.scrollTop = v; },
+Math.max(0, targetTop),
+380
+);
+return;
+}
+​const rect = el.getBoundingClientRect();
+const currentY = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+const maxScroll = Math.max(0, Math.max(document.body.scrollHeight, document.documentElement.scrollHeight) - window.innerHeight);
+const targetY = Math.min(maxScroll, Math.max(0, currentY + rect.top - offset));
+​animateScrollValue(
+function () { return window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0; },
+function (v) {
+window.scrollTo(0, v);
+document.documentElement.scrollTop = v;
+document.body.scrollTop = v;
+},
+targetY,
+380
+);
+}
+​// Déclencheur global sur les boutons interactifs (filet de sécurité pour tout clic)
+document.addEventListener('click', function (e) {
+const btn = e.target.closest('button');
+if (!btn) return;
+// On laisse les gestionnaires spécifiques s'exécuter en premier, puis on glisse vers la cible logique si rien n'a glissé
+setTimeout(function () {
+if (btn.classList.contains('module-tab')) {
+slideToElement('panel-' + btn.dataset.tab);
+} else if (btn.classList.contains('caa-tile') || btn.id === 'btnAddSpeak' || btn.id === 'btnLiveCaptions') {
+slideToElement('phraseDisplay');
+} else if (btn.classList.contains('sport-h-card') || btn.classList.contains('sport-chal-btn') || btn.classList.contains('sport-pace-btn') || btn.id === 'btnSportWarmup' || btn.id === 'btnSportStart') {
+slideToElement('coachArenaBox');
+} else if (btn.classList.contains('gps-quick') || btn.id === 'btnDoGpsSearch' || btn.id === 'btnGpsHere' || btn.id === 'btnCheckConn') {
+slideToElement('gpsResultsBox');
+} else if (btn.id === 'btnProcessFalc' || btn.id === 'btnReadFalcOnly') {
+slideToElement('falcOutput');
+} else if (btn.id === 'btnSaveIce' || btn.id === 'btnTopIce') {
+slideToElement(btn.id === 'btnTopIce' ? 'panel-ice' : 'icePreviewBox');
+} else if (btn.classList.contains('profile-pill')) {
+slideToElement(document.querySelector('.module-nav'));
+} else {
+// Pour tout autre bouton dans une carte ou un module, recentrer doucement la carte si elle est partiellement masquée
+const card = btn.closest('.box-card, .stage-box, .priority-card, .coach-arena');
+if (card) {
+const r = card.getBoundingClientRect();
+const header = document.querySelector('.topbar');
+const minTop = (header ? header.getBoundingClientRect().height : 62) + 8;
+if (r.top < minTop || r.bottom > window.innerHeight - 10) {
+slideToElement(card, 0, false);
 }
 }
+}
+}, 30);
+}, true);
 ​function showToast(msg) {
 const t = document.getElementById('toastMsg');
 const log = document.getElementById('uiActivityLog');
@@ -2333,7 +2433,7 @@ targets.forEach(function (el) { el.classList.remove('scan-active'); });
 if (targets.length) {
 const curTarget = targets[store.scanIdx % targets.length];
 curTarget.classList.add('scan-active');
-slideToElement(curTarget, 40);
+slideToElement(curTarget, 40, false);
 store.scanIdx++;
 }
 }, 1500);
