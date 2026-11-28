@@ -349,7 +349,7 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 12px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
 
   .challenge-card {
@@ -366,6 +366,37 @@
     border-color: var(--accent-2);
     box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.45);
     transform: translateY(-1px);
+  }
+
+  .challenge-days-panel {
+    background: var(--card-2);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 16px;
+    padding: 16px;
+    margin-top: 10px;
+  }
+
+  .days-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .day-card {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .day-card.active-day {
+    border-color: var(--accent-2);
+    box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.45);
   }
 
   .studio-banner {
@@ -732,16 +763,17 @@
 
   <!-- TAB 1: SPORT MODERNE & DÉFIS -->
   <section id="tab-sport" class="tab-panel active">
-    <!-- Défis guidés avec lancement automatique des séries -->
+    <!-- Défis guidés par jour avec bouton explicite de démarrage -->
     <div class="card" id="sportChallengesCard">
       <div class="card-header">
         <div>
-          <h2 class="card-title">🏆 Défis Sportifs Guidés (lancement automatique des séries)</h2>
-          <p class="muted">Choisissez un défi : la série d'exercices se charge, l'écran glisse vers le lecteur et le chrono démarre automatiquement.</p>
+          <h2 class="card-title">🏆 Défis Sportifs (Programme Jour par Jour)</h2>
+          <p class="muted">1. Sélectionnez un défi ci-dessous • 2. Cliquez sur le bouton « Démarrer la série d'exercices » du jour choisi.</p>
         </div>
-        <span class="badge modality" id="activeChallengeBadge">Défi actif : Aucun</span>
+        <span class="badge modality" id="activeChallengeBadge">Séance libre</span>
       </div>
       <div class="challenge-grid" id="challengeGrid"></div>
+      <div id="challengeDaysContainer"></div>
     </div>
 
     <!-- Studio d'entraînement moderne -->
@@ -1209,48 +1241,70 @@
 (function () {
   "use strict";
 
-  const STORAGE_KEY = "vitalflow_studio_complete_v2";
+  const STORAGE_KEY = "vitalflow_studio_complete_v3";
 
   const CHALLENGES = [
     {
       id: "ch_mobility_7",
       badge: "7 JOURS • MOBILITÉ",
       title: "Défi Réveil Articulaire Fluide",
-      desc: "3 exercices doux enchaînés sur 2 séries pour déverrouiller hanches, dos et épaules.",
+      desc: "Programme progressif sur 7 jours pour déverrouiller hanches, dos et épaules.",
       format: "flow",
       intensity: "low",
-      rounds: 2,
-      exerciseIds: ["world_greatest_flow", "cossack_squat_flow", "box_breath_cat_cow"]
+      days: [
+        { day: 1, title: "Jour 1 • Ouverture Hanches & Thorax", rounds: 2, exerciseIds: ["world_greatest_flow", "cossack_squat_flow", "box_breath_cat_cow"] },
+        { day: 2, title: "Jour 2 • Souplesse Latérale & Souffle", rounds: 2, exerciseIds: ["cossack_squat_flow", "seated_thoracic_reach", "box_breath_cat_cow"] },
+        { day: 3, title: "Jour 3 • Colonne & Équilibre Doux", rounds: 2, exerciseIds: ["world_greatest_flow", "single_leg_hinge_balance", "box_breath_cat_cow"] },
+        { day: 4, title: "Jour 4 • Récupération Active & Posture", rounds: 2, exerciseIds: ["seated_thoracic_reach", "dead_bug_iso", "box_breath_cat_cow"] },
+        { day: 5, title: "Jour 5 • Fluidité Complète Bas du Corps", rounds: 3, exerciseIds: ["world_greatest_flow", "cossack_squat_flow", "single_leg_hinge_balance"] },
+        { day: 6, title: "Jour 6 • Mobilisation & Gainage Doux", rounds: 3, exerciseIds: ["bird_dog_crunch", "world_greatest_flow", "box_breath_cat_cow"] },
+        { day: 7, title: "Jour 7 • Flow Complet & Respiration", rounds: 3, exerciseIds: ["world_greatest_flow", "cossack_squat_flow", "single_leg_hinge_balance", "box_breath_cat_cow"] }
+      ]
     },
     {
       id: "ch_cardio_modern",
-      badge: "TONUS • BAS IMPACT",
+      badge: "5 JOURS • BAS IMPACT",
       title: "Défi Cardio Moderne Sans Saut",
-      desc: "4 mouvements fonctionnels sur 3 séries pour stimuler l'énergie sans choc articulaire.",
+      desc: "5 séances rythmées sans choc articulaire pour relancer l'énergie.",
       format: "hiit",
       intensity: "medium",
-      rounds: 3,
-      exerciseIds: ["reverse_lunge_knee_drive", "bear_plank_reach", "tempo_push_rotation", "dead_bug_iso"]
+      days: [
+        { day: 1, title: "Jour 1 • Mise en Route Dynamique", rounds: 2, exerciseIds: ["reverse_lunge_knee_drive", "bear_plank_reach", "dead_bug_iso"] },
+        { day: 2, title: "Jour 2 • Cardio & Gainage Épaules", rounds: 3, exerciseIds: ["bear_plank_reach", "tempo_push_rotation", "reverse_lunge_knee_drive"] },
+        { day: 3, title: "Jour 3 • Jambes & Stabilité", rounds: 3, exerciseIds: ["reverse_lunge_knee_drive", "cossack_squat_flow", "single_leg_hinge_balance"] },
+        { day: 4, title: "Jour 4 • EMOM Fonctionnel", rounds: 3, exerciseIds: ["tempo_push_rotation", "bear_plank_reach", "bird_dog_crunch"] },
+        { day: 5, title: "Jour 5 • Circuit Complet Sans Saut", rounds: 4, exerciseIds: ["reverse_lunge_knee_drive", "bear_plank_reach", "tempo_push_rotation", "dead_bug_iso"] }
+      ]
     },
     {
       id: "ch_core_posture",
-      badge: "POSTURE • GAINAGE",
+      badge: "5 JOURS • GAINAGE",
       title: "Défi Dos Fort & Core Anti-Rotation",
-      desc: "3 exercices ciblés sur 3 séries pour stabiliser la colonne et renforcer le centre.",
+      desc: "5 jours ciblés pour stabiliser la colonne et renforcer le centre.",
       format: "core",
       intensity: "medium",
-      rounds: 3,
-      exerciseIds: ["dead_bug_iso", "bird_dog_crunch", "single_leg_hinge_balance"]
+      days: [
+        { day: 1, title: "Jour 1 • Contrôle Profond", rounds: 2, exerciseIds: ["dead_bug_iso", "bird_dog_crunch", "box_breath_cat_cow"] },
+        { day: 2, title: "Jour 2 • Stabilité Unipodale", rounds: 3, exerciseIds: ["dead_bug_iso", "single_leg_hinge_balance", "bird_dog_crunch"] },
+        { day: 3, title: "Jour 3 • Anti-Rotation & Épaules", rounds: 3, exerciseIds: ["bear_plank_reach", "dead_bug_iso", "tempo_push_rotation"] },
+        { day: 4, title: "Jour 4 • Posture & Ouverture", rounds: 3, exerciseIds: ["bird_dog_crunch", "world_greatest_flow", "box_breath_cat_cow"] },
+        { day: 5, title: "Jour 5 • Séance Core Complète", rounds: 4, exerciseIds: ["dead_bug_iso", "bird_dog_crunch", "bear_plank_reach", "single_leg_hinge_balance"] }
+      ]
     },
     {
       id: "ch_gentle_pmr",
-      badge: "DOUCEUR • ASSIS & ÉQUILIBRE",
+      badge: "5 JOURS • ASSIS & DOUX",
       title: "Défi Mouvement Doux & Respiration",
-      desc: "Séance accessible sur chaise ou appui léger sur 2 séries avec tempo respiratoire.",
+      desc: "Programme quotidien sur chaise ou appui léger avec tempo respiratoire.",
       format: "seated",
       intensity: "low",
-      rounds: 2,
-      exerciseIds: ["seated_thoracic_reach", "seated_march_press", "box_breath_cat_cow"]
+      days: [
+        { day: 1, title: "Jour 1 • Éveil Assis & Souffle", rounds: 2, exerciseIds: ["seated_thoracic_reach", "box_breath_cat_cow"] },
+        { day: 2, title: "Jour 2 • Coordination Bras & Jambes", rounds: 2, exerciseIds: ["seated_march_press", "seated_thoracic_reach"] },
+        { day: 3, title: "Jour 3 • Mobilité Douce & Calme", rounds: 2, exerciseIds: ["seated_thoracic_reach", "seated_march_press", "box_breath_cat_cow"] },
+        { day: 4, title: "Jour 4 • Tonus Léger Sans Fatigue", rounds: 3, exerciseIds: ["seated_march_press", "dead_bug_iso", "box_breath_cat_cow"] },
+        { day: 5, title: "Jour 5 • Routine Bien-Être Intégrale", rounds: 3, exerciseIds: ["seated_thoracic_reach", "seated_march_press", "box_breath_cat_cow"] }
+      ]
     }
   ];
 
@@ -1745,6 +1799,7 @@
       activeTab: "sport",
       sport: {
         activeChallengeId: "",
+        activeChallengeDay: 1,
         customQueueIds: null,
         feeling: "balanced",
         format: "all",
@@ -1854,18 +1909,26 @@
     box.textContent = msg;
     box.classList.add("show");
     clearTimeout(toastTimeout);
-    toastTimeout = setTimeout(() => box.classList.remove("show"), 2500);
+    toastTimeout = setTimeout(() => box.classList.remove("show"), 2600);
   }
 
-  // Glissement automatique fluide vers la cible sélectionnée
+  // Glissement automatique calculé avec window.scrollTo pour fonctionner sur mobile et desktop
   function autoScrollTo(targetOrId) {
     if (!state.autoScroll) return;
-    requestAnimationFrame(() => {
+    setTimeout(() => {
       const el = typeof targetOrId === "string" ? document.getElementById(targetOrId) : targetOrId;
-      if (el && typeof el.scrollIntoView === "function") {
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      const targetY = Math.max(0, rect.top + scrollTop - 16);
+      window.scrollTo({ top: targetY, behavior: "smooth" });
+      if (document.documentElement) {
+        document.documentElement.scrollTo({ top: targetY, behavior: "smooth" });
       }
-    });
+      if (document.body && document.body.scrollTop !== undefined) {
+        document.body.scrollTo({ top: targetY, behavior: "smooth" });
+      }
+    }, 60);
   }
 
   function speakText(text) {
@@ -1944,11 +2007,9 @@
         const list = getFilteredExercises();
         const totalRounds = Math.max(1, Number(state.sport.totalRounds) || getRoundsForIntensity(state.sport.intensity));
         if (!state.sport.isRest) {
-          // Passage automatique en récupération courte entre exercices
           state.sport.isRest = true;
           state.sport.remainingSec = 12;
         } else {
-          // Fin de récupération -> exercice suivant ou série suivante
           state.sport.isRest = false;
           if (state.sport.currentIndex + 1 < list.length) {
             state.sport.currentIndex += 1;
@@ -1959,7 +2020,6 @@
             state.sport.remainingSec = state.settings.workSec || list[0].duration || 40;
             showToast(`Série ${state.sport.currentRound} / ${totalRounds} démarrée !`);
           } else {
-            // Toutes les séries du défi / de la séance sont terminées
             stopTimer();
             state.sport.currentRound = 1;
             state.sport.currentIndex = 0;
@@ -2015,26 +2075,45 @@
     renderSport();
   }
 
+  // Sélectionner un défi affiche ses jours et glisse vers la liste des jours
   function selectChallenge(challengeId) {
     const ch = CHALLENGES.find((c) => c.id === challengeId);
     if (!ch) return;
-    stopTimer();
     state.sport.activeChallengeId = ch.id;
-    state.sport.customQueueIds = [...ch.exerciseIds];
+    state.sport.activeChallengeDay = 1;
     state.sport.format = ch.format;
     state.sport.intensity = ch.intensity;
-    state.sport.totalRounds = ch.rounds;
+    saveState();
+    renderSport();
+    autoScrollTo("challengeDaysContainer");
+  }
+
+  // Bouton dédié pour démarrer la série d'exercices d'un jour précis du défi
+  function startChallengeDay(challengeId, dayNum) {
+    const ch = CHALLENGES.find((c) => c.id === challengeId);
+    if (!ch) return;
+    const dayObj = ch.days.find((d) => d.day === dayNum) || ch.days[0];
+    if (!dayObj) return;
+
+    stopTimer();
+    state.sport.activeChallengeId = ch.id;
+    state.sport.activeChallengeDay = dayObj.day;
+    state.sport.customQueueIds = [...dayObj.exerciseIds];
+    state.sport.format = ch.format;
+    state.sport.intensity = ch.intensity;
+    state.sport.totalRounds = dayObj.rounds;
     state.sport.currentRound = 1;
     state.sport.currentIndex = 0;
     state.sport.isRest = false;
-    const firstEx = EXERCISES.find((e) => e.id === ch.exerciseIds[0]) || EXERCISES[0];
+
+    const firstEx = EXERCISES.find((e) => e.id === dayObj.exerciseIds[0]) || EXERCISES[0];
     state.sport.remainingSec = state.settings.workSec || firstEx.duration || 40;
+
     saveState();
     renderSport();
     autoScrollTo("sportStageAnchor");
-    // Démarrage immédiat des séries du défi sélectionné
     startTimer(true);
-    showToast(`Défi lancé : ${ch.title} (${ch.rounds} séries) 🚀`);
+    showToast(`${dayObj.title} démarré (${dayObj.rounds} séries) 🚀`);
   }
 
   function logWorkout(autoCompleted) {
@@ -2042,7 +2121,9 @@
     const mins = minutesMap[state.sport.intensity] || 20;
     const kcal = Math.round(mins * 4.6);
     const activeCh = CHALLENGES.find((c) => c.id === state.sport.activeChallengeId);
-    const fmtLabel = activeCh ? activeCh.title : (state.sport.format === "all" ? "Mix Moderne" : state.sport.format.toUpperCase());
+    const fmtLabel = activeCh
+      ? `${activeCh.title} (Jour ${state.sport.activeChallengeDay || 1})`
+      : (state.sport.format === "all" ? "Mix Moderne" : state.sport.format.toUpperCase());
     state.sport.sessionsCount += 1;
     state.sport.activeMinutes += mins;
     state.sport.caloriesCount = (state.sport.caloriesCount || 0) + kcal;
@@ -2053,7 +2134,7 @@
     state.sport.history = state.sport.history.slice(0, 30);
     saveState();
     renderSport();
-    showToast(autoCompleted ? "Bravo ! Toutes les séries du défi sont terminées 🎉" : getLangDict(state.lang).toastSessionLogged);
+    showToast(autoCompleted ? "Bravo ! Toutes les séries du jour sont terminées 🎉" : getLangDict(state.lang).toastSessionLogged);
   }
 
   function shuffleRoutine() {
@@ -2182,18 +2263,67 @@
             <span class="badge modality">${escapeHtml(ch.badge)}</span>
             <h4 style="font-size:0.98rem; font-weight:750; margin-top:8px;">${escapeHtml(ch.title)}</h4>
             <p class="muted" style="font-size:0.84rem; margin-top:4px;">${escapeHtml(ch.desc)}</p>
-            <div style="margin-top:8px; font-size:0.82rem; font-weight:700; color:var(--accent-2);">
-              ▶ Lancer les ${ch.rounds} séries
+            <div style="margin-top:8px; font-size:0.82rem; font-weight:700; color:var(--accent);">
+              📅 Voir les ${ch.days.length} jours du défi
             </div>
           </button>
         `;
       }).join("");
     }
 
+    const activeCh = CHALLENGES.find((c) => c.id === state.sport.activeChallengeId);
     const activeChBadge = document.getElementById("activeChallengeBadge");
     if (activeChBadge) {
-      const ch = CHALLENGES.find((c) => c.id === state.sport.activeChallengeId);
-      activeChBadge.textContent = ch ? `Défi : ${ch.title}` : "Séance libre";
+      activeChBadge.textContent = activeCh
+        ? `Défi : ${activeCh.title} • Jour ${state.sport.activeChallengeDay || 1}`
+        : "Séance libre";
+    }
+
+    const daysContainer = document.getElementById("challengeDaysContainer");
+    if (daysContainer) {
+      if (!activeCh) {
+        daysContainer.innerHTML = "";
+      } else {
+        daysContainer.innerHTML = `
+          <div class="challenge-days-panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <div>
+                <h3 style="font-size:1.02rem; font-weight:750;">📅 Programme : ${escapeHtml(activeCh.title)}</h3>
+                <p class="muted" style="font-size:0.85rem;">Cliquez sur le bouton d'un jour pour démarrer immédiatement sa série d'exercices :</p>
+              </div>
+              <button type="button" class="btn btn-sm" data-action="closeChallengeDays">Fermer le planning</button>
+            </div>
+            <div class="days-grid">
+              ${activeCh.days.map((d) => {
+                const isSelectedDay = state.sport.activeChallengeDay === d.day && Array.isArray(state.sport.customQueueIds);
+                const exNames = d.exerciseIds
+                  .map((id) => {
+                    const ex = EXERCISES.find((e) => e.id === id);
+                    if (!ex) return "";
+                    const loc = ex.i18n[state.lang] || ex.i18n.fr;
+                    return loc.name;
+                  })
+                  .filter(Boolean);
+                return `
+                  <div class="day-card ${isSelectedDay ? "active-day" : ""}">
+                    <div>
+                      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                        <span class="badge zone">Jour ${d.day}</span>
+                        <span class="badge">${d.rounds} séries • ${exNames.length} exos</span>
+                      </div>
+                      <h4 style="font-size:0.93rem; font-weight:700; margin-top:6px;">${escapeHtml(d.title)}</h4>
+                      <p class="muted" style="font-size:0.8rem; margin-top:4px;">${escapeHtml(exNames.join(" → "))}</p>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-primary" style="width:100%;" data-action="startChallengeDay" data-challenge="${escapeHtml(activeCh.id)}" data-day="${d.day}">
+                      ▶ Démarrer la série d'exercices (Jour ${d.day})
+                    </button>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }
     }
 
     document.querySelectorAll("#feelingChips .chip").forEach((chip) => {
@@ -2512,6 +2642,19 @@
         case "selectChallenge": {
           const chId = target.getAttribute("data-challenge");
           selectChallenge(chId);
+          break;
+        }
+        case "closeChallengeDays": {
+          state.sport.activeChallengeId = "";
+          state.sport.customQueueIds = null;
+          saveState();
+          renderSport();
+          break;
+        }
+        case "startChallengeDay": {
+          const chId = target.getAttribute("data-challenge");
+          const dayNum = Number(target.getAttribute("data-day")) || 1;
+          startChallengeDay(chId, dayNum);
           break;
         }
         case "setFeeling": {
