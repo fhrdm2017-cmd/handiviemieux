@@ -1297,6 +1297,7 @@
           <div class="chip-row" style="justify-content:center; margin-top:10px;">
             <button type="button" class="btn btn-primary" data-action="startCalm">▶ Démarrer le calme</button>
             <button type="button" class="btn" data-action="stopCalm">⏸ Pause</button>
+            <button type="button" class="btn" data-action="resetCalm">↺ Réinitialiser</button>
             <button type="button" class="btn btn-sm" data-action="setCalmMinutes" data-mins="1">1 min</button>
             <button type="button" class="btn btn-sm" data-action="setCalmMinutes" data-mins="3">3 min</button>
             <button type="button" class="btn btn-sm" data-action="setCalmMinutes" data-mins="5">5 min</button>
@@ -2585,13 +2586,13 @@
 
     renderSportStage();
 
-    const { list, current } = getCurrentExercise();
+    const { list, current: stageCurrent } = getCurrentExercise();
     const grid = document.getElementById("exerciseGrid");
     if (grid) {
       grid.innerHTML = list
         .map((ex, idx) => {
           const loc = ex.i18n[state.lang] || ex.i18n.fr;
-          const isCurrent = current && ex.id === current.id;
+          const isCurrent = stageCurrent && ex.id === stageCurrent.id;
           return `
             <article class="exercise-card ${isCurrent ? "current" : ""}">
               <div>
@@ -3081,7 +3082,15 @@
             }
             if (out) out.textContent = txt.trim();
           };
-          recognition.start();
+          recognition.onerror = () => {
+            if (out) out.textContent = "Micro indisponible ou permission refusée.";
+            showToast("Erreur d'accès au microphone");
+          };
+          try {
+            recognition.start();
+          } catch (_) {
+            showToast("Écoute vocale déjà active ou bloquée");
+          }
           break;
         }
         case "stopListen":
@@ -3178,6 +3187,23 @@
             calmInterval = null;
           }
           break;
+        case "resetCalm": {
+          if (calmInterval) {
+            clearInterval(calmInterval);
+            calmInterval = null;
+          }
+          calmRemainingSec = 180;
+          breathPhase = 0;
+          const orb = document.getElementById("breathOrb");
+          const disp = document.getElementById("calmTimerDisplay");
+          if (orb) {
+            orb.classList.remove("expand");
+            orb.textContent = "Inspirez";
+          }
+          if (disp) disp.textContent = formatMMSS(calmRemainingSec);
+          showToast("Minuteur calme réinitialisé");
+          break;
+        }
         case "locateMe": {
           const box = document.getElementById("gpsStatusBox");
           if (!navigator.geolocation) {
@@ -3443,6 +3469,25 @@
   document.addEventListener("input", (event) => {
     if (event.target && event.target.id === "aidSearchInput") {
       renderAidsAndPmr();
+    }
+  });
+
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" || event.shiftKey) return;
+    const activeEl = document.activeElement;
+    if (!activeEl || !activeEl.id) return;
+    const enterMap = {
+      newTaskInput: "addTask",
+      medNameInput: "addMed",
+      newGoalInput: "addGoal",
+      customLeisureInput: "addLeisureIdea"
+    };
+    const actionName = enterMap[activeEl.id];
+    if (actionName) {
+      event.preventDefault();
+      const triggerBtn = document.querySelector(`[data-action="${actionName}"]`);
+      if (triggerBtn) triggerBtn.click();
     }
   });
 
