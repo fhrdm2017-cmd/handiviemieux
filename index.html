@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#070b19" />
-<title>VitalFlow Studio — Bien-être, Accessibilité & Sport Moderne</title>
+<title>Handi+ — Bien-être, Accessibilité & Sport Moderne</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -102,9 +102,11 @@
       radial-gradient(ellipse 65% 50% at 10% -5%, rgba(56, 189, 248, 0.22), transparent 55%),
       radial-gradient(ellipse 55% 45% at 92% 8%, rgba(16, 185, 129, 0.18), transparent 55%),
       radial-gradient(ellipse 60% 50% at 50% 105%, rgba(139, 92, 246, 0.18), transparent 60%);
-    background-attachment: fixed;
+    background-repeat: no-repeat;
     color: var(--text);
     min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
     line-height: 1.6;
     transition: background-color 0.3s ease, color 0.3s ease;
     -webkit-font-smoothing: antialiased;
@@ -171,9 +173,14 @@
     font-size: 1.35rem;
     font-weight: 800;
     letter-spacing: -0.025em;
-    background: linear-gradient(135deg, var(--text) 35%, var(--accent));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--text);
+  }
+  @supports (-webkit-background-clip: text) and (-webkit-text-fill-color: transparent) {
+    body:not(.light-theme) .brand h1 {
+      background: linear-gradient(135deg, #f8fafc 35%, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
   }
 
   body.light-theme .brand h1 {
@@ -292,8 +299,8 @@
   /* Navigation Tabs Dock */
   .nav-tabs {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 8px;
     margin-bottom: 20px;
     padding: 8px;
     background: var(--card);
@@ -302,6 +309,14 @@
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     box-shadow: var(--shadow-sm);
+  }
+  @media (max-width: 600px) {
+    .nav-tabs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .timer-display {
+      font-size: 2.2rem;
+    }
   }
 
   .nav-tab {
@@ -629,9 +644,14 @@
     font-weight: 800;
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.04em;
-    background: linear-gradient(135deg, var(--text), var(--accent));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--text);
+  }
+  @supports (-webkit-background-clip: text) and (-webkit-text-fill-color: transparent) {
+    body:not(.light-theme) .timer-display {
+      background: linear-gradient(135deg, #f8fafc, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
   }
 
   body.light-theme .timer-display {
@@ -901,7 +921,7 @@
     <div class="brand">
       <div class="brand-badge">⚡</div>
       <div>
-        <h1 data-i18n="appTitle">VitalFlow Studio</h1>
+        <h1 data-i18n="appTitle">Handi+</h1>
         <p data-i18n="appSubtitle">Sport moderne, autonomie, quotidien &amp; accessibilité complète</p>
       </div>
     </div>
@@ -1447,7 +1467,7 @@
         <div class="form-row" style="margin-bottom:0;">
           <input type="text" id="customLangCode" placeholder="Code (ex: tr)" style="width:110px;" />
           <input type="text" id="customLangName" placeholder="Nom (ex: Türkçe)" style="width:160px;" />
-          <input type="text" id="customLangGreeting" placeholder="Titre app (ex: VitalFlow Studio)" style="flex:1; min-width:180px;" />
+          <input type="text" id="customLangGreeting" placeholder="Titre app (ex: Handi+)" style="flex:1; min-width:180px;" />
           <button type="button" class="btn btn-accent-violet" data-action="addCustomLang">+ Ajouter la langue</button>
         </div>
       </div>
@@ -1467,7 +1487,7 @@
 (function () {
   "use strict";
 
-  const STORAGE_KEY = "vitalflow_studio_complete_v3";
+  const STORAGE_KEY = "handi_plus_complete_v3";
 
   const CHALLENGES = [
     {
@@ -1846,7 +1866,7 @@
 
   const BASE_I18N = {
     fr: {
-      appTitle: "VitalFlow Studio",
+      appTitle: "Handi+",
       appSubtitle: "Sport moderne, autonomie, quotidien & accessibilité complète",
       themeBtn: "Thème",
       exportBtn: "Sauvegarde JSON",
@@ -1899,7 +1919,7 @@
       toastSessionLogged: "Séance enregistrée dans votre historique !"
     },
     en: {
-      appTitle: "VitalFlow Studio",
+      appTitle: "Handi+",
       appSubtitle: "Modern workouts, autonomy, daily habits & accessibility",
       themeBtn: "Theme",
       exportBtn: "Export JSON",
@@ -1952,7 +1972,7 @@
       toastSessionLogged: "Workout added to your log!"
     },
     es: {
-      appTitle: "VitalFlow Studio",
+      appTitle: "Handi+",
       appSubtitle: "Deporte moderno, autonomía, hábitos diarios y accesibilidad",
       themeBtn: "Tema",
       exportBtn: "Guardar JSON",
@@ -2004,15 +2024,15 @@
       toastSaved: "Guardado correctamente",
       toastSessionLogged: "¡Sesión añadida al historial!"
     },
-    de: { appTitle: "VitalFlow Studio", appSubtitle: "Modernes Training, Alltag & Barrierefreiheit", themeBtn: "Design", exportBtn: "JSON-Export", tabSport: "Sport & Challenges", tabDaily: "Alltag & Energie", tabGoals: "Ziele & Notizen", tabSettings: "Einstellungen", sportStudioTitle: "Modernes Functional-Training-Studio", sportStudioSub: "Flow, EMOM, Low-Impact-HIIT, Core, Balance & Atem.", feelEnergized: "⚡ Voller Energie", feelBalanced: "🌿 Ausgeglichen", feelTired: "🌙 Müde / Sanft", formatLabel: "Trainingsformat", intensityLabel: "Intensität & Sätze", fmtAll: "Alle Formate", intLow: "Sanft (2 Sätze)", intMed: "Moderat (3 Sätze)", intHigh: "Kräftig (4 Sätze)", btnStart: "Starten", btnPause: "Pause", btnNext: "Weiter", btnReset: "Zurücksetzen", btnLogSession: "Einheit speichern", coachCueTitle: "Technik & Atmung", sessionsDoneLabel: "Einheiten", activeMinutesLabel: "Aktive Minuten", catalogTitle: "Moderne Übungsbibliothek", btnShuffle: "Neue Mischung", sportHistoryTitle: "Trainingsprotokoll", btnClear: "Löschen", waterTitle: "Flüssigkeit (Gläser)", stepsTitle: "Bewegung / Schritte", sleepTitle: "Schlaf (Stunden)", focusTitle: "Tages-Wohlbefinden", wellnessSub: "Wasser, Schritte, Schlaf & Aufgaben", todoTitle: "Tages-Checkliste", btnAdd: "Hinzufügen", goalsTitle: "Aktive Ziele", notesTitle: "Notizen", btnSaveNote: "Speichern", settingsTitle: "Einstellungen", prefName: "Vorname", prefWaterGoal: "Trinkziel", prefWorkDuration: "Übungsdauer (Sek.)", btnSaveSettings: "Speichern", btnResetAll: "Zurücksetzen", phaseWork: "AKTIV", phaseRest: "ERHOLUNG", toastSaved: "Gespeichert", toastSessionLogged: "Training gespeichert!" },
-    it: { appTitle: "VitalFlow Studio", appSubtitle: "Sport moderno, quotidiano e accessibilità", themeBtn: "Tema", exportBtn: "Esporta JSON", tabSport: "Sport e Sfide", tabDaily: "Quotidiano", tabGoals: "Obiettivi e Note", tabSettings: "Impostazioni", sportStudioTitle: "Studio Allenamento Moderno", sportStudioSub: "Flow, EMOM, HIIT Basso Impatto, Core, Equilibrio.", feelEnergized: "⚡ Energia", feelBalanced: "🌿 Equilibrato", feelTired: "🌙 Dolce", formatLabel: "Formato", intensityLabel: "Intensità e Serie", fmtAll: "Tutti", intLow: "Dolce (2 serie)", intMed: "Moderata (3 serie)", intHigh: "Intensa (4 serie)", btnStart: "Avvia", btnPause: "Pausa", btnNext: "Avanti", btnReset: "Reimposta", btnLogSession: "Registra", coachCueTitle: "Indicazioni", sessionsDoneLabel: "Sedute", activeMinutesLabel: "Minuti attivi", catalogTitle: "Libreria esercizi", btnShuffle: "Nuova mix", sportHistoryTitle: "Diario", btnClear: "Svuota", waterTitle: "Idratazione", stepsTitle: "Passi", sleepTitle: "Sonno", focusTitle: "Benessere", wellnessSub: "Acqua, passi, sonno e attività", todoTitle: "Checklist", btnAdd: "Aggiungi", goalsTitle: "Obiettivi", notesTitle: "Note", btnSaveNote: "Salva", settingsTitle: "Impostazioni", prefName: "Nome", prefWaterGoal: "Obiettivo acqua", prefWorkDuration: "Durata (sec)", btnSaveSettings: "Applica", btnResetAll: "Ripristina", phaseWork: "ATTIVO", phaseRest: "RECUPERO", toastSaved: "Salvato", toastSessionLogged: "Allenamento registrato!" },
-    pt: { appTitle: "VitalFlow Studio", appSubtitle: "Esporte moderno, cotidiano e acessibilidade", themeBtn: "Tema", exportBtn: "Salvar JSON", tabSport: "Esporte e Desafios", tabDaily: "Diário", tabGoals: "Metas e Notas", tabSettings: "Ajustes", sportStudioTitle: "Estúdio de Treino Moderno", sportStudioSub: "Flow, EMOM, HIIT Baixo Impacto, Core, Equilíbrio.", feelEnergized: "⚡ Energia", feelBalanced: "🌿 Equilibrado", feelTired: "🌙 Leve", formatLabel: "Formato", intensityLabel: "Intensidade e Séries", fmtAll: "Todos", intLow: "Leve (2 séries)", intMed: "Moderada (3 séries)", intHigh: "Intensa (4 séries)", btnStart: "Iniciar", btnPause: "Pausar", btnNext: "Próximo", btnReset: "Reiniciar", btnLogSession: "Registrar", coachCueTitle: "Dicas técnicas", sessionsDoneLabel: "Treinos", activeMinutesLabel: "Minutos ativos", catalogTitle: "Biblioteca de exercícios", btnShuffle: "Nova mistura", sportHistoryTitle: "Histórico", btnClear: "Limpar", waterTitle: "Hidratação", stepsTitle: "Passos", sleepTitle: "Sono", focusTitle: "Bem-estar", wellnessSub: "Água, passos, sono e tarefas", todoTitle: "Lista diária", btnAdd: "Adicionar", goalsTitle: "Metas", notesTitle: "Notas", btnSaveNote: "Salvar", settingsTitle: "Ajustes", prefName: "Nome", prefWaterGoal: "Meta de água", prefWorkDuration: "Duração (seg)", btnSaveSettings: "Aplicar", btnResetAll: "Redefinir", phaseWork: "ATIVO", phaseRest: "RECUPERAÇÃO", toastSaved: "Salvo", toastSessionLogged: "Treino registrado!" },
-    ar: { appTitle: "VitalFlow Studio", appSubtitle: "رياضة حديثة، يوميات وإتاحة شاملة", themeBtn: "المظهر", exportBtn: "حفظ JSON", tabSport: "الرياضة والتحديات", tabDaily: "اليوميات", tabGoals: "الأهداف والملاحظات", tabSettings: "الإعدادات", sportStudioTitle: "استوديو التدريب الحديث", sportStudioSub: "مرونة، HIIT منخفض التأثير، ثبات وتوازن.", feelEnergized: "⚡ طاقة", feelBalanced: "🌿 متوازن", feelTired: "🌙 لطيف", formatLabel: "النمط", intensityLabel: "الشدة والمجموعات", fmtAll: "الكل", intLow: "لطيف (مجموعتان)", intMed: "متوسط (3 مجموعات)", intHigh: "نشيط (4 مجموعات)", btnStart: "ابدأ", btnPause: "إيقاف", btnNext: "التالي", btnReset: "إعادة", btnLogSession: "تسجيل", coachCueTitle: "إرشادات", sessionsDoneLabel: "الجلسات", activeMinutesLabel: "الدقائق النشطة", catalogTitle: "مكتبة التمارين", btnShuffle: "مزيج جديد", sportHistoryTitle: "السجل", btnClear: "مسح", waterTitle: "الترطيب", stepsTitle: "الخطوات", sleepTitle: "النوم", focusTitle: "مؤشر العافية", wellnessSub: "الماء والخطوات والنوم والمهام", todoTitle: "قائمة المهام", btnAdd: "إضافة", goalsTitle: "الأهداف", notesTitle: "الملاحظات", btnSaveNote: "حفظ", settingsTitle: "الإعدادات", prefName: "الاسم", prefWaterGoal: "هدف الماء", prefWorkDuration: "المدة (ثانية)", btnSaveSettings: "تطبيق", btnResetAll: "إعادة تعيين", phaseWork: "نشط", phaseRest: "استشفاء", toastSaved: "تم الحفظ", toastSessionLogged: "تم تسجيل الجلسة!" },
-    zh: { appTitle: "VitalFlow Studio", appSubtitle: "现代运动、日常习惯与无障碍辅助", themeBtn: "主题", exportBtn: "导出 JSON", tabSport: "运动与挑战", tabDaily: "日常与能量", tabGoals: "目标与笔记", tabSettings: "设置", sportStudioTitle: "现代功能训练工作室", sportStudioSub: "关节流、EMOM、低冲击HIIT、核心与平衡。", feelEnergized: "⚡ 精力充沛", feelBalanced: "🌿 状态平稳", feelTired: "🌙 舒缓", formatLabel: "训练形式", intensityLabel: "强度与组数", fmtAll: "全部", intLow: "舒缓 (2组)", intMed: "适中 (3组)", intHigh: "活力 (4组)", btnStart: "开始", btnPause: "暂停", btnNext: "下一个", btnReset: "重置", btnLogSession: "记录", coachCueTitle: "动作要点", sessionsDoneLabel: "已完成", activeMinutesLabel: "活跃分钟", catalogTitle: "现代动作库", btnShuffle: "新组合", sportHistoryTitle: "训练记录", btnClear: "清空", waterTitle: "饮水", stepsTitle: "步数", sleepTitle: "睡眠", focusTitle: "健康指数", wellnessSub: "综合饮水、步数、睡眠与任务", todoTitle: "每日清单", btnAdd: "添加", goalsTitle: "目标", notesTitle: "笔记", btnSaveNote: "保存", settingsTitle: "设置", prefName: "昵称", prefWaterGoal: "饮水目标", prefWorkDuration: "单组时长(秒)", btnSaveSettings: "应用", btnResetAll: "重置", phaseWork: "训练中", phaseRest: "休息恢复", toastSaved: "已保存", toastSessionLogged: "已记录训练！" },
-    ja: { appTitle: "VitalFlow Studio", appSubtitle: "モダン運動、日常習慣＆アクセシビリティ", themeBtn: "テーマ", exportBtn: "JSON保存", tabSport: "スポーツ＆挑戦", tabDaily: "デイリー", tabGoals: "目標＆メモ", tabSettings: "設定", sportStudioTitle: "モダンワークアウトスタジオ", sportStudioSub: "関節フロー、EMOM、低衝撃HIIT、体幹、バランス。", feelEnergized: "⚡ 絶好調", feelBalanced: "🌿 バランス", feelTired: "🌙 やさしく", formatLabel: "形式", intensityLabel: "強度とセット数", fmtAll: "すべて", intLow: "やさしい (2セット)", intMed: "標準 (3セット)", intHigh: "しっかり (4セット)", btnStart: "スタート", btnPause: "一時停止", btnNext: "次へ", btnReset: "リセット", btnLogSession: "記録", coachCueTitle: "ポイント", sessionsDoneLabel: "完了数", activeMinutesLabel: "アクティブ時間", catalogTitle: "種目ライブラリ", btnShuffle: "別メニュー", sportHistoryTitle: "履歴", btnClear: "クリア", waterTitle: "水分", stepsTitle: "歩数", sleepTitle: "睡眠", focusTitle: "ウェルネス", wellnessSub: "水分・歩数・睡眠・タスク", todoTitle: "チェックリスト", btnAdd: "追加", goalsTitle: "目標", notesTitle: "メモ", btnSaveNote: "保存", settingsTitle: "設定", prefName: "名前", prefWaterGoal: "水分目標", prefWorkDuration: "運動時間(秒)", btnSaveSettings: "適用", btnResetAll: "初期化", phaseWork: "運動中", phaseRest: "リカバリー", toastSaved: "保存しました", toastSessionLogged: "記録しました！" },
-    ko: { appTitle: "VitalFlow Studio", appSubtitle: "모던 운동, 일상 습관 & 접근성 지원", themeBtn: "테마", exportBtn: "JSON 저장", tabSport: "스포츠 & 챌린지", tabDaily: "일상", tabGoals: "목표 & 노트", tabSettings: "설정", sportStudioTitle: "모던 트레이닝 스튜디오", sportStudioSub: "관절 플로우, EMOM, 저충격 HIIT, 코어, 균형.", feelEnergized: "⚡ 에너지", feelBalanced: "🌿 균형", feelTired: "🌙 가볍게", formatLabel: "형식", intensityLabel: "강도 및 세트", fmtAll: "전체", intLow: "가벼움 (2세트)", intMed: "보통 (3세트)", intHigh: "활발함 (4세트)", btnStart: "시작", btnPause: "일시정지", btnNext: "다음", btnReset: "초기화", btnLogSession: "기록", coachCueTitle: "동작 팁", sessionsDoneLabel: "완료 세션", activeMinutesLabel: "활동 시간", catalogTitle: "운동 라이브러리", btnShuffle: "새 조합", sportHistoryTitle: "기록", btnClear: "지우기", waterTitle: "수분", stepsTitle: "걸음 수", sleepTitle: "수면", focusTitle: "웰니스 점수", wellnessSub: "수분, 걸음 수, 수면, 할 일", todoTitle: "체크리스트", btnAdd: "추가", goalsTitle: "목표", notesTitle: "노트", btnSaveNote: "저장", settingsTitle: "설정", prefName: "이름", prefWaterGoal: "수분 목표", prefWorkDuration: "운동 시간(초)", btnSaveSettings: "적용", btnResetAll: "초기화", phaseWork: "운동", phaseRest: "휴식", toastSaved: "저장됨", toastSessionLogged: "세션이 기록되었습니다!" },
-    ru: { appTitle: "VitalFlow Studio", appSubtitle: "Современный спорт, привычки и доступность", themeBtn: "Тема", exportBtn: "Экспорт JSON", tabSport: "Спорт и вызовы", tabDaily: "День", tabGoals: "Цели и заметки", tabSettings: "Настройки", sportStudioTitle: "Студия современных тренировок", sportStudioSub: "Поток, EMOM, низкоударный HIIT, кор и баланс.", feelEnergized: "⚡ Энергия", feelBalanced: "🌿 Баланс", feelTired: "🌙 Мягко", formatLabel: "Формат", intensityLabel: "Интенсивность и подходы", fmtAll: "Все", intLow: "Мягкая (2 подхода)", intMed: "Средняя (3 подхода)", intHigh: "Бодрая (4 подхода)", btnStart: "Старт", btnPause: "Пауза", btnNext: "Далее", btnReset: "Сброс", btnLogSession: "Записать", coachCueTitle: "Техника", sessionsDoneLabel: "Сессии", activeMinutesLabel: "Минуты", catalogTitle: "Упражнения", btnShuffle: "Новая смесь", sportHistoryTitle: "Журнал", btnClear: "Очистить", waterTitle: "Вода", stepsTitle: "Шаги", sleepTitle: "Сон", focusTitle: "Самочувствие", wellnessSub: "Вода, шаги, сон и задачи", todoTitle: "Чек-лист", btnAdd: "Добавить", goalsTitle: "Цели", notesTitle: "Заметки", btnSaveNote: "Сохранить", settingsTitle: "Настройки", prefName: "Имя", prefWaterGoal: "Цель по воде", prefWorkDuration: "Время (сек)", btnSaveSettings: "Применить", btnResetAll: "Сбросить", phaseWork: "РАБОТА", phaseRest: "ОТДЫХ", toastSaved: "Сохранено", toastSessionLogged: "Записано!" },
-    nl: { appTitle: "VitalFlow Studio", appSubtitle: "Modern sporten, dagelijks & toegankelijkheid", themeBtn: "Thema", exportBtn: "JSON-opslag", tabSport: "Sport & Uitdagingen", tabDaily: "Dagelijks", tabGoals: "Doelen & Notities", tabSettings: "Instellingen", sportStudioTitle: "Moderne Trainingsstudio", sportStudioSub: "Flow, EMOM, Low-Impact HIIT, Core & Balans.", feelEnergized: "⚡ Energie", feelBalanced: "🌿 In balans", feelTired: "🌙 Rustig", formatLabel: "Format", intensityLabel: "Intensiteit & Sets", fmtAll: "Alle", intLow: "Rustig (2 sets)", intMed: "Matig (3 sets)", intHigh: "Stevig (4 sets)", btnStart: "Starten", btnPause: "Pauze", btnNext: "Volgende", btnReset: "Resetten", btnLogSession: "Loggen", coachCueTitle: "Techniek", sessionsDoneLabel: "Sessies", activeMinutesLabel: "Minuten", catalogTitle: "Oefeningen", btnShuffle: "Nieuwe mix", sportHistoryTitle: "Logboek", btnClear: "Wissen", waterTitle: "Water", stepsTitle: "Stappen", sleepTitle: "Slaap", focusTitle: "Welzijn", wellnessSub: "Water, stappen, slaap & taken", todoTitle: "Checklist", btnAdd: "Toevoegen", goalsTitle: "Doelen", notesTitle: "Notities", btnSaveNote: "Opslaan", settingsTitle: "Instellingen", prefName: "Naam", prefWaterGoal: "Waterdoel", prefWorkDuration: "Oefenduur (sec)", btnSaveSettings: "Toepassen", btnResetAll: "Resetten", phaseWork: "ACTIEF", phaseRest: "HERSTEL", toastSaved: "Opgeslagen", toastSessionLogged: "Sessie gelogd!" }
+    de: { appTitle: "Handi+", appSubtitle: "Modernes Training, Alltag & Barrierefreiheit", themeBtn: "Design", exportBtn: "JSON-Export", tabSport: "Sport & Challenges", tabDaily: "Alltag & Energie", tabGoals: "Ziele & Notizen", tabSettings: "Einstellungen", sportStudioTitle: "Modernes Functional-Training-Studio", sportStudioSub: "Flow, EMOM, Low-Impact-HIIT, Core, Balance & Atem.", feelEnergized: "⚡ Voller Energie", feelBalanced: "🌿 Ausgeglichen", feelTired: "🌙 Müde / Sanft", formatLabel: "Trainingsformat", intensityLabel: "Intensität & Sätze", fmtAll: "Alle Formate", intLow: "Sanft (2 Sätze)", intMed: "Moderat (3 Sätze)", intHigh: "Kräftig (4 Sätze)", btnStart: "Starten", btnPause: "Pause", btnNext: "Weiter", btnReset: "Zurücksetzen", btnLogSession: "Einheit speichern", coachCueTitle: "Technik & Atmung", sessionsDoneLabel: "Einheiten", activeMinutesLabel: "Aktive Minuten", catalogTitle: "Moderne Übungsbibliothek", btnShuffle: "Neue Mischung", sportHistoryTitle: "Trainingsprotokoll", btnClear: "Löschen", waterTitle: "Flüssigkeit (Gläser)", stepsTitle: "Bewegung / Schritte", sleepTitle: "Schlaf (Stunden)", focusTitle: "Tages-Wohlbefinden", wellnessSub: "Wasser, Schritte, Schlaf & Aufgaben", todoTitle: "Tages-Checkliste", btnAdd: "Hinzufügen", goalsTitle: "Aktive Ziele", notesTitle: "Notizen", btnSaveNote: "Speichern", settingsTitle: "Einstellungen", prefName: "Vorname", prefWaterGoal: "Trinkziel", prefWorkDuration: "Übungsdauer (Sek.)", btnSaveSettings: "Speichern", btnResetAll: "Zurücksetzen", phaseWork: "AKTIV", phaseRest: "ERHOLUNG", toastSaved: "Gespeichert", toastSessionLogged: "Training gespeichert!" },
+    it: { appTitle: "Handi+", appSubtitle: "Sport moderno, quotidiano e accessibilità", themeBtn: "Tema", exportBtn: "Esporta JSON", tabSport: "Sport e Sfide", tabDaily: "Quotidiano", tabGoals: "Obiettivi e Note", tabSettings: "Impostazioni", sportStudioTitle: "Studio Allenamento Moderno", sportStudioSub: "Flow, EMOM, HIIT Basso Impatto, Core, Equilibrio.", feelEnergized: "⚡ Energia", feelBalanced: "🌿 Equilibrato", feelTired: "🌙 Dolce", formatLabel: "Formato", intensityLabel: "Intensità e Serie", fmtAll: "Tutti", intLow: "Dolce (2 serie)", intMed: "Moderata (3 serie)", intHigh: "Intensa (4 serie)", btnStart: "Avvia", btnPause: "Pausa", btnNext: "Avanti", btnReset: "Reimposta", btnLogSession: "Registra", coachCueTitle: "Indicazioni", sessionsDoneLabel: "Sedute", activeMinutesLabel: "Minuti attivi", catalogTitle: "Libreria esercizi", btnShuffle: "Nuova mix", sportHistoryTitle: "Diario", btnClear: "Svuota", waterTitle: "Idratazione", stepsTitle: "Passi", sleepTitle: "Sonno", focusTitle: "Benessere", wellnessSub: "Acqua, passi, sonno e attività", todoTitle: "Checklist", btnAdd: "Aggiungi", goalsTitle: "Obiettivi", notesTitle: "Note", btnSaveNote: "Salva", settingsTitle: "Impostazioni", prefName: "Nome", prefWaterGoal: "Obiettivo acqua", prefWorkDuration: "Durata (sec)", btnSaveSettings: "Applica", btnResetAll: "Ripristina", phaseWork: "ATTIVO", phaseRest: "RECUPERO", toastSaved: "Salvato", toastSessionLogged: "Allenamento registrato!" },
+    pt: { appTitle: "Handi+", appSubtitle: "Esporte moderno, cotidiano e acessibilidade", themeBtn: "Tema", exportBtn: "Salvar JSON", tabSport: "Esporte e Desafios", tabDaily: "Diário", tabGoals: "Metas e Notas", tabSettings: "Ajustes", sportStudioTitle: "Estúdio de Treino Moderno", sportStudioSub: "Flow, EMOM, HIIT Baixo Impacto, Core, Equilíbrio.", feelEnergized: "⚡ Energia", feelBalanced: "🌿 Equilibrado", feelTired: "🌙 Leve", formatLabel: "Formato", intensityLabel: "Intensidade e Séries", fmtAll: "Todos", intLow: "Leve (2 séries)", intMed: "Moderada (3 séries)", intHigh: "Intensa (4 séries)", btnStart: "Iniciar", btnPause: "Pausar", btnNext: "Próximo", btnReset: "Reiniciar", btnLogSession: "Registrar", coachCueTitle: "Dicas técnicas", sessionsDoneLabel: "Treinos", activeMinutesLabel: "Minutos ativos", catalogTitle: "Biblioteca de exercícios", btnShuffle: "Nova mistura", sportHistoryTitle: "Histórico", btnClear: "Limpar", waterTitle: "Hidratação", stepsTitle: "Passos", sleepTitle: "Sono", focusTitle: "Bem-estar", wellnessSub: "Água, passos, sono e tarefas", todoTitle: "Lista diária", btnAdd: "Adicionar", goalsTitle: "Metas", notesTitle: "Notas", btnSaveNote: "Salvar", settingsTitle: "Ajustes", prefName: "Nome", prefWaterGoal: "Meta de água", prefWorkDuration: "Duração (seg)", btnSaveSettings: "Aplicar", btnResetAll: "Redefinir", phaseWork: "ATIVO", phaseRest: "RECUPERAÇÃO", toastSaved: "Salvo", toastSessionLogged: "Treino registrado!" },
+    ar: { appTitle: "Handi+", appSubtitle: "رياضة حديثة، يوميات وإتاحة شاملة", themeBtn: "المظهر", exportBtn: "حفظ JSON", tabSport: "الرياضة والتحديات", tabDaily: "اليوميات", tabGoals: "الأهداف والملاحظات", tabSettings: "الإعدادات", sportStudioTitle: "استوديو التدريب الحديث", sportStudioSub: "مرونة، HIIT منخفض التأثير، ثبات وتوازن.", feelEnergized: "⚡ طاقة", feelBalanced: "🌿 متوازن", feelTired: "🌙 لطيف", formatLabel: "النمط", intensityLabel: "الشدة والمجموعات", fmtAll: "الكل", intLow: "لطيف (مجموعتان)", intMed: "متوسط (3 مجموعات)", intHigh: "نشيط (4 مجموعات)", btnStart: "ابدأ", btnPause: "إيقاف", btnNext: "التالي", btnReset: "إعادة", btnLogSession: "تسجيل", coachCueTitle: "إرشادات", sessionsDoneLabel: "الجلسات", activeMinutesLabel: "الدقائق النشطة", catalogTitle: "مكتبة التمارين", btnShuffle: "مزيج جديد", sportHistoryTitle: "السجل", btnClear: "مسح", waterTitle: "الترطيب", stepsTitle: "الخطوات", sleepTitle: "النوم", focusTitle: "مؤشر العافية", wellnessSub: "الماء والخطوات والنوم والمهام", todoTitle: "قائمة المهام", btnAdd: "إضافة", goalsTitle: "الأهداف", notesTitle: "الملاحظات", btnSaveNote: "حفظ", settingsTitle: "الإعدادات", prefName: "الاسم", prefWaterGoal: "هدف الماء", prefWorkDuration: "المدة (ثانية)", btnSaveSettings: "تطبيق", btnResetAll: "إعادة تعيين", phaseWork: "نشط", phaseRest: "استشفاء", toastSaved: "تم الحفظ", toastSessionLogged: "تم تسجيل الجلسة!" },
+    zh: { appTitle: "Handi+", appSubtitle: "现代运动、日常习惯与无障碍辅助", themeBtn: "主题", exportBtn: "导出 JSON", tabSport: "运动与挑战", tabDaily: "日常与能量", tabGoals: "目标与笔记", tabSettings: "设置", sportStudioTitle: "现代功能训练工作室", sportStudioSub: "关节流、EMOM、低冲击HIIT、核心与平衡。", feelEnergized: "⚡ 精力充沛", feelBalanced: "🌿 状态平稳", feelTired: "🌙 舒缓", formatLabel: "训练形式", intensityLabel: "强度与组数", fmtAll: "全部", intLow: "舒缓 (2组)", intMed: "适中 (3组)", intHigh: "活力 (4组)", btnStart: "开始", btnPause: "暂停", btnNext: "下一个", btnReset: "重置", btnLogSession: "记录", coachCueTitle: "动作要点", sessionsDoneLabel: "已完成", activeMinutesLabel: "活跃分钟", catalogTitle: "现代动作库", btnShuffle: "新组合", sportHistoryTitle: "训练记录", btnClear: "清空", waterTitle: "饮水", stepsTitle: "步数", sleepTitle: "睡眠", focusTitle: "健康指数", wellnessSub: "综合饮水、步数、睡眠与任务", todoTitle: "每日清单", btnAdd: "添加", goalsTitle: "目标", notesTitle: "笔记", btnSaveNote: "保存", settingsTitle: "设置", prefName: "昵称", prefWaterGoal: "饮水目标", prefWorkDuration: "单组时长(秒)", btnSaveSettings: "应用", btnResetAll: "重置", phaseWork: "训练中", phaseRest: "休息恢复", toastSaved: "已保存", toastSessionLogged: "已记录训练！" },
+    ja: { appTitle: "Handi+", appSubtitle: "モダン運動、日常習慣＆アクセシビリティ", themeBtn: "テーマ", exportBtn: "JSON保存", tabSport: "スポーツ＆挑戦", tabDaily: "デイリー", tabGoals: "目標＆メモ", tabSettings: "設定", sportStudioTitle: "モダンワークアウトスタジオ", sportStudioSub: "関節フロー、EMOM、低衝撃HIIT、体幹、バランス。", feelEnergized: "⚡ 絶好調", feelBalanced: "🌿 バランス", feelTired: "🌙 やさしく", formatLabel: "形式", intensityLabel: "強度とセット数", fmtAll: "すべて", intLow: "やさしい (2セット)", intMed: "標準 (3セット)", intHigh: "しっかり (4セット)", btnStart: "スタート", btnPause: "一時停止", btnNext: "次へ", btnReset: "リセット", btnLogSession: "記録", coachCueTitle: "ポイント", sessionsDoneLabel: "完了数", activeMinutesLabel: "アクティブ時間", catalogTitle: "種目ライブラリ", btnShuffle: "別メニュー", sportHistoryTitle: "履歴", btnClear: "クリア", waterTitle: "水分", stepsTitle: "歩数", sleepTitle: "睡眠", focusTitle: "ウェルネス", wellnessSub: "水分・歩数・睡眠・タスク", todoTitle: "チェックリスト", btnAdd: "追加", goalsTitle: "目標", notesTitle: "メモ", btnSaveNote: "保存", settingsTitle: "設定", prefName: "名前", prefWaterGoal: "水分目標", prefWorkDuration: "運動時間(秒)", btnSaveSettings: "適用", btnResetAll: "初期化", phaseWork: "運動中", phaseRest: "リカバリー", toastSaved: "保存しました", toastSessionLogged: "記録しました！" },
+    ko: { appTitle: "Handi+", appSubtitle: "모던 운동, 일상 습관 & 접근성 지원", themeBtn: "테마", exportBtn: "JSON 저장", tabSport: "스포츠 & 챌린지", tabDaily: "일상", tabGoals: "목표 & 노트", tabSettings: "설정", sportStudioTitle: "모던 트레이닝 스튜디오", sportStudioSub: "관절 플로우, EMOM, 저충격 HIIT, 코어, 균형.", feelEnergized: "⚡ 에너지", feelBalanced: "🌿 균형", feelTired: "🌙 가볍게", formatLabel: "형식", intensityLabel: "강도 및 세트", fmtAll: "전체", intLow: "가벼움 (2세트)", intMed: "보통 (3세트)", intHigh: "활발함 (4세트)", btnStart: "시작", btnPause: "일시정지", btnNext: "다음", btnReset: "초기화", btnLogSession: "기록", coachCueTitle: "동작 팁", sessionsDoneLabel: "완료 세션", activeMinutesLabel: "활동 시간", catalogTitle: "운동 라이브러리", btnShuffle: "새 조합", sportHistoryTitle: "기록", btnClear: "지우기", waterTitle: "수분", stepsTitle: "걸음 수", sleepTitle: "수면", focusTitle: "웰니스 점수", wellnessSub: "수분, 걸음 수, 수면, 할 일", todoTitle: "체크리스트", btnAdd: "추가", goalsTitle: "목표", notesTitle: "노트", btnSaveNote: "저장", settingsTitle: "설정", prefName: "이름", prefWaterGoal: "수분 목표", prefWorkDuration: "운동 시간(초)", btnSaveSettings: "적용", btnResetAll: "초기화", phaseWork: "운동", phaseRest: "휴식", toastSaved: "저장됨", toastSessionLogged: "세션이 기록되었습니다!" },
+    ru: { appTitle: "Handi+", appSubtitle: "Современный спорт, привычки и доступность", themeBtn: "Тема", exportBtn: "Экспорт JSON", tabSport: "Спорт и вызовы", tabDaily: "День", tabGoals: "Цели и заметки", tabSettings: "Настройки", sportStudioTitle: "Студия современных тренировок", sportStudioSub: "Поток, EMOM, низкоударный HIIT, кор и баланс.", feelEnergized: "⚡ Энергия", feelBalanced: "🌿 Баланс", feelTired: "🌙 Мягко", formatLabel: "Формат", intensityLabel: "Интенсивность и подходы", fmtAll: "Все", intLow: "Мягкая (2 подхода)", intMed: "Средняя (3 подхода)", intHigh: "Бодрая (4 подхода)", btnStart: "Старт", btnPause: "Пауза", btnNext: "Далее", btnReset: "Сброс", btnLogSession: "Записать", coachCueTitle: "Техника", sessionsDoneLabel: "Сессии", activeMinutesLabel: "Минуты", catalogTitle: "Упражнения", btnShuffle: "Новая смесь", sportHistoryTitle: "Журнал", btnClear: "Очистить", waterTitle: "Вода", stepsTitle: "Шаги", sleepTitle: "Сон", focusTitle: "Самочувствие", wellnessSub: "Вода, шаги, сон и задачи", todoTitle: "Чек-лист", btnAdd: "Добавить", goalsTitle: "Цели", notesTitle: "Заметки", btnSaveNote: "Сохранить", settingsTitle: "Настройки", prefName: "Имя", prefWaterGoal: "Цель по воде", prefWorkDuration: "Время (сек)", btnSaveSettings: "Применить", btnResetAll: "Сбросить", phaseWork: "РАБОТА", phaseRest: "ОТДЫХ", toastSaved: "Сохранено", toastSessionLogged: "Записано!" },
+    nl: { appTitle: "Handi+", appSubtitle: "Modern sporten, dagelijks & toegankelijkheid", themeBtn: "Thema", exportBtn: "JSON-opslag", tabSport: "Sport & Uitdagingen", tabDaily: "Dagelijks", tabGoals: "Doelen & Notities", tabSettings: "Instellingen", sportStudioTitle: "Moderne Trainingsstudio", sportStudioSub: "Flow, EMOM, Low-Impact HIIT, Core & Balans.", feelEnergized: "⚡ Energie", feelBalanced: "🌿 In balans", feelTired: "🌙 Rustig", formatLabel: "Format", intensityLabel: "Intensiteit & Sets", fmtAll: "Alle", intLow: "Rustig (2 sets)", intMed: "Matig (3 sets)", intHigh: "Stevig (4 sets)", btnStart: "Starten", btnPause: "Pauze", btnNext: "Volgende", btnReset: "Resetten", btnLogSession: "Loggen", coachCueTitle: "Techniek", sessionsDoneLabel: "Sessies", activeMinutesLabel: "Minuten", catalogTitle: "Oefeningen", btnShuffle: "Nieuwe mix", sportHistoryTitle: "Logboek", btnClear: "Wissen", waterTitle: "Water", stepsTitle: "Stappen", sleepTitle: "Slaap", focusTitle: "Welzijn", wellnessSub: "Water, stappen, slaap & taken", todoTitle: "Checklist", btnAdd: "Toevoegen", goalsTitle: "Doelen", notesTitle: "Notities", btnSaveNote: "Opslaan", settingsTitle: "Instellingen", prefName: "Naam", prefWaterGoal: "Waterdoel", prefWorkDuration: "Oefenduur (sec)", btnSaveSettings: "Toepassen", btnResetAll: "Resetten", phaseWork: "ACTIEF", phaseRest: "HERSTEL", toastSaved: "Opgeslagen", toastSessionLogged: "Sessie gelogd!" }
   };
 
   function defaultState() {
@@ -2835,7 +2855,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "vitalflow-studio-complet.json";
+      a.download = "handi-plus-complet.json";
       document.body.appendChild(a);
       a.click();
       a.remove();
