@@ -94,7 +94,7 @@ gap: 8px;
 text-decoration: none;
 touch-action: manipulation;
 position: relative;
-z-index: 1;
+z-index: 2;
 transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 button:active, .ext-link:active { transform: scale(0.98); }
@@ -584,7 +584,7 @@ text-align: center;
 position: relative;
 overflow: hidden;
 }
-.coach-svg { width: 100%; max-width: 240px; height: 240px; display: block; margin: 0 auto; }
+.coach-svg { width: 100%; max-width: 240px; height: 240px; display: block; margin: 0 auto; pointer-events: none; }
 .coach-hud { display: flex; flex-direction: column; gap: 12px; }
 .chrono-ring-wrap {
 display: flex;
@@ -1530,22 +1530,16 @@ breathCycles: 0,
 scanId: null,
 scanIdx: 0
 };
-​/* Sécurité anti-blocage : si un bouton ou lien est cliqué à l'intérieur d'un conteneur parent,
-on s'assure que rien n'intercepte ou n'annule le clic inutilement */
-function slideToElement(targetEl) {
+​function slideToElement(targetEl) {
 if (!targetEl) return;
-requestAnimationFrame(function () {
+try {
 const topbar = document.querySelector('.topbar');
 const offset = (topbar ? topbar.offsetHeight : 64) + 12;
 const rect = targetEl.getBoundingClientRect();
 const absoluteTop = rect.top + (window.pageYOffset || document.documentElement.scrollTop || 0);
 const destination = Math.max(0, absoluteTop - offset);
-try {
-window.scrollTo({ top: destination, behavior: 'smooth' });
-} catch (_) {
-window.scrollTo(0, destination);
-}
-});
+window.scrollTo({ top: destination, behavior: 'auto' });
+} catch (_) {}
 }
 ​function escapeHtml(s) {
 return String(s).replace(/[&<>"']/g, function (m) {
