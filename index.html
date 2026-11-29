@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HandiVie+ — Compagnon d'Autonomie, Accessibilité, Sport & Loisirs</title>
   <meta name="theme-color" content="#1e3a8a" />
+  <meta name="description" content="Suite complète d'autonomie, communication CAA, sous-titrage, santé, lecteur FALC, sport adapté et urgence ICE pour personnes en situation de handicap." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -35,9 +36,10 @@
       --letter-spacing: 0px;
       --word-spacing: 0px;
       --font-main: 'Plus Jakarta Sans', 'Noto Naskh Arabic', system-ui, -apple-system, sans-serif;
-      --shadow-lg: 0 6px 18px rgba(15, 23, 42, 0.05);
-      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
+
     body.mode-contrast {
       --bg-page: #000000;
       --bg-solid: #000000;
@@ -59,14 +61,22 @@
       --shadow-lg: none;
       --shadow-sm: none;
     }
+
     body.mode-dys {
       --font-main: 'Atkinson Hyperlegible', 'Noto Naskh Arabic', system-ui, sans-serif;
       --line-height: 1.88;
       --letter-spacing: 0.035em;
       --word-spacing: 0.16em;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
       min-height: 100vh;
@@ -78,8 +88,37 @@
       line-height: var(--line-height);
       letter-spacing: var(--letter-spacing);
       word-spacing: var(--word-spacing);
+      -webkit-font-smoothing: antialiased;
     }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 14px;
+      z-index: 2000;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 10px; }
+
     button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+
     button, .ext-link {
       cursor: pointer;
       border: 2px solid transparent;
@@ -93,20 +132,31 @@
       gap: 8px;
       text-decoration: none;
       touch-action: manipulation;
-      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
-    button:active, .ext-link:active { transform: scale(0.98); }
+    button:hover:not(:disabled), .ext-link:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+    button:active:not(:disabled), .ext-link:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
     button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
       outline: 3px solid var(--primary);
       outline-offset: 2px;
     }
-    .scan-active { outline: 4px solid var(--primary) !important; outline-offset: 2px !important; }
+
+    .scan-active {
+      outline: 4px solid var(--primary) !important;
+      outline-offset: 3px !important;
+      box-shadow: 0 0 0 6px rgba(30, 58, 138, 0.2) !important;
+    }
+
     .reading-ruler {
       position: fixed;
       left: 0;
       right: 0;
       height: 54px;
-      background: rgba(30, 58, 138, 0.08);
+      background: rgba(30, 58, 138, 0.09);
       border-top: 2px solid var(--primary);
       border-bottom: 2px solid var(--primary);
       pointer-events: none;
@@ -114,6 +164,7 @@
       display: none;
     }
     body.ruler-on .reading-ruler { display: block; }
+
     .screen-flash {
       position: fixed;
       inset: 0;
@@ -123,7 +174,8 @@
       z-index: 1300;
       transition: opacity 0.15s ease;
     }
-    .screen-flash.on { opacity: 0.9; }
+    .screen-flash.on { opacity: 0.92; }
+
     .topbar {
       position: sticky;
       top: 0;
@@ -131,9 +183,10 @@
       background: var(--surface);
       border-bottom: 1.5px solid var(--border);
       padding: 10px 14px;
+      backdrop-filter: blur(8px);
     }
     .topbar-inner {
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -142,6 +195,7 @@
       gap: 8px;
     }
     .cluster { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+
     .chip-btn {
       background: var(--surface-2);
       border: 1.5px solid var(--border);
@@ -152,6 +206,7 @@
     }
     .chip-btn.on { background: var(--primary); border-color: var(--primary); color: #ffffff; }
     body.mode-contrast .chip-btn.on { color: #000000; }
+
     .lang-picker {
       background: var(--surface-2);
       border: 1.5px solid var(--border);
@@ -176,6 +231,7 @@
       border-color: #065f46;
     }
     body.mode-contrast .btn-pro-badge.active-sub { color: #000000; }
+
     .btn-dl-badge {
       background: var(--surface-2);
       color: var(--text);
@@ -192,12 +248,14 @@
       padding: 7px 13px;
       font-size: 0.88em;
     }
-    .shell { max-width: 1160px; margin: 0 auto; padding: 18px 14px 96px; }
+
+    .shell { max-width: 1180px; margin: 0 auto; padding: 18px 14px 104px; }
+
     .hero-banner {
       background: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: var(--radius-xl);
-      padding: 20px 22px;
+      padding: 22px 24px;
       box-shadow: var(--shadow-lg);
       margin-bottom: 16px;
     }
@@ -208,8 +266,9 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .hero-title { margin: 0; font-size: 1.65em; font-weight: 800; }
-    .hero-sub { margin: 4px 0 0; color: var(--muted); font-size: 0.98em; }
+    .hero-title { margin: 0; font-size: 1.7em; font-weight: 800; letter-spacing: -0.01em; }
+    .hero-sub { margin: 5px 0 0; color: var(--muted); font-size: 0.98em; }
+
     .pill-tag {
       display: inline-flex;
       align-items: center;
@@ -226,6 +285,7 @@
     .tag-pro { background: var(--surface-2); color: var(--muted); }
     .tag-ok { background: var(--success-soft); color: var(--success); border-color: var(--success); }
     .tag-warn { background: var(--danger-soft); color: var(--danger-dark); border-color: var(--danger); }
+
     .hero-footer {
       margin-top: 14px;
       padding-top: 12px;
@@ -237,6 +297,7 @@
       gap: 10px;
       font-size: 0.9em;
     }
+
     .trial-banner {
       margin-top: 12px;
       padding: 12px 16px;
@@ -255,21 +316,23 @@
       border-color: var(--danger);
       color: var(--danger-dark);
     }
+
     .profiles-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .profile-pill {
       background: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: 999px;
       min-height: 42px;
-      padding: 7px 14px;
+      padding: 7px 15px;
       font-size: 0.88em;
       box-shadow: var(--shadow-sm);
     }
     .profile-pill.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
     body.mode-contrast .profile-pill.active { color: #000000; }
+
     .module-nav {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
       gap: 8px;
       margin-bottom: 18px;
     }
@@ -284,19 +347,30 @@
       text-align: center;
       box-shadow: var(--shadow-sm);
     }
-    .module-tab.active { background: var(--primary); border-color: var(--primary-dark); color: #ffffff; }
+    .module-tab.active {
+      background: var(--primary);
+      border-color: var(--primary-dark);
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(30, 58, 138, 0.2);
+    }
     body.mode-contrast .module-tab.active { color: #000000; }
+
     .module-panel {
       display: none;
       background: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: var(--radius-xl);
-      padding: 22px;
+      padding: 24px;
       box-shadow: var(--shadow-lg);
-      scroll-margin-top: 84px;
+      scroll-margin-top: 86px;
       position: relative;
     }
-    .module-panel.active { display: block; }
+    .module-panel.active { display: block; animation: fadePanel 0.22s ease; }
+    @keyframes fadePanel {
+      from { opacity: 0.75; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .locked-gate-card {
       background: var(--danger-soft);
       border: 2px solid var(--danger);
@@ -305,25 +379,37 @@
       text-align: center;
       margin-bottom: 16px;
     }
-    .panel-title { margin: 0 0 6px; font-size: 1.35em; font-weight: 800; }
+
+    .panel-title { margin: 0 0 6px; font-size: 1.38em; font-weight: 800; }
     .panel-sub { margin: 0 0 16px; color: var(--muted); }
+
     .btn-blue { background: var(--primary); color: #ffffff; border-color: var(--primary-dark); }
     body.mode-contrast .btn-blue { color: #000000; }
     .btn-green { background: var(--success); color: #ffffff; border-color: #065f46; }
     body.mode-contrast .btn-green { color: #000000; }
     .btn-amber { background: var(--surface-3); color: var(--text); border-color: var(--border-strong); }
     .btn-soft { background: var(--surface-2); border: 1.5px solid var(--border); }
+
     .stage-box {
       background: var(--surface-2);
       border: 1.5px solid var(--border-strong);
       border-radius: var(--radius-lg);
-      padding: 16px;
+      padding: 18px;
       margin-bottom: 14px;
-      scroll-margin-top: 84px;
+      scroll-margin-top: 86px;
     }
-    .stage-text { font-size: 1.35em; font-weight: 800; min-height: 42px; margin-bottom: 12px; }
+    .stage-text {
+      font-size: 1.38em;
+      font-weight: 800;
+      min-height: 44px;
+      margin-bottom: 12px;
+      overflow-wrap: anywhere;
+    }
+
     .row-flex { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
-    input[type="text"], input[type="time"], input[type="tel"], input[type="date"], input[type="email"], input[type="password"], textarea, select.std-select {
+
+    input[type="text"], input[type="time"], input[type="tel"], input[type="date"],
+    input[type="email"], input[type="password"], input[type="number"], textarea, select.std-select {
       background: var(--surface-2);
       border: 1.5px solid var(--border);
       border-radius: var(--radius-md);
@@ -331,9 +417,11 @@
       min-height: 48px;
       flex: 1 1 200px;
     }
+    input[type="checkbox"] { accent-color: var(--primary); cursor: pointer; }
+
     .caa-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
       gap: 10px;
       margin-top: 12px;
     }
@@ -341,31 +429,35 @@
       background: var(--surface-2);
       border: 1.5px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 14px 10px;
+      padding: 14px 12px;
       min-height: 112px;
       flex-direction: column;
       text-align: center;
       gap: 6px;
     }
-    .caa-tile:hover { border-color: var(--primary); }
+    .caa-tile:hover { border-color: var(--primary); background: var(--surface); }
+
     .priority-card {
       background: var(--surface-2);
       color: var(--text);
       border: 2px solid var(--primary);
       border-radius: var(--radius-xl);
-      padding: 22px;
+      padding: 24px;
       text-align: center;
       margin-bottom: 16px;
     }
+
     .box-card {
       background: var(--surface-2);
       border: 1.5px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 16px;
       margin-bottom: 14px;
-      scroll-margin-top: 84px;
+      scroll-margin-top: 86px;
     }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(285px, 1fr)); gap: 14px; }
+
     .item-strip {
       background: var(--surface);
       border: 1.5px solid var(--border);
@@ -378,11 +470,13 @@
       justify-content: space-between;
       gap: 10px;
     }
+
     .bar-bg { height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; margin: 12px 0; }
     .bar-fill { height: 100%; width: 100%; background: var(--primary); transition: width 0.35s linear; }
+
     .orb-breath {
-      width: 144px;
-      height: 144px;
+      width: 148px;
+      height: 148px;
       border-radius: 50%;
       margin: 14px auto;
       background: var(--primary);
@@ -392,10 +486,12 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 12px;
+      padding: 14px;
+      box-shadow: 0 10px 24px rgba(30, 58, 138, 0.22);
       transition: transform 3.8s ease-in-out;
     }
     body.mode-contrast .orb-breath { color: #000000; }
+
     .simon-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 420px; margin: 14px auto; }
     .simon-pad {
       min-height: 92px;
@@ -415,12 +511,15 @@
       transform: scale(1.03);
     }
     body.mode-contrast .simon-pad.lit { color: #000000; }
+
     .odd-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
     .odd-card { min-height: 76px; background: var(--surface); border: 2px solid var(--border); font-size: 1.15em; font-weight: 800; }
     .odd-card:hover { border-color: var(--primary); }
+
     .pairs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
     .pair-card { min-height: 72px; background: var(--surface); border: 2px solid var(--border); font-weight: 800; }
     .pair-card.matched { background: var(--primary-soft); border-color: var(--primary); }
+
     .ice-hero { background: var(--danger); color: #ffffff; border-radius: var(--radius-lg); padding: 20px; margin-bottom: 16px; }
     .ice-dial { background: #ffffff; color: var(--danger-dark); font-weight: 900; margin-top: 8px; }
     .ice-preview {
@@ -431,6 +530,7 @@
       margin-top: 14px;
       color: var(--text);
     }
+
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -451,7 +551,9 @@
       max-height: 90vh;
       overflow-y: auto;
       padding: 22px;
+      box-shadow: var(--shadow-lg);
     }
+
     .pay-method-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
@@ -474,6 +576,7 @@
       border-color: var(--primary-dark);
     }
     body.mode-contrast .pay-method-btn.active { color: #000000; }
+
     .pay-panel {
       background: var(--surface-2);
       border: 1.5px solid var(--border);
@@ -481,6 +584,7 @@
       padding: 14px;
       margin-bottom: 14px;
     }
+
     .toast-msg {
       position: fixed;
       bottom: 20px;
@@ -488,7 +592,7 @@
       transform: translateX(-50%);
       background: #111827;
       color: #ffffff;
-      padding: 10px 18px;
+      padding: 11px 18px;
       border-radius: 999px;
       font-weight: 700;
       font-size: 0.9em;
@@ -496,6 +600,7 @@
       display: none;
       max-width: 92vw;
       text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
     }
     .toast-msg.show { display: block; }
 
@@ -524,7 +629,7 @@
       text-align: center;
     }
     .sport-stat-val { font-size: 1.3em; font-weight: 800; display: block; }
-    .sport-stat-lbl { font-size: 0.78em; opacity: 0.85; }
+    .sport-stat-lbl { font-size: 0.78em; opacity: 0.88; }
     .sport-handicap-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -575,7 +680,7 @@
       border-radius: var(--radius-lg);
       padding: 16px;
       margin-top: 12px;
-      scroll-margin-top: 84px;
+      scroll-margin-top: 86px;
     }
     .series-step-row {
       display: flex;
@@ -616,7 +721,7 @@
       grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 20px;
       align-items: center;
-      scroll-margin-top: 84px;
+      scroll-margin-top: 86px;
     }
     .coach-arena.rest-mode {
       background: linear-gradient(180deg, #064e3b 0%, #0f172a 100%);
@@ -683,7 +788,7 @@
       margin-bottom: 14px;
       display: none;
       animation: popIn 0.35s ease;
-      scroll-margin-top: 84px;
+      scroll-margin-top: 86px;
     }
     .sport-celebration.show { display: block; }
     @keyframes popIn { 0% { transform: scale(0.92); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
@@ -700,19 +805,20 @@
   </style>
 </head>
 <body>
-  <div class="reading-ruler" id="readingRuler"></div>
-  <div class="screen-flash" id="screenFlash"></div>
+  <a class="skip-link" href="#mainContent">Aller au contenu principal</a>
+  <div class="reading-ruler" id="readingRuler" aria-hidden="true"></div>
+  <div class="screen-flash" id="screenFlash" aria-hidden="true"></div>
   <div class="toast-msg" id="toastMsg" role="status" aria-live="polite"></div>
 
   <header class="topbar" aria-label="Outils d'accessibilité et langue">
     <div class="topbar-inner">
       <div class="cluster">
-        <button type="button" class="chip-btn" id="btnFontDown">A-</button>
-        <button type="button" class="chip-btn" id="btnFontUp">A+</button>
-        <button type="button" class="chip-btn" id="btnContrast">Contraste</button>
-        <button type="button" class="chip-btn" id="btnDys">DYS</button>
-        <button type="button" class="chip-btn" id="btnRuler">Règle</button>
-        <button type="button" class="chip-btn" id="btnScan">Balayage</button>
+        <button type="button" class="chip-btn" id="btnFontDown" aria-label="Réduire la taille du texte">A-</button>
+        <button type="button" class="chip-btn" id="btnFontUp" aria-label="Augmenter la taille du texte">A+</button>
+        <button type="button" class="chip-btn" id="btnContrast" aria-pressed="false">Contraste</button>
+        <button type="button" class="chip-btn" id="btnDys" aria-pressed="false">DYS</button>
+        <button type="button" class="chip-btn" id="btnRuler" aria-pressed="false">Règle</button>
+        <button type="button" class="chip-btn" id="btnScan" aria-pressed="false">Balayage</button>
         <button type="button" class="chip-btn" id="btnReadScreen">Lire</button>
       </div>
       <div class="cluster">
@@ -731,7 +837,7 @@
     </div>
   </header>
 
-  <main class="shell">
+  <main class="shell" id="mainContent" tabindex="-1">
     <section class="hero-banner">
       <div class="hero-header">
         <div>
@@ -776,7 +882,7 @@
     </nav>
 
     <!-- MODULE 1: PARLER & ÉCOUTER -->
-    <section class="module-panel active" id="panel-speak">
+    <section class="module-panel active" id="panel-speak" aria-labelledby="speakHead">
       <div class="locked-gate-card" id="lock-speak" style="display:none;">
         <h3 style="margin:0 0 8px;">Période d'essai de 7 jours terminée — Fonctionnalité verrouillée</h3>
         <p style="margin:0 0 14px;">Activez l'abonnement à <strong>2,00 €/mois</strong> pour déverrouiller immédiatement Parler & Écouter et toutes les fonctionnalités.</p>
@@ -801,6 +907,7 @@
           </div>
         </div>
         <div class="row-flex">
+          <label class="sr-only" for="customInput">Phrase personnalisée</label>
           <input type="text" id="customInput" placeholder="Écrire une phrase personnalisée..." />
           <button type="button" class="btn-blue" id="btnAddSpeak">Dire</button>
         </div>
@@ -809,7 +916,7 @@
     </section>
 
     <!-- MODULE 2: PASS PRIORITAIRE -->
-    <section class="module-panel" id="panel-priority">
+    <section class="module-panel" id="panel-priority" aria-labelledby="prioHead">
       <div class="locked-gate-card" id="lock-priority" style="display:none;">
         <h3 style="margin:0 0 8px;">Période d'essai de 7 jours terminée — Fonctionnalité verrouillée</h3>
         <p style="margin:0 0 14px;">Activez l'abonnement à <strong>2,00 €/mois</strong> pour déverrouiller immédiatement le Pass Prioritaire.</p>
@@ -831,6 +938,7 @@
         <div class="box-card">
           <h3 style="margin-top:0;">Personnaliser mon message d'accueil</h3>
           <div class="row-flex" style="margin-bottom:0;">
+            <label class="sr-only" for="prioPresetSelect">Message prédéfini</label>
             <select class="std-select" id="prioPresetSelect">
               <option value="Je suis titulaire d'une carte de priorité / mobilité inclusion. Merci de me faciliter le passage.">Accès prioritaire file d'attente / caisse</option>
               <option value="J'ai un handicap invisible qui rend la station debout pénible. Merci de me laisser une place assise.">Besoin d'une place assise (handicap invisible)</option>
@@ -843,7 +951,7 @@
     </section>
 
     <!-- MODULE 3: PILULIER & JOUR -->
-    <section class="module-panel" id="panel-health">
+    <section class="module-panel" id="panel-health" aria-labelledby="healthHead">
       <div class="locked-gate-card" id="lock-health" style="display:none;">
         <h3 style="margin:0 0 8px;">Période d'essai de 7 jours terminée — Fonctionnalité verrouillée</h3>
         <p style="margin:0 0 14px;">Activez l'abonnement à <strong>2,00 €/mois</strong> pour déverrouiller immédiatement Pilulier & Jour.</p>
@@ -862,7 +970,9 @@
           </div>
         </div>
         <div class="row-flex">
+          <label class="sr-only" for="medTime">Heure de prise</label>
           <input type="time" id="medTime" value="08:30" />
+          <label class="sr-only" for="medName">Nom du traitement ou soin</label>
           <input type="text" id="medName" placeholder="Ex. Traitement matin, séance kiné, rdv médecin..." />
           <button type="button" class="btn-green" id="btnAddMed">Ajouter</button>
           <button type="button" class="btn-soft" id="btnShareLog">Copier le bilan</button>
@@ -872,7 +982,7 @@
     </section>
 
     <!-- MODULE 4: LECTEUR FALC -->
-    <section class="module-panel" id="panel-falc">
+    <section class="module-panel" id="panel-falc" aria-labelledby="falcHead">
       <div class="locked-gate-card" id="lock-falc" style="display:none;">
         <h3 style="margin:0 0 8px;">Période d'essai de 7 jours terminée — Fonctionnalité verrouillée</h3>
         <p style="margin:0 0 14px;">Activez l'abonnement à <strong>2,00 €/mois</strong> pour déverrouiller immédiatement le Lecteur FALC.</p>
@@ -882,6 +992,7 @@
         <h2 class="panel-title" id="falcHead">Assistant de Lecture Facile (FALC / DYS) & Numéros Utiles</h2>
         <p class="panel-sub" id="falcLead">Collez un courrier administratif, une ordonnance ou une notice : l'outil découpe les syllabes et le lit lentement.</p>
         <div class="box-card">
+          <label class="sr-only" for="falcInput">Texte à lire ou découper</label>
           <textarea id="falcInput" rows="3" style="width:100%;margin-bottom:10px;" placeholder="Collez ici un texte difficile à lire...">Votre dossier de renouvellement de Carte Mobilité Inclusion est en cours de traitement par la maison départementale.</textarea>
           <div class="row-flex" style="margin-bottom:10px;">
             <button type="button" class="btn-blue" id="btnProcessFalc">Découper en syllabes & Lire</button>
@@ -889,7 +1000,7 @@
             <button type="button" class="btn-soft" id="btnClearFalc">Effacer</button>
           </div>
           <div id="falcStats" style="font-size:0.9em;color:var(--muted);margin-bottom:8px;">Mots : 0</div>
-          <div id="falcOutput" style="font-size:1.2em;font-weight:700;padding:12px;background:var(--surface);border-radius:10px;border:1px solid var(--border);"></div>
+          <div id="falcOutput" style="font-size:1.2em;font-weight:700;padding:12px;background:var(--surface);border-radius:10px;border:1px solid var(--border);min-height:48px;"></div>
         </div>
         <div class="box-card">
           <h3 style="margin-top:0;">Numéros d'urgence accessibles</h3>
@@ -900,7 +1011,7 @@
     </section>
 
     <!-- MODULE 5: CALME & TEMPS -->
-    <section class="module-panel" id="panel-calm">
+    <section class="module-panel" id="panel-calm" aria-labelledby="calmHead">
       <div class="locked-gate-card" id="lock-calm" style="display:none;">
         <h3 style="margin:0 0 8px;">Période d'essai de 7 jours terminée — Fonctionnalité verrouillée</h3>
         <p style="margin:0 0 14px;">Activez l'abonnement à <strong>2,00 €/mois</strong> pour déverrouiller immédiatement Calme & Temps.</p>
@@ -926,7 +1037,7 @@
           </div>
           <div class="box-card" style="text-align:center;">
             <h3 style="margin-top:0;">Respiration Apaisante</h3>
-            <div class="orb-breath" id="breathCircle">Inspirez</div>
+            <div class="orb-breath" id="breathCircle" role="status" aria-live="polite">Inspirez</div>
             <div id="breathCycles" style="font-weight:700;margin-bottom:10px;color:var(--muted);">Cycles complétés : 0</div>
             <div class="row-flex" style="justify-content:center;margin-bottom:0;">
               <button type="button" class="btn-green" id="btnBreathStart">Lancer / Arrêter</button>
@@ -937,7 +1048,7 @@
     </section>
 
     <!-- MODULE 6: LOISIRS & JEUX -->
-    <section class="module-panel" id="panel-games">
+    <section class="module-panel" id="panel-games" aria-labelledby="gamesHead">
       <div class="locked-gate-card" id="lock-games" style="display:none;">
         <h3 style="margin:0 0 8px;">Période d'essai de 7 jours terminée — Fonctionnalité verrouillée</h3>
         <p style="margin:0 0 14px;">Activez l'abonnement à <strong>2,00 €/mois</strong> pour déverrouiller immédiatement Loisirs & Jeux.</p>
@@ -1010,6 +1121,7 @@
           <div class="box-card">
             <h3 style="margin-top:0;">6. Aide : Courses & Avant de Sortir</h3>
             <div class="row-flex">
+              <label class="sr-only" for="shopInput">Ajouter un article à la liste</label>
               <input type="text" id="shopInput" placeholder="Ajouter un article (ex. Pain, Eau, Clés)..." />
               <button type="button" class="btn-blue" id="btnAddShop">Ajouter</button>
               <button type="button" class="btn-soft" id="btnReadShop">Lire la liste</button>
@@ -1021,7 +1133,7 @@
     </section>
 
     <!-- MODULE 7: SPORT, FITNESS & SANTÉ ADAPTÉ -->
-    <section class="module-panel" id="panel-sport">
+    <section class="module-panel" id="panel-sport" aria-labelledby="sportHead">
       <div class="locked-gate-card" id="lock-sport" style="display:none;">
         <h3 style="margin:0 0 8px;">Période d'essai de 7 jours terminée — Fonctionnalité verrouillée</h3>
         <p style="margin:0 0 14px;">Activez l'abonnement à <strong>2,00 €/mois</strong> pour déverrouiller immédiatement Sport & Santé.</p>
@@ -1033,7 +1145,7 @@
             <span class="pill-tag" style="background:rgba(255,255,255,0.16);color:#ffffff;border-color:rgba(255,255,255,0.3);">COACH FITNESS ADAPTÉ & SANTÉ PRO</span>
             <span id="sportStreakBadge" class="pill-tag" style="background:#10b981;color:#ffffff;border:none;">Jour 1 • Série active</span>
           </div>
-          <h2 class="panel-title" style="color:#ffffff;margin-bottom:4px;">Sport, Fitness & Santé Adaptés par Handicap</h2>
+          <h2 class="panel-title" id="sportHead" style="color:#ffffff;margin-bottom:4px;">Sport, Fitness & Santé Adaptés par Handicap</h2>
           <p style="margin:0;opacity:0.92;font-size:0.95em;">Votre série du jour est sélectionnée et sauvegardée automatiquement : le lendemain, vous retrouvez directement la série du jour suivant prête à démarrer avec un repos après chaque exercice sauf le dernier.</p>
           <div class="sport-stats-ribbon">
             <div class="sport-stat-box">
@@ -1113,7 +1225,6 @@
           <div class="bar-bg" style="margin:6px 0;"><div class="bar-fill" id="sportProgBar" style="width:3%;"></div></div>
           <div id="sportProgInfo" style="font-size:0.88em;color:var(--muted);font-weight:700;">Intensité progressive du jour : Niveau 1 • 5 exercices adaptés</div>
 
-          <!-- SÉRIE D'EXERCICES AFFICHÉE LORS DE LA SÉLECTION D'UN DÉFI -->
           <div class="challenge-series-drawer" id="challengeSeriesDrawer">
             <div class="row-flex" style="justify-content:space-between;margin-bottom:10px;">
               <div>
@@ -1236,7 +1347,7 @@
     </section>
 
     <!-- MODULE 8: 20 AIDES -->
-    <section class="module-panel" id="panel-aids20">
+    <section class="module-panel" id="panel-aids20" aria-labelledby="aids20Head">
       <div class="locked-gate-card" id="lock-aids20" style="display:none;">
         <h3 style="margin:0 0 8px;">Période d'essai de 7 jours terminée — Fonctionnalité verrouillée</h3>
         <p style="margin:0 0 14px;">Activez l'abonnement à <strong>2,00 €/mois</strong> pour déverrouiller immédiatement les 20 Aides.</p>
@@ -1248,6 +1359,7 @@
         <div class="box-card">
           <h3 style="margin-top:0;">7. Check-list Avant de Sortir</h3>
           <div class="row-flex">
+            <label class="sr-only" for="exitCheckInput">Ajouter un élément à la check-list</label>
             <input type="text" id="exitCheckInput" placeholder="Ajouter un point (ex. Carte priorité, Eau, Clés)..." />
             <button type="button" class="btn-blue" id="btnAddExitCheck">Ajouter</button>
             <button type="button" class="btn-soft" id="btnReadExitCheck">Lire</button>
@@ -1258,6 +1370,7 @@
           <div class="box-card">
             <h3 style="margin-top:0;">8. Routine Matin & Soir</h3>
             <div class="row-flex">
+              <label class="sr-only" for="routineInput">Ajouter une routine</label>
               <input type="text" id="routineInput" placeholder="Ex. Brosser les dents, Préparer le sac..." />
               <button type="button" class="btn-blue" id="btnAddRoutine">Ajouter</button>
             </div>
@@ -1266,8 +1379,11 @@
           <div class="box-card">
             <h3 style="margin-top:0;">9. Rendez-vous Médicaux & Kiné</h3>
             <div class="row-flex">
+              <label class="sr-only" for="apptDate">Date du rendez-vous</label>
               <input type="date" id="apptDate" />
+              <label class="sr-only" for="apptTime">Heure du rendez-vous</label>
               <input type="time" id="apptTime" value="10:00" />
+              <label class="sr-only" for="apptLabel">Intitulé du rendez-vous</label>
               <input type="text" id="apptLabel" placeholder="Ex. Médecin traitant, Kiné, Lieu..." />
               <button type="button" class="btn-green" id="btnAddAppt">Ajouter</button>
             </div>
@@ -1289,6 +1405,7 @@
           <div class="box-card">
             <h3 style="margin-top:0;">11. Message SMS Rapide à un Proche</h3>
             <div class="row-flex">
+              <label class="sr-only" for="quickSmsSelect">Choisir un message SMS</label>
               <select class="std-select" id="quickSmsSelect">
                 <option value="Je suis bien arrivé à destination.">Je suis bien arrivé à destination.</option>
                 <option value="Peux-tu m'appeler quand tu as un moment ?">Peux-tu m'appeler quand tu as un moment ?</option>
@@ -1324,7 +1441,9 @@
           <div class="box-card">
             <h3 style="margin-top:0;">14. Répertoire des Contacts Utiles</h3>
             <div class="row-flex">
+              <label class="sr-only" for="contactLabel">Nom ou rôle du contact</label>
               <input type="text" id="contactLabel" placeholder="Nom ou rôle (ex. Docteur, Taxi PMR)" />
+              <label class="sr-only" for="contactTel">Téléphone du contact</label>
               <input type="tel" id="contactTel" placeholder="Téléphone" />
               <button type="button" class="btn-blue" id="btnAddContact">Ajouter</button>
             </div>
@@ -1333,7 +1452,9 @@
           <div class="box-card">
             <h3 style="margin-top:0;">15. Carnet de Repères & Codes</h3>
             <div class="row-flex">
+              <label class="sr-only" for="clueTitle">Intitulé du repère</label>
               <input type="text" id="clueTitle" placeholder="Repère (ex. Digicode, Place parking)" />
+              <label class="sr-only" for="clueValue">Valeur ou détail du repère</label>
               <input type="text" id="clueValue" placeholder="Valeur / détail" />
               <button type="button" class="btn-blue" id="btnAddClue">Enregistrer</button>
             </div>
@@ -1344,7 +1465,9 @@
           <div class="box-card">
             <h3 style="margin-top:0;">16. Aide Budget & Dépenses du Jour</h3>
             <div class="row-flex">
+              <label class="sr-only" for="budgetLabel">Libellé de dépense</label>
               <input type="text" id="budgetLabel" placeholder="Dépense (ex. Boulangerie, Bus)" />
+              <label class="sr-only" for="budgetAmount">Montant en euros</label>
               <input type="text" id="budgetAmount" placeholder="Montant en € (ex. 4.50)" />
               <button type="button" class="btn-blue" id="btnAddBudget">Ajouter</button>
             </div>
@@ -1354,12 +1477,14 @@
           <div class="box-card">
             <h3 style="margin-top:0;">17. Menu & Repas de la Journée</h3>
             <div class="row-flex">
+              <label class="sr-only" for="mealSlot">Moment du repas</label>
               <select class="std-select" id="mealSlot">
                 <option value="Petit-déjeuner">Petit-déjeuner</option>
                 <option value="Déjeuner">Déjeuner</option>
                 <option value="Collation">Collation</option>
                 <option value="Dîner">Dîner</option>
               </select>
+              <label class="sr-only" for="mealText">Description du repas</label>
               <input type="text" id="mealText" placeholder="Ex. Yaourt, pain, soupe..." />
               <button type="button" class="btn-blue" id="btnAddMeal">Noter</button>
             </div>
@@ -1386,6 +1511,7 @@
         </div>
         <div class="box-card">
           <h3 style="margin-top:0;">20. Journal de Bord / Notes</h3>
+          <label class="sr-only" for="journalInput">Note de journal de bord</label>
           <textarea id="journalInput" rows="2" style="width:100%;margin-bottom:10px;" placeholder="Écrire une note rapide de la journée..."></textarea>
           <div class="row-flex" style="margin-bottom:0;">
             <button type="button" class="btn-blue" id="btnSaveJournal">Enregistrer la note</button>
@@ -1397,7 +1523,7 @@
     </section>
 
     <!-- MODULE 9: GPS & LIEUX PMR -->
-    <section class="module-panel" id="panel-places">
+    <section class="module-panel" id="panel-places" aria-labelledby="placesHead">
       <div class="locked-gate-card" id="lock-places" style="display:none;">
         <h3 style="margin:0 0 8px;">Période d'essai de 7 jours terminée — Fonctionnalité verrouillée</h3>
         <p style="margin:0 0 14px;">Activez l'abonnement à <strong>2,00 €/mois</strong> pour déverrouiller immédiatement GPS & Lieux PMR.</p>
@@ -1412,6 +1538,7 @@
           <button type="button" class="btn-soft" id="btnCopyCoords">Copier coordonnées</button>
         </div>
         <div class="row-flex">
+          <label class="sr-only" for="gpsSearchInput">Rechercher un lieu autour de moi</label>
           <input type="text" id="gpsSearchInput" placeholder="Rechercher autour de moi (ex. pharmacie, hôpital, gare, parking)..." />
           <button type="button" class="btn-blue" id="btnDoGpsSearch">Rechercher autour de moi</button>
         </div>
@@ -1430,7 +1557,9 @@
         <div class="box-card">
           <h3 style="margin-top:0;">Mon Carnet de Lieux Vérifiés</h3>
           <div class="row-flex">
+            <label class="sr-only" for="placeName">Nom du lieu</label>
             <input type="text" id="placeName" placeholder="Nom du lieu (ex. Pharmacie du Centre)" />
+            <label class="sr-only" for="placeNote">Équipement d'accessibilité</label>
             <input type="text" id="placeNote" placeholder="Équipement (ex. Rampe douce, WC PMR, calme)" />
             <button type="button" class="btn-blue" id="btnAddPlace">Enregistrer</button>
           </div>
@@ -1440,7 +1569,7 @@
     </section>
 
     <!-- MODULE 10: URGENCE ICE (TOUJOURS ACCESSIBLE EN CAS D'URGENCE) -->
-    <section class="module-panel" id="panel-ice">
+    <section class="module-panel" id="panel-ice" aria-labelledby="iceTitle">
       <div class="ice-hero">
         <span class="pill-tag tag-free" style="margin-bottom:8px;">100 % GRATUIT & TOUJOURS DISPONIBLE</span>
         <h2 style="margin:0 0 6px;font-size:1.5em;" id="iceTitle">Urgence ICE (In Case of Emergency)</h2>
@@ -1451,14 +1580,19 @@
         </div>
       </div>
       <div class="row-flex">
+        <label class="sr-only" for="iceName">Votre nom et prénom</label>
         <input type="text" id="iceName" placeholder="Votre nom et prénom" />
+        <label class="sr-only" for="iceContact">Proche à prévenir</label>
         <input type="text" id="iceContact" placeholder="Proche à prévenir (ex. Samira — Sœur)" />
       </div>
       <div class="row-flex">
+        <label class="sr-only" for="icePhone">Téléphone d'urgence</label>
         <input type="tel" id="icePhone" placeholder="Téléphone d'urgence (ex. 0612345678)" />
+        <label class="sr-only" for="iceBlood">Groupe sanguin, allergies ou traitement</label>
         <input type="text" id="iceBlood" placeholder="Groupe sanguin / Allergies / Traitement" />
       </div>
       <div class="row-flex">
+        <label class="sr-only" for="iceNeeds">Consignes aux secours</label>
         <input type="text" id="iceNeeds" placeholder="Consignes aux secours (ex. Fauteuil roulant, malentendant...)" />
         <button type="button" class="btn-blue" id="btnSaveIce">Enregistrer ma fiche ICE</button>
       </div>
@@ -1473,7 +1607,7 @@
   <div class="modal-overlay" id="fullModal" role="dialog" aria-modal="true" aria-label="Affichage géant">
     <div class="modal-box" style="text-align:center;max-width:780px;">
       <p style="margin:0 0 10px;color:var(--muted);font-weight:800;">HandiVie+</p>
-      <div id="fullModalContent" style="font-size:2.1em;font-weight:800;line-height:1.35;margin:20px 0 28px;"></div>
+      <div id="fullModalContent" style="font-size:2.1em;font-weight:800;line-height:1.35;margin:20px 0 28px;overflow-wrap:anywhere;"></div>
       <button type="button" class="btn-blue" id="btnCloseFull">Fermer</button>
     </div>
   </div>
@@ -1515,11 +1649,11 @@
           <input type="text" id="payCardHolder" placeholder="Titulaire de la carte" />
         </div>
         <div class="row-flex" style="margin-bottom:8px;">
-          <input type="text" id="payCardNum" placeholder="Numéro de carte (ex. 4970 1234 5678 9010)" maxlength="23" />
+          <input type="text" id="payCardNum" placeholder="Numéro de carte (ex. 4970 1234 5678 9010)" maxlength="23" inputmode="numeric" />
         </div>
         <div class="row-flex" style="margin-bottom:0;">
-          <input type="text" id="payCardExp" placeholder="MM/AA (ex. 12/28)" maxlength="5" style="max-width:150px;" />
-          <input type="password" id="payCardCvc" placeholder="CVV" maxlength="4" style="max-width:120px;" />
+          <input type="text" id="payCardExp" placeholder="MM/AA (ex. 12/28)" maxlength="5" inputmode="numeric" style="max-width:150px;" />
+          <input type="password" id="payCardCvc" placeholder="CVV" maxlength="4" inputmode="numeric" style="max-width:120px;" />
         </div>
       </div>
 
@@ -1538,7 +1672,7 @@
         <input type="text" id="paySepaIban" placeholder="IBAN SEPA (ex. FR76 3000 6000 0112 3456 7890 189)" style="width:100%;" />
       </div>
 
-      <div id="payErrorMsg" style="color:var(--danger-dark);font-weight:700;font-size:0.9em;margin-bottom:10px;min-height:20px;"></div>
+      <div id="payErrorMsg" role="alert" style="color:var(--danger-dark);font-weight:700;font-size:0.9em;margin-bottom:10px;min-height:20px;"></div>
 
       <div class="row-flex" style="margin-bottom:0;">
         <button type="button" class="btn-green" id="btnActivateSub">Payer 2,00 € & Déverrouiller</button>
@@ -1701,7 +1835,7 @@
 
       const store = {
         lang: 'fr',
-        fontSize: 18,
+        fontSize: safeGet('hv_font_size', 18),
         coords: null,
         water: safeGet('hv5_water', 0),
         shop: safeGet('hv5_shop', ['Clés & Téléphone', 'Eau']),
@@ -1827,7 +1961,6 @@
         }
       }
 
-      /* === GLISSEMENT AUTOMATIQUE FLUIDE ET FIABLE === */
       function slideToElement(targetEl) {
         if (!targetEl) return;
         requestAnimationFrame(function () {
@@ -1860,7 +1993,7 @@
           t.textContent = msg;
           t.classList.add('show');
           clearTimeout(showToast._h);
-          showToast._h = setTimeout(function () { t.classList.remove('show'); }, 2500);
+          showToast._h = setTimeout(function () { t.classList.remove('show'); }, 2600);
         }
       }
       function flashScreen() {
@@ -1916,7 +2049,9 @@
       }
       function openTab(key, shouldSlide) {
         document.querySelectorAll('.module-tab').forEach(function (b) {
-          b.classList.toggle('active', b.dataset.tab === key);
+          const isMatch = b.dataset.tab === key;
+          b.classList.toggle('active', isMatch);
+          b.setAttribute('aria-current', isMatch ? 'page' : 'false');
         });
         let activePanel = null;
         document.querySelectorAll('.module-panel').forEach(function (p) {
@@ -1930,12 +2065,11 @@
         }
       }
 
-      /* === TÉLÉCHARGEMENT DIRECT DE L'APPLICATION === */
       document.getElementById('btnDownloadApp').addEventListener('click', function () {
         try {
           const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
           const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
+          const url = URL.createObjectURL(urlOrBlob(blob));
           const a = document.createElement('a');
           a.href = url;
           a.download = 'HandiVie-Plus.html';
@@ -1948,6 +2082,7 @@
           showToast('Utilisez Enregistrer sous dans votre navigateur');
         }
       });
+      function urlOrBlob(blob) { return URL.createObjectURL(blob); }
 
       function renderCaa() {
         const wrap = document.getElementById('caaContainer');
@@ -2711,26 +2846,31 @@
       document.getElementById('btnFontUp').addEventListener('click', function () {
         store.fontSize = Math.min(28, store.fontSize + 2);
         document.body.style.fontSize = store.fontSize + 'px';
+        safeSet('hv_font_size', store.fontSize);
         showToast('Taille : ' + store.fontSize + 'px');
       });
       document.getElementById('btnFontDown').addEventListener('click', function () {
         store.fontSize = Math.max(15, store.fontSize - 2);
         document.body.style.fontSize = store.fontSize + 'px';
+        safeSet('hv_font_size', store.fontSize);
         showToast('Taille : ' + store.fontSize + 'px');
       });
       document.getElementById('btnContrast').addEventListener('click', function () {
-        document.body.classList.toggle('mode-contrast');
-        this.classList.toggle('on');
+        const isOn = document.body.classList.toggle('mode-contrast');
+        this.classList.toggle('on', isOn);
+        this.setAttribute('aria-pressed', String(isOn));
         showToast('Contraste mis à jour');
       });
       document.getElementById('btnDys').addEventListener('click', function () {
-        document.body.classList.toggle('mode-dys');
-        this.classList.toggle('on');
+        const isOn = document.body.classList.toggle('mode-dys');
+        this.classList.toggle('on', isOn);
+        this.setAttribute('aria-pressed', String(isOn));
         showToast('Mode DYS mis à jour');
       });
       document.getElementById('btnRuler').addEventListener('click', function () {
-        document.body.classList.toggle('ruler-on');
-        this.classList.toggle('on');
+        const isOn = document.body.classList.toggle('ruler-on');
+        this.classList.toggle('on', isOn);
+        this.setAttribute('aria-pressed', String(isOn));
         showToast('Règle de lecture mise à jour');
       });
       document.addEventListener('pointermove', function (e) {
@@ -2738,15 +2878,30 @@
           document.getElementById('readingRuler').style.top = (e.clientY - 27) + 'px';
         }
       });
+
+      function stopScanning() {
+        clearInterval(store.scanId);
+        store.scanId = null;
+        const scanBtn = document.getElementById('btnScan');
+        if (scanBtn) {
+          scanBtn.classList.remove('on');
+          scanBtn.setAttribute('aria-pressed', 'false');
+        }
+        document.querySelectorAll('.scan-active').forEach(function (el) { el.classList.remove('scan-active'); });
+      }
+
       document.getElementById('btnScan').addEventListener('click', function () {
-        this.classList.toggle('on');
-        if (this.classList.contains('on')) {
-          const targets = Array.from(document.querySelectorAll('button:not(#btnScan), a.ext-link')).filter(function (el) {
-            return el.offsetParent !== null;
-          });
+        const willActivate = !this.classList.contains('on');
+        stopScanning();
+        if (willActivate) {
+          this.classList.add('on');
+          this.setAttribute('aria-pressed', 'true');
           store.scanIdx = 0;
           store.scanId = setInterval(function () {
-            targets.forEach(function (el) { el.classList.remove('scan-active'); });
+            const targets = Array.from(document.querySelectorAll('button:not(#btnScan), a.ext-link')).filter(function (el) {
+              return el.offsetParent !== null;
+            });
+            document.querySelectorAll('.scan-active').forEach(function (el) { el.classList.remove('scan-active'); });
             if (targets.length) {
               const curEl = targets[store.scanIdx % targets.length];
               curEl.classList.add('scan-active');
@@ -2754,19 +2909,26 @@
               store.scanIdx++;
             }
           }, 1500);
-          showToast('Balayage actif');
+          showToast('Balayage actif (Entrée pour valider, Échap pour arrêter)');
         } else {
-          clearInterval(store.scanId);
-          document.querySelectorAll('.scan-active').forEach(function (el) { el.classList.remove('scan-active'); });
           showToast('Balayage arrêté');
         }
       });
+
       document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal-overlay.open').forEach(function (m) { m.classList.remove('open'); });
+          if (document.getElementById('btnScan').classList.contains('on')) {
+            stopScanning();
+            showToast('Balayage arrêté');
+          }
+        }
         if (e.key === 'Enter' && document.getElementById('btnScan').classList.contains('on')) {
           const cur = document.querySelector('.scan-active');
           if (cur) { e.preventDefault(); cur.click(); }
         }
       });
+
       document.getElementById('btnReadScreen').addEventListener('click', function () {
         const active = document.querySelector('.module-panel.active');
         if (active) {
@@ -2781,11 +2943,15 @@
           const mode = p.dataset.prof;
           document.body.classList.remove('mode-contrast', 'mode-dys', 'ruler-on');
           document.getElementById('btnContrast').classList.remove('on');
+          document.getElementById('btnContrast').setAttribute('aria-pressed', 'false');
           document.getElementById('btnDys').classList.remove('on');
+          document.getElementById('btnDys').setAttribute('aria-pressed', 'false');
           document.getElementById('btnRuler').classList.remove('on');
+          document.getElementById('btnRuler').setAttribute('aria-pressed', 'false');
           if (mode === 'vision') {
             document.body.classList.add('mode-contrast');
             document.getElementById('btnContrast').classList.add('on');
+            document.getElementById('btnContrast').setAttribute('aria-pressed', 'true');
             store.fontSize = 24;
           } else if (mode === 'motor') {
             store.fontSize = 22;
@@ -2795,12 +2961,15 @@
           } else if (mode === 'cognitive') {
             document.body.classList.add('mode-dys', 'ruler-on');
             document.getElementById('btnDys').classList.add('on');
+            document.getElementById('btnDys').setAttribute('aria-pressed', 'true');
             document.getElementById('btnRuler').classList.add('on');
+            document.getElementById('btnRuler').setAttribute('aria-pressed', 'true');
             store.fontSize = 20;
           } else {
             store.fontSize = 18;
           }
           document.body.style.fontSize = store.fontSize + 'px';
+          safeSet('hv_font_size', store.fontSize);
           const activePanel = document.querySelector('.module-panel.active');
           if (activePanel) slideToElement(activePanel);
           showToast('Profil appliqué');
@@ -2815,6 +2984,12 @@
         if (!inp.value.trim()) return;
         speak(inp.value.trim(), true);
         inp.value = '';
+      });
+      document.getElementById('customInput').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && this.value.trim()) {
+          speak(this.value.trim(), true);
+          this.value = '';
+        }
       });
       document.getElementById('btnFullscreenText').addEventListener('click', function () {
         document.getElementById('fullModalContent').textContent = document.getElementById('phraseDisplay').textContent || LANGS[store.lang].defaultMsg;
@@ -3024,7 +3199,6 @@
         showToast('Fiche ICE enregistrée');
       });
 
-      /* === ABONNEMENT 2,00 €/MOIS & MODES DE PAIEMENT === */
       function selectPaymentMethod(pm) {
         store.paymentMethod = pm;
         safeSet('hv5_pay_method', pm);
@@ -3055,6 +3229,17 @@
       });
       document.getElementById('btnCloseSub').addEventListener('click', function () {
         document.getElementById('subModal').classList.remove('open');
+      });
+
+      document.querySelectorAll('.modal-overlay').forEach(function (overlay) {
+        overlay.addEventListener('click', function (e) {
+          if (e.target === overlay) overlay.classList.remove('open');
+        });
+      });
+
+      document.getElementById('payCardNum').addEventListener('input', function (e) {
+        const digits = e.target.value.replace(/\D+/g, '').slice(0, 19);
+        e.target.value = digits.replace(/(\d{4})(?=\d)/g, '$1 ');
       });
 
       document.getElementById('btnSimTrialEnd').addEventListener('click', function () {
@@ -3225,7 +3410,6 @@
         safeSet('hv_sport_rpe', sportState.rpeHistory);
       }
 
-      /* Au chargement d'un nouveau jour calendaire (lendemain), sélection automatique du jour suivant */
       (function syncNextDayAutomatically() {
         const todayKey = getTodayDateKey();
         if (sportState.lastActiveDateKey && sportState.lastActiveDateKey !== todayKey) {
@@ -3631,7 +3815,6 @@
         }
       });
 
-      /* Bouton utilitaire pour tester le passage au lendemain : sélectionne automatiquement le jour suivant */
       document.getElementById('btnSimNextDay').addEventListener('click', function () {
         stopSportTimer();
         document.getElementById('sportCelebrationBox').classList.remove('show');
@@ -3668,14 +3851,12 @@
       });
 
       function finishWholeChallengeSeries() {
-        const prog = SPORT_PROGRAMS[sportState.handicap];
         const completedDay = sportState.day;
         const nextAutoDay = Math.min(sportState.challenge, completedDay + 1);
 
         stopSportTimer();
         document.getElementById('coachPhaseBadge').textContent = 'SÉRIE TERMINÉE !';
 
-        // Sauvegarde automatique et sélection directe de la série du jour suivant pour le lendemain
         sportState.day = nextAutoDay;
         sportState.exIdx = 0;
         sportState.currentSet = 1;
@@ -3722,7 +3903,6 @@
         const isLastExercise = sportState.exIdx >= prog.exercises.length - 1;
 
         if (!isLastExercise) {
-          // Repos de 15s après chaque exercice sauf le dernier
           sportState.exIdx++;
           sportState.currentSet = 1;
           sportState.isRestPhase = true;
@@ -3740,7 +3920,6 @@
             speak('Exercice terminé ! Prenez votre repos puis appuyez sur Démarrer pour ' + nextEx.name);
           }
         } else {
-          // Dernier exercice : pas de repos après, fin directe + sauvegarde auto du jour suivant
           finishWholeChallengeSeries();
         }
       }
@@ -3902,6 +4081,11 @@
       function runSafely(name, fn) {
         try { fn(); } catch (err) { console.warn('HandiVie+ init warning [' + name + ']:', err); }
       }
+      runSafely('fontSize', function () {
+        if (store.fontSize && store.fontSize !== 18) {
+          document.body.style.fontSize = store.fontSize + 'px';
+        }
+      });
       runSafely('connection', refreshConnectionUI);
       runSafely('lang', function () { setLanguage('fr', true); });
       runSafely('accessLock', applyAccessLockState);
