@@ -178,7 +178,7 @@ min-height: 42px;
 padding: 7px 13px;
 font-size: 0.88em;
 }
-.shell { max-width: 1160px; margin: 0 auto; padding: 18px 14px 110px; }
+.shell { max-width: 1160px; margin: 0 auto; padding: 18px 14px 96px; }
 .hero-banner {
 background: var(--surface);
 border: 1.5px solid var(--border);
@@ -239,7 +239,6 @@ display: grid;
 grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
 gap: 8px;
 margin-bottom: 18px;
-scroll-margin-top: 82px;
 }
 .module-tab {
 background: var(--surface);
@@ -261,16 +260,8 @@ border: 1.5px solid var(--border);
 border-radius: var(--radius-xl);
 padding: 22px;
 box-shadow: var(--shadow-lg);
-scroll-margin-top: 82px;
 }
-.module-panel.active {
-display: block;
-animation: panelGlisse 0.3s ease;
-}
-@keyframes panelGlisse {
-from { opacity: 0.35; transform: translateY(12px); }
-to { opacity: 1; transform: translateY(0); }
-}
+.module-panel.active { display: block; }
 .panel-title { margin: 0 0 6px; font-size: 1.35em; font-weight: 800; }
 .panel-sub { margin: 0 0 16px; color: var(--muted); }
 .btn-blue { background: var(--primary); color: #ffffff; border-color: var(--primary-dark); }
@@ -285,7 +276,6 @@ border: 1.5px solid var(--border-strong);
 border-radius: var(--radius-lg);
 padding: 16px;
 margin-bottom: 14px;
-scroll-margin-top: 82px;
 }
 .stage-text { font-size: 1.35em; font-weight: 800; min-height: 42px; margin-bottom: 12px; }
 .row-flex { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
@@ -322,7 +312,6 @@ border-radius: var(--radius-xl);
 padding: 22px;
 text-align: center;
 margin-bottom: 16px;
-scroll-margin-top: 82px;
 }
 .box-card {
 background: var(--surface-2);
@@ -330,7 +319,6 @@ border: 1.5px solid var(--border);
 border-radius: var(--radius-lg);
 padding: 16px;
 margin-bottom: 14px;
-scroll-margin-top: 82px;
 }
 .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
 .item-strip {
@@ -363,7 +351,7 @@ padding: 12px;
 transition: transform 3.8s ease-in-out;
 }
 body.mode-contrast .orb-breath { color: #000000; }
-.simon-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 420px; margin: 14px auto; scroll-margin-top: 82px; }
+.simon-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 420px; margin: 14px auto; }
 .simon-pad {
 min-height: 92px;
 border-radius: var(--radius-lg);
@@ -397,7 +385,6 @@ border-radius: var(--radius-lg);
 padding: 14px;
 margin-top: 14px;
 color: var(--text);
-scroll-margin-top: 82px;
 }
 .modal-overlay {
 position: fixed;
@@ -518,7 +505,6 @@ display: grid;
 grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
 gap: 20px;
 align-items: center;
-scroll-margin-top: 82px;
 }
 .coach-arena.rest-mode {
 background: linear-gradient(180deg, #064e3b 0%, #0f172a 100%);
@@ -585,7 +571,6 @@ text-align: center;
 margin-bottom: 14px;
 display: none;
 animation: popIn 0.35s ease;
-scroll-margin-top: 82px;
 }
 .sport-celebration.show { display: block; }
 @keyframes popIn { 0% { transform: scale(0.92); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
@@ -652,7 +637,7 @@ border: 1.5px solid #38bdf8;
 <button type="button" class="profile-pill" data-prof="cognitive">Cognitif / DYS</button>
 <button type="button" class="profile-pill" data-prof="reset">Standard</button>
 </div>
-​<nav class="module-nav" id="moduleNav" aria-label="Navigation principale">
+​<nav class="module-nav" aria-label="Navigation principale">
 <button type="button" class="module-tab active" data-tab="speak" id="navSpeak"><span>Parler & Écouter</span></button>
 <button type="button" class="module-tab" data-tab="priority" id="navPriority"><span>Pass Prioritaire</span></button>
 <button type="button" class="module-tab" data-tab="health" id="navHealth"><span>Pilulier & Jour</span></button>
@@ -668,7 +653,7 @@ border: 1.5px solid #38bdf8;
 <section class="module-panel active" id="panel-speak">
 <h2 class="panel-title" id="speakHead">Communication Parlée, Pictogrammes & Sous-titres</h2>
 <p class="panel-sub" id="speakLead">Construisez une phrase avec les cartes, faites-la lire à voix haute ou transcrivez la voix de votre interlocuteur.</p>
-<div class="stage-box" id="phraseStageBox">
+<div class="stage-box">
 <div class="stage-text" id="phraseDisplay" aria-live="polite">Bonjour, j'ai besoin d'aide s'il vous plaît.</div>
 <div class="row-flex" style="margin-bottom:0;">
 <button type="button" class="btn-blue" id="btnSpeakNow">Parler</button>
@@ -693,7 +678,7 @@ border: 1.5px solid #38bdf8;
 <section class="module-panel" id="panel-priority">
 <h2 class="panel-title" id="prioHead">Pass Prioritaire Visuel & Sonore (File d'attente / Caisse)</h2>
 <p class="panel-sub" id="prioLead">Signalez votre priorité ou votre besoin d'aménagement sans avoir à vous justifier oralement.</p>
-<div class="priority-card" id="priorityCardBox">
+<div class="priority-card">
 <span class="pill-tag tag-warn" style="margin-bottom:8px;">CARTE MOBILITÉ INCLUSION / PRIORITÉ</span>
 <h3 id="prioCardTitle" style="margin:6px 0 10px;font-size:1.5em;">Accès Prioritaire Demandé</h3>
 <p id="prioCardBody" style="margin:0 0 16px;">Je suis titulaire d'une carte de priorité / mobilité inclusion. Merci de me faciliter le passage ou de m'accorder un accueil adapté.</p>
@@ -748,7 +733,7 @@ border: 1.5px solid #38bdf8;
 <button type="button" class="btn-soft" id="btnClearFalc">Effacer</button>
 </div>
 <div id="falcStats" style="font-size:0.9em;color:var(--muted);margin-bottom:8px;">Mots : 0</div>
-<div id="falcOutput" style="font-size:1.2em;font-weight:700;padding:12px;background:var(--surface);border-radius:10px;border:1px solid var(--border);scroll-margin-top:82px;"></div>
+<div id="falcOutput" style="font-size:1.2em;font-weight:700;padding:12px;background:var(--surface);border-radius:10px;border:1px solid var(--border);"></div>
 </div>
 <div class="box-card">
 <h3 style="margin-top:0;">Numéros d'urgence accessibles</h3>
@@ -793,7 +778,7 @@ border: 1.5px solid #38bdf8;
 <div class="box-card" style="text-align:center;">
 <h3 style="margin-top:0;">1. Mémoire Visuelle & Sonore</h3>
 <p id="simonStatus" style="color:var(--muted);margin:0 0 8px;">Appuyez sur Démarrer pour observer la suite.</p>
-<div class="simon-grid" id="simonBoard">
+<div class="simon-grid">
 <button type="button" class="simon-pad" data-pad="0">1 • Nord</button>
 <button type="button" class="simon-pad" data-pad="1">2 • Est</button>
 <button type="button" class="simon-pad" data-pad="2">3 • Ouest</button>
@@ -861,7 +846,7 @@ border: 1.5px solid #38bdf8;
 </div>
 </div>
 </section>
-​<!-- MODULE 7: SPORT, FITNESS & SANTÉ ADAPTÉ -->
+​<!-- MODULE 7: SPORT, FITNESS & SANTÉ ADAPTÉ (VERSION ENRICHIE) -->
 <section class="module-panel" id="panel-sport">
 <div class="sport-hero">
 <div class="row-flex" style="justify-content:space-between;margin-bottom:6px;">
@@ -1465,18 +1450,7 @@ return { '&': '&', '<': '<', '>': '>', '"': '"', "'": ''' }[m];
 function sanitizeTel(tel) {
 return String(tel || '').replace(/[^0-9+*#]/g, '') || '114';
 }
-​/* === GLISSEMENT AUTOMATIQUE SIMPLE ET FIABLE === */
-function glisserVers(idOuElement, decalageSup) {
-const el = typeof idOuElement === 'string' ? document.getElementById(idOuElement) : idOuElement;
-if (!el) return;
-const header = document.querySelector('.topbar');
-const hHeader = header ? header.offsetHeight : 60;
-const topActuel = window.scrollY || window.pageYOffset || 0;
-const rect = el.getBoundingClientRect();
-const cibleY = Math.max(0, topActuel + rect.top - hHeader - 14 + (decalageSup || 0));
-window.scrollTo({ top: cibleY, behavior: 'smooth' });
-}
-​function showToast(msg) {
+function showToast(msg) {
 const t = document.getElementById('toastMsg');
 const log = document.getElementById('uiActivityLog');
 if (log) log.textContent = msg;
@@ -1535,21 +1509,13 @@ window.speechSynthesis.speak(u);
 }
 showToast(text);
 }
-function openTab(key, autoGlisser) {
+function openTab(key) {
 document.querySelectorAll('.module-tab').forEach(function (b) {
 b.classList.toggle('active', b.dataset.tab === key);
 });
-let panneauActif = null;
 document.querySelectorAll('.module-panel').forEach(function (p) {
-const actif = p.id === 'panel-' + key;
-p.classList.toggle('active', actif);
-if (actif) panneauActif = p;
+p.classList.toggle('active', p.id === 'panel-' + key);
 });
-if (autoGlisser !== false && panneauActif) {
-setTimeout(function () {
-glisserVers(panneauActif);
-}, 30);
-}
 }
 ​function renderCaa() {
 const wrap = document.getElementById('caaContainer');
@@ -1560,10 +1526,7 @@ const b = document.createElement('button');
 b.type = 'button';
 b.className = 'caa-tile';
 b.innerHTML = '<span style="font-weight:800;color:var(--primary);">#' + escapeHtml(c.e) + '</span><span>' + escapeHtml(c.t) + '</span>';
-b.addEventListener('click', function () {
-speak(c.t, true);
-glisserVers('phraseStageBox');
-});
+b.addEventListener('click', function () { speak(c.t, true); });
 wrap.appendChild(b);
 });
 }
@@ -1694,7 +1657,6 @@ async function runPlaceSearch(queryOverride) {
 const q = (queryOverride || document.getElementById('gpsSearchInput').value || '').trim();
 const box = document.getElementById('gpsResultsBox');
 const mapLink = document.getElementById('gpsMapLink');
-glisserVers(box);
 if (!q) { box.textContent = 'Saisissez un endroit à rechercher (ex. : pharmacie, hôpital, parking, mairie).'; return; }
 if (!navigator.onLine) {
 box.innerHTML = '<span style="color:var(--danger);font-weight:700;">Hors ligne.</span> Activez le Wi-Fi ou les données mobiles pour rechercher des endroits.';
@@ -1807,7 +1769,6 @@ document.getElementById('btnSimonStart').addEventListener('click', function () {
 clearSimonTimers();
 simonSeq = [];
 nextSimonRound();
-glisserVers('simonBoard');
 });
 document.getElementById('btnSimonReplay').addEventListener('click', function () {
 if (!simonSeq.length) { showToast('Appuyez d’abord sur Démarrer'); return; }
@@ -2288,7 +2249,7 @@ document.getElementById('btnCopyJournal').addEventListener('click', function () 
 copyText(document.getElementById('journalInput').value, 'Note copiée');
 });
 ​document.querySelectorAll('.module-tab').forEach(function (b) {
-b.addEventListener('click', function () { openTab(b.dataset.tab, true); });
+b.addEventListener('click', function () { openTab(b.dataset.tab); });
 });
 document.getElementById('langSelect').addEventListener('change', function (e) { setLanguage(e.target.value, false); });
 document.getElementById('btnFontUp').addEventListener('click', function () {
@@ -2329,9 +2290,7 @@ store.scanIdx = 0;
 store.scanId = setInterval(function () {
 targets.forEach(function (el) { el.classList.remove('scan-active'); });
 if (targets.length) {
-const cible = targets[store.scanIdx % targets.length];
-cible.classList.add('scan-active');
-glisserVers(cible, 30);
+targets[store.scanIdx % targets.length].classList.add('scan-active');
 store.scanIdx++;
 }
 }, 1500);
@@ -2369,7 +2328,7 @@ store.fontSize = 24;
 store.fontSize = 22;
 } else if (mode === 'hearing') {
 flashScreen();
-openTab('speak', true);
+openTab('speak');
 } else if (mode === 'cognitive') {
 document.body.classList.add('mode-dys', 'ruler-on');
 document.getElementById('btnDys').classList.add('on');
@@ -2380,7 +2339,6 @@ store.fontSize = 18;
 }
 document.body.style.fontSize = store.fontSize + 'px';
 showToast('Profil appliqué');
-glisserVers('moduleNav');
 });
 });
 ​document.getElementById('btnSpeakNow').addEventListener('click', function () { speak(document.getElementById('phraseDisplay').textContent, true); });
@@ -2391,7 +2349,6 @@ const inp = document.getElementById('customInput');
 if (!inp.value.trim()) return;
 speak(inp.value.trim(), true);
 inp.value = '';
-glisserVers('phraseStageBox');
 });
 document.getElementById('btnFullscreenText').addEventListener('click', function () {
 document.getElementById('fullModalContent').textContent = document.getElementById('phraseDisplay').textContent || LANGS[store.lang].defaultMsg;
@@ -2407,13 +2364,9 @@ rec.lang = LANGS[store.lang].voice;
 rec.onresult = function (ev) { document.getElementById('phraseDisplay').textContent = ev.results[0][0].transcript; };
 rec.start();
 showToast('Écoute active...');
-glisserVers('phraseStageBox');
 } catch (_) { showToast('Micro indisponible'); }
 });
-​document.getElementById('prioPresetSelect').addEventListener('change', function (e) {
-document.getElementById('prioCardBody').textContent = e.target.value;
-glisserVers('priorityCardBox');
-});
+​document.getElementById('prioPresetSelect').addEventListener('change', function (e) { document.getElementById('prioCardBody').textContent = e.target.value; });
 document.getElementById('btnTriggerSignal').addEventListener('click', function () { flashScreen(); speak(document.getElementById('prioCardBody').textContent); });
 document.getElementById('btnQuickAlarm').addEventListener('click', function () { flashScreen(); showToast('Signal visuel déclenché'); });
 document.getElementById('btnShowPrioFull').addEventListener('click', function () {
@@ -2450,7 +2403,6 @@ return w.replace(/([aeiouyàâéèêëîïôùûü])([^aeiouyàâéèêëîïô�
 }).join(' ');
 document.getElementById('falcOutput').textContent = syll;
 speak(raw);
-glisserVers('falcOutput');
 });
 document.getElementById('btnReadFalcOnly').addEventListener('click', function () {
 const raw = document.getElementById('falcInput').value.trim();
@@ -2458,7 +2410,6 @@ if (!raw) return;
 updateFalcStats(raw);
 document.getElementById('falcOutput').textContent = raw;
 speak(raw);
-glisserVers('falcOutput');
 });
 document.getElementById('btnClearFalc').addEventListener('click', function () {
 document.getElementById('falcInput').value = '';
@@ -2535,12 +2486,10 @@ refreshConnectionUI();
 const info = readConnectionInfo();
 document.getElementById('gpsResultsBox').innerHTML = '<strong>' + escapeHtml(info.text) + '</strong>';
 showToast(info.text);
-glisserVers('gpsResultsBox');
 });
 document.getElementById('btnGpsHere').addEventListener('click', async function () {
 const box = document.getElementById('gpsResultsBox');
 box.textContent = 'Recherche de votre position GPS...';
-glisserVers(box);
 try {
 const c = await requestGpsPromise();
 document.getElementById('gpsMapLink').href = 'https://www.google.com/maps/search/?api=1&query=' + c.lat + ',' + c.lon;
@@ -2570,7 +2519,7 @@ document.getElementById('placeNote').value = '';
 renderPlaces();
 showToast('Lieu enregistré');
 });
-​document.getElementById('btnTopIce').addEventListener('click', function () { openTab('ice', true); });
+​document.getElementById('btnTopIce').addEventListener('click', function () { openTab('ice'); });
 document.getElementById('btnIceSpeak').addEventListener('click', function () { flashScreen(); speak(LANGS[store.lang].iceVoice); });
 document.getElementById('btnCopyIce').addEventListener('click', function () { copyText(buildIceSummary(), 'Fiche ICE copiée'); });
 document.getElementById('btnSaveIce').addEventListener('click', function () {
@@ -2584,7 +2533,6 @@ needs: document.getElementById('iceNeeds').value.trim()
 safeSet('hv5_ice', store.ice);
 renderIce();
 showToast('Fiche ICE enregistrée');
-glisserVers('icePreviewBox');
 });
 ​document.getElementById('btnOpenSub').addEventListener('click', function () { document.getElementById('subModal').classList.add('open'); });
 document.getElementById('btnCloseSub').addEventListener('click', function () { document.getElementById('subModal').classList.remove('open'); });
@@ -2831,7 +2779,6 @@ if (sportState.day > days) sportState.day = days;
 saveSportState();
 renderSportUI();
 showToast('Défi ' + days + ' jours sélectionné');
-glisserVers('coachArenaBox');
 });
 chalGrid.appendChild(b);
 });
@@ -2919,7 +2866,6 @@ sportState.currentSet = 1;
 sportState.exIdx = idx;
 renderSportUI();
 speak('Exercice sélectionné : ' + item.name + '. ' + item.desc);
-glisserVers('coachArenaBox');
 });
 right.appendChild(btnChoose);
 row.append(left, right);
@@ -2939,7 +2885,6 @@ sportState.isWarmup = false;
 saveSportState();
 renderSportUI();
 speak('Programme adapté sélectionné : ' + SPORT_PROGRAMS[sportState.handicap].label);
-glisserVers('coachArenaBox');
 });
 });
 ​document.querySelectorAll('.sport-pace-btn').forEach(function (btn) {
@@ -2948,7 +2893,6 @@ stopSportTimer();
 sportState.pace = Number(btn.dataset.pace) || 1;
 renderSportUI();
 showToast('Rythme coach : ' + btn.textContent);
-glisserVers('coachArenaBox');
 });
 });
 ​document.getElementById('btnSportWarmup').addEventListener('click', function () {
@@ -2959,7 +2903,6 @@ sportState.isRestPhase = false;
 sportState.currentSet = 1;
 renderSportUI();
 speak('Échauffement express prêt. Appuyez sur Démarrer pour 30 secondes de mobilité douce.');
-glisserVers('coachArenaBox');
 });
 ​document.getElementById('btnSportDayPrev').addEventListener('click', function () {
 if (sportState.day > 1) {
@@ -3031,7 +2974,6 @@ flashScreen();
 document.getElementById('sportCelebTitle').textContent = 'Félicitations ! Exercice terminé !';
 document.getElementById('sportCelebMsg').textContent = 'Bravo ! Vous avez complété toutes les séries de « ' + ex.name + ' » (Jour ' + sportState.day + ').';
 celebBox.classList.add('show');
-glisserVers(celebBox);
 speak('Félicitations ! Exercice terminé ! Bravo pour votre régularité.');
 }
 ​document.getElementById('btnSportSkipPhase').addEventListener('click', function () {
@@ -3066,7 +3008,6 @@ const prog = SPORT_PROGRAMS[sportState.handicap];
 const ex = prog.exercises[sportState.exIdx] || prog.exercises[0];
 const sets = getProgressiveSets(ex.sets);
 document.getElementById('sportCelebrationBox').classList.remove('show');
-glisserVers('coachArenaBox');
 if (sportState.timeLeft <= 0) {
 sportState.totalTime = sportState.isRestPhase ? 10 : getProgressiveDuration(ex.baseSec);
 sportState.timeLeft = sportState.totalTime;
@@ -3144,7 +3085,6 @@ const prog = SPORT_PROGRAMS[sportState.handicap];
 document.getElementById('sportCelebrationBox').classList.remove('show');
 sportState.currentSet = 1;
 sportState.isRestPhase = false;
-glisserVers('coachArenaBox');
 if (sportState.exIdx < prog.exercises.length - 1) {
 sportState.exIdx++;
 renderSportUI();
@@ -3195,6 +3135,50 @@ runSafely('budget', renderBudget);
 runSafely('meals', renderMeals);
 runSafely('sportUI', renderSportUI);
 runSafely('coachAnim', startCoachAnimation);
+​/* === GLISSEMENT AUTOMATIQUE FLUIDE AU CLIC SUR LES BOUTONS === */
+function glisserVersCible(el) {
+if (!el || typeof el.getBoundingClientRect !== 'function') return;
+const topbar = document.querySelector('.topbar');
+const offset = (topbar ? topbar.offsetHeight : 60) + 14;
+const rect = el.getBoundingClientRect();
+const destination = Math.max(0, window.pageYOffset + rect.top - offset);
+const depart = window.pageYOffset;
+const distance = destination - depart;
+if (Math.abs(distance) < 12) return;
+​const duree = 420;
+let debut = null;
+function etape(temps) {
+if (!debut) debut = temps;
+const p = Math.min(1, (temps - debut) / duree);
+const ease = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+window.scrollTo(0, depart + distance * ease);
+if (p < 1) requestAnimationFrame(etape);
+}
+requestAnimationFrame(etape);
+}
+​document.addEventListener('click', function (e) {
+const btn = e.target.closest('button');
+if (!btn) return;
+setTimeout(function () {
+if (btn.classList.contains('module-tab') || btn.id === 'btnTopIce') {
+glisserVersCible(document.querySelector('.module-panel.active'));
+} else if (btn.classList.contains('profile-pill')) {
+glisserVersCible(document.querySelector('.module-nav'));
+} else if (btn.classList.contains('caa-tile') || btn.id === 'btnAddSpeak' || btn.id === 'btnLiveCaptions') {
+glisserVersCible(document.querySelector('#panel-speak .stage-box'));
+} else if (btn.id === 'btnProcessFalc' || btn.id === 'btnReadFalcOnly') {
+glisserVersCible(document.getElementById('falcOutput'));
+} else if (btn.classList.contains('sport-h-card') || btn.classList.contains('sport-chal-btn') || btn.classList.contains('sport-pace-btn') || btn.id === 'btnSportWarmup' || btn.id === 'btnSportStart' || btn.id === 'btnSportNextSeries' || btn.closest('#sportExercisesList')) {
+glisserVersCible(document.getElementById('coachArenaBox'));
+} else if (btn.id === 'btnGpsHere' || btn.id === 'btnCheckConn' || btn.id === 'btnDoGpsSearch' || btn.classList.contains('gps-quick')) {
+glisserVersCible(document.getElementById('gpsResultsBox'));
+} else if (btn.id === 'btnSaveIce') {
+glisserVersCible(document.getElementById('icePreviewBox'));
+} else if (btn.id === 'btnSimonStart') {
+glisserVersCible(document.querySelector('.simon-grid'));
+}
+}, 40);
+});
 })();
 </script>
 </body>
