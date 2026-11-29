@@ -498,6 +498,42 @@
       color: #ffffff;
       border-color: #047857;
     }
+    .challenge-series-drawer {
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-top: 12px;
+      scroll-margin-top: 84px;
+    }
+    .series-step-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .series-step-row.current {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .series-rest-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82em;
+      font-weight: 700;
+      color: var(--success);
+      background: var(--success-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin: -2px 0 8px 14px;
+    }
     .coach-arena {
       background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
       color: #f8fafc;
@@ -863,7 +899,7 @@
       </div>
     </section>
 
-    <!-- MODULE 7: SPORT, FITNESS & SANTÉ ADAPTÉ (VERSION ENRICHIE) -->
+    <!-- MODULE 7: SPORT, FITNESS & SANTÉ ADAPTÉ -->
     <section class="module-panel" id="panel-sport">
       <div class="sport-hero">
         <div class="row-flex" style="justify-content:space-between;margin-bottom:6px;">
@@ -871,11 +907,11 @@
           <span id="sportStreakBadge" class="pill-tag" style="background:#10b981;color:#ffffff;border:none;">Jour 1 • Série active</span>
         </div>
         <h2 class="panel-title" style="color:#ffffff;margin-bottom:4px;">Sport, Fitness & Santé Adaptés par Handicap</h2>
-        <p style="margin:0;opacity:0.92;font-size:0.95em;">Programmes progressifs de 30 à 365 jours, séries multi-cycles avec repos actif, coach animé en temps réel, tempo respiratoire et suivi d'effort.</p>
+        <p style="margin:0;opacity:0.92;font-size:0.95em;">Sélectionnez un défi pour afficher la série d'exercices complète, puis cliquez sur Démarrer pour enchaîner tous les exercices avec un temps de repos après chaque exercice sauf le dernier.</p>
         <div class="sport-stats-ribbon">
           <div class="sport-stat-box">
             <span class="sport-stat-val" id="sportStatSessions">0</span>
-            <span class="sport-stat-lbl">Séries validées</span>
+            <span class="sport-stat-lbl">Exercices validés</span>
           </div>
           <div class="sport-stat-box">
             <span class="sport-stat-val" id="sportStatMinutes">0 min</span>
@@ -897,7 +933,7 @@
           <h3 style="margin:0;">1. Choisissez votre profil adapté</h3>
           <div class="cluster">
             <label style="font-size:0.86em;font-weight:700;display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
-              <input type="checkbox" id="sportAutoNextChk" checked style="width:20px;height:20px;" /> Enchaîner les séries automatiquement
+              <input type="checkbox" id="sportAutoNextChk" checked style="width:20px;height:20px;" /> Enchaîner toute la série automatiquement
             </label>
           </div>
         </div>
@@ -938,7 +974,7 @@
 
       <div class="box-card">
         <div class="row-flex" style="justify-content:space-between;margin-bottom:10px;">
-          <h3 style="margin:0;">2. Défis Progressifs (30 à 365 jours)</h3>
+          <h3 style="margin:0;">2. Sélectionnez un Défi (30 à 365 jours)</h3>
           <div class="cluster">
             <button type="button" class="btn-soft" id="btnSportDayPrev" style="min-height:40px;padding:6px 12px;">◀ Jour -</button>
             <strong id="sportDayLabel" style="padding:0 6px;">Jour 1 / 30</strong>
@@ -948,17 +984,29 @@
         <div class="sport-challenges-grid" id="sportChallengesGrid"></div>
         <div class="bar-bg" style="margin:6px 0;"><div class="bar-fill" id="sportProgBar" style="width:3%;"></div></div>
         <div id="sportProgInfo" style="font-size:0.88em;color:var(--muted);font-weight:700;">Intensité progressive du jour : Niveau 1 • 5 exercices adaptés</div>
+
+        <!-- SÉRIE D'EXERCICES AFFICHÉE LORS DE LA SÉLECTION D'UN DÉFI -->
+        <div class="challenge-series-drawer" id="challengeSeriesDrawer">
+          <div class="row-flex" style="justify-content:space-between;margin-bottom:10px;">
+            <div>
+              <span class="pill-tag" style="background:var(--primary);color:#ffffff;border:none;margin-bottom:4px;" id="drawerChallengeBadge">SÉRIE DU DÉFI 30 JOURS</span>
+              <h3 style="margin:4px 0 0;" id="drawerChallengeTitle">Série complète d'exercices (Repos après chaque exercice sauf le dernier)</h3>
+            </div>
+            <button type="button" class="btn-green" id="btnStartWholeChallenge">Démarrer la série complète</button>
+          </div>
+          <div id="challengeSeriesSteps"></div>
+        </div>
       </div>
 
       <div class="sport-celebration" id="sportCelebrationBox">
-        <h3 style="margin:0 0 6px;font-size:1.35em;" id="sportCelebTitle">Félicitations ! Exercice terminé !</h3>
+        <h3 style="margin:0 0 6px;font-size:1.35em;" id="sportCelebTitle">Félicitations ! Série du défi terminée !</h3>
         <p style="margin:0 0 10px;" id="sportCelebMsg">Super travail ! Comment ressentez-vous l'effort ?</p>
         <div class="row-flex" style="justify-content:center;margin-bottom:12px;">
           <button type="button" class="btn-soft rpe-btn" data-rpe="Facile" style="background:rgba(255,255,255,0.9);color:#065f46;min-height:40px;">Facile</button>
           <button type="button" class="btn-soft rpe-btn" data-rpe="Idéal" style="background:rgba(255,255,255,0.9);color:#065f46;min-height:40px;">Idéal</button>
           <button type="button" class="btn-soft rpe-btn" data-rpe="Intense" style="background:rgba(255,255,255,0.9);color:#065f46;min-height:40px;">Intense (adapter)</button>
         </div>
-        <button type="button" class="btn-soft" style="background:#ffffff;color:#047857;" id="btnSportNextSeries">Passer à l'exercice suivant</button>
+        <button type="button" class="btn-soft" style="background:#ffffff;color:#047857;" id="btnSportNextSeries">Passer au jour suivant</button>
       </div>
 
       <div class="coach-arena" id="coachArenaBox">
@@ -1031,17 +1079,17 @@
           <div class="chrono-ring-wrap">
             <div class="chrono-circle" id="sportChronoCircle" style="--prog:100%;">
               <div class="chrono-inner">
-                <span id="sportChronoSec">30s</span>
+                <span id="sportChronoSec">25s</span>
                 <span id="sportChronoSub" style="font-size:0.42em;color:#94a3b8;font-weight:700;">EFFORT</span>
               </div>
             </div>
             <div>
-              <div style="font-weight:800;font-size:1.05em;color:#ffffff;" id="sportRepsInfo">Durée : 30 sec • Série 1 / 3</div>
-              <div style="font-size:0.88em;color:#94a3b8;margin-top:3px;" id="sportVoiceHint">Repos actif de 10s entre chaque série • Décompte vocal 5s</div>
+              <div style="font-weight:800;font-size:1.05em;color:#ffffff;" id="sportRepsInfo">Durée : 25 sec • Série 1 / 3</div>
+              <div style="font-size:0.88em;color:#94a3b8;margin-top:3px;" id="sportVoiceHint">Enchaînement automatique avec repos après chaque exercice sauf le dernier</div>
             </div>
           </div>
           <div class="row-flex" style="margin-bottom:0;">
-            <button type="button" class="btn-blue" id="btnSportStart" style="background:#10b981;border-color:#059669;color:#ffffff;">Démarrer l'exercice</button>
+            <button type="button" class="btn-blue" id="btnSportStart" style="background:#10b981;border-color:#059669;color:#ffffff;">Démarrer</button>
             <button type="button" class="btn-soft" id="btnSportExplain" style="background:rgba(255,255,255,0.12);color:#ffffff;border-color:rgba(255,255,255,0.25);">Expliquer (Voix)</button>
             <button type="button" class="btn-soft" id="btnSportSkipPhase" style="background:rgba(255,255,255,0.12);color:#ffffff;border-color:rgba(255,255,255,0.25);">Passer</button>
             <button type="button" class="btn-soft" id="btnSportResetEx" style="background:rgba(255,255,255,0.12);color:#ffffff;border-color:rgba(255,255,255,0.25);">Recommencer</button>
@@ -1051,7 +1099,7 @@
 
       <div class="box-card">
         <div class="row-flex" style="justify-content:space-between;margin-bottom:10px;">
-          <h3 style="margin:0;">Programme du jour (cliquez pour lancer)</h3>
+          <h3 style="margin:0;">Détail des exercices de la séance</h3>
           <button type="button" class="btn-soft" id="btnSportShareReport" style="min-height:40px;padding:6px 12px;">Copier mon bilan sport</button>
         </div>
         <div id="sportExercisesList"></div>
@@ -2671,8 +2719,11 @@
       document.getElementById('iceNeeds').value = store.ice.needs || '';
       document.getElementById('journalInput').value = store.journal || '';
 
-      /* === LOGIQUE ENRICHIE DU MODULE SPORT, FITNESS & SANTÉ ADAPTÉ === */
+      /* === LOGIQUE DU MODULE SPORT : SÉLECTION DE DÉFI + ENCHAÎNEMENT AVEC REPOS SAUF DERNIER === */
       const SPORT_CHALLENGES = [30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330, 365];
+      const INTER_EXERCISE_REST_SEC = 15;
+      const SET_REST_SEC = 10;
+
       const SPORT_PROGRAMS = {
         fauteuil: {
           label: 'Fauteuil / Assise',
@@ -2753,6 +2804,7 @@
         exIdx: 0,
         currentSet: 1,
         isRestPhase: false,
+        restType: 'set', // 'set' ou 'exercise'
         isWarmup: false,
         running: false,
         timeLeft: 25,
@@ -2773,14 +2825,15 @@
 
       function getProgressiveDuration(baseSec) {
         if (sportState.isWarmup) return 30;
-        const bonus = Math.min(25, Math.floor((sportState.day - 1) * 0.4));
+        const challengeBonus = Math.floor((sportState.challenge - 30) / 60) * 2;
+        const dayBonus = Math.min(25, Math.floor((sportState.day - 1) * 0.4));
         const paceFactor = sportState.pace === 0.7 ? 1.15 : (sportState.pace === 1.35 ? 0.9 : 1);
-        return Math.max(15, Math.round((baseSec + bonus) * paceFactor));
+        return Math.max(15, Math.round((baseSec + challengeBonus + dayBonus) * paceFactor));
       }
 
       function getProgressiveSets(baseSets) {
         if (sportState.isWarmup) return 1;
-        if (sportState.day >= 60) return baseSets + 1;
+        if (sportState.day >= 60 || sportState.challenge >= 180) return baseSets + 1;
         return baseSets;
       }
 
@@ -2859,7 +2912,7 @@
         if (sportState.timerId) { clearInterval(sportState.timerId); sportState.timerId = null; }
         sportState.running = false;
         const btn = document.getElementById('btnSportStart');
-        if (btn) btn.textContent = "Démarrer l'exercice";
+        if (btn) btn.textContent = "Démarrer";
         const phase = document.getElementById('coachPhaseBadge');
         if (phase) phase.textContent = 'EN PAUSE / PRÊT';
       }
@@ -2881,6 +2934,68 @@
         } else {
           circle.classList.remove('countdown-5');
         }
+      }
+
+      function renderChallengeSeriesDrawer() {
+        const prog = SPORT_PROGRAMS[sportState.handicap];
+        const badge = document.getElementById('drawerChallengeBadge');
+        const title = document.getElementById('drawerChallengeTitle');
+        const stepsContainer = document.getElementById('challengeSeriesSteps');
+        if (!stepsContainer) return;
+
+        if (badge) badge.textContent = 'DÉFI ' + sportState.challenge + ' JOURS • JOUR ' + sportState.day + ' • ' + prog.label.toUpperCase();
+        if (title) title.textContent = 'Série de ' + prog.exercises.length + ' exercices (repos de ' + INTER_EXERCISE_REST_SEC + 's après chaque exercice sauf le dernier)';
+
+        stepsContainer.innerHTML = '';
+        prog.exercises.forEach(function (item, idx) {
+          const isLastExercise = idx === prog.exercises.length - 1;
+          const dur = getProgressiveDuration(item.baseSec);
+          const sets = getProgressiveSets(item.sets);
+          const dKey = sportState.handicap + '_' + sportState.challenge + '_d' + sportState.day + '_e' + idx;
+          const isDone = !!sportState.completed[dKey];
+
+          const row = document.createElement('div');
+          row.className = 'series-step-row' + (idx === sportState.exIdx && !sportState.isWarmup ? ' current' : '');
+          row.innerHTML =
+            '<div>' +
+              '<strong>Exercice ' + (idx + 1) + ' / ' + prog.exercises.length + ' : ' + escapeHtml(item.name) + '</strong>' +
+              (isDone ? ' <span class="pill-tag tag-free" style="background:#dcfce7;color:#166534;border-color:#86efac;">Fait ✓</span>' : '') +
+              '<div style="font-size:0.86em;color:var(--muted);">' + dur + ' sec × ' + sets + ' séries (repos ' + SET_REST_SEC + 's entre séries)</div>' +
+            '</div>';
+
+          const btnSelect = document.createElement('button');
+          btnSelect.type = 'button';
+          btnSelect.className = idx === sportState.exIdx && !sportState.isWarmup ? 'btn-blue' : 'btn-soft';
+          btnSelect.style.minHeight = '40px';
+          btnSelect.style.padding = '6px 12px';
+          btnSelect.textContent = idx === sportState.exIdx && !sportState.isWarmup ? 'En cours' : 'Sélectionner';
+          btnSelect.addEventListener('click', function () {
+            stopSportTimer();
+            document.getElementById('sportCelebrationBox').classList.remove('show');
+            sportState.isWarmup = false;
+            sportState.isRestPhase = false;
+            sportState.currentSet = 1;
+            sportState.exIdx = idx;
+            renderSportUI();
+            slideToElement(document.getElementById('coachArenaBox'));
+          });
+          row.appendChild(btnSelect);
+          stepsContainer.appendChild(row);
+
+          if (!isLastExercise) {
+            const restBadge = document.createElement('div');
+            restBadge.className = 'series-rest-badge';
+            restBadge.textContent = '⏱ Repos de ' + INTER_EXERCISE_REST_SEC + ' secondes avant l’exercice ' + (idx + 2);
+            stepsContainer.appendChild(restBadge);
+          } else {
+            const endBadge = document.createElement('div');
+            endBadge.className = 'series-rest-badge';
+            endBadge.style.background = 'var(--primary-soft)';
+            endBadge.style.color = 'var(--primary)';
+            endBadge.textContent = '🏁 Dernier exercice : pas de repos après, fin directe de la série !';
+            stepsContainer.appendChild(endBadge);
+          }
+        });
       }
 
       function renderSportUI() {
@@ -2905,15 +3020,17 @@
             b.innerHTML = '<strong>' + days + ' j</strong><span style="font-size:0.76em;opacity:0.85;">Défi</span>';
             b.addEventListener('click', function () {
               stopSportTimer();
+              document.getElementById('sportCelebrationBox').classList.remove('show');
               sportState.isWarmup = false;
               sportState.isRestPhase = false;
+              sportState.exIdx = 0;
               sportState.currentSet = 1;
               sportState.challenge = days;
               if (sportState.day > days) sportState.day = days;
               saveSportState();
               renderSportUI();
-              slideToElement(document.getElementById('coachArenaBox'));
-              showToast('Défi ' + days + ' jours sélectionné');
+              slideToElement(document.getElementById('challengeSeriesDrawer'));
+              showToast('Défi ' + days + ' jours sélectionné : série d’exercices affichée');
             });
             chalGrid.appendChild(b);
           });
@@ -2929,7 +3046,9 @@
         document.getElementById('sportStreakBadge').textContent = 'Jour ' + sportState.day + ' • Défi ' + sportState.challenge + 'j';
         const pctChallenge = Math.min(100, Math.round((sportState.day / sportState.challenge) * 100));
         document.getElementById('sportProgBar').style.width = pctChallenge + '%';
-        document.getElementById('sportProgInfo').textContent = 'Profil : ' + prog.label + ' • Niveau progressif ' + levelNum + ' • ' + prog.exercises.length + ' exercices adaptés';
+        document.getElementById('sportProgInfo').textContent = 'Profil : ' + prog.label + ' • Niveau progressif ' + levelNum + ' • ' + prog.exercises.length + ' exercices dans la série';
+
+        renderChallengeSeriesDrawer();
 
         const wc = document.getElementById('coachWheelchair');
         if (wc) wc.style.display = prog.wheelchair ? 'block' : 'none';
@@ -2940,7 +3059,8 @@
         if (sportState.currentSet > sets) sportState.currentSet = 1;
 
         if (!sportState.running) {
-          sportState.totalTime = sportState.isRestPhase ? 10 : dur;
+          const restSec = sportState.restType === 'exercise' ? INTER_EXERCISE_REST_SEC : SET_REST_SEC;
+          sportState.totalTime = sportState.isRestPhase ? restSec : dur;
           sportState.timeLeft = sportState.totalTime;
         }
 
@@ -2962,11 +3082,20 @@
           document.getElementById('coachCueText').textContent = 'Mobilité douce des épaules & nuque';
           document.getElementById('sportRepsInfo').textContent = 'Échauffement : 30 sec';
         } else if (sportState.isRestPhase) {
-          document.getElementById('sportExCounter').textContent = 'REPOS ACTIF • Série ' + sportState.currentSet + ' / ' + sets;
-          document.getElementById('sportExTitle').textContent = 'Récupération & respiration lente';
-          document.getElementById('sportExDesc').textContent = 'Relâchez les bras, buvez une gorgée d’eau si besoin et préparez-vous pour la série suivante.';
-          document.getElementById('coachCueText').textContent = 'Inspirez par le nez • Expirez lentement';
-          document.getElementById('sportRepsInfo').textContent = 'Repos : 10 sec avant la série ' + sportState.currentSet;
+          if (sportState.restType === 'exercise') {
+            const nextEx = prog.exercises[sportState.exIdx] || prog.exercises[0];
+            document.getElementById('sportExCounter').textContent = 'REPOS ENTRE EXERCICES (' + INTER_EXERCISE_REST_SEC + 's)';
+            document.getElementById('sportExTitle').textContent = 'Repos avant : ' + nextEx.name;
+            document.getElementById('sportExDesc').textContent = 'Soufflez tranquillement. Prochain exercice (' + (sportState.exIdx + 1) + '/' + prog.exercises.length + ') : ' + nextEx.name + '.';
+            document.getElementById('coachCueText').textContent = 'Récupération avant l’exercice suivant';
+            document.getElementById('sportRepsInfo').textContent = 'Repos : ' + INTER_EXERCISE_REST_SEC + ' sec avant Exercice ' + (sportState.exIdx + 1);
+          } else {
+            document.getElementById('sportExCounter').textContent = 'REPOS SÉRIE • Série ' + sportState.currentSet + ' / ' + sets;
+            document.getElementById('sportExTitle').textContent = 'Récupération & respiration lente';
+            document.getElementById('sportExDesc').textContent = 'Relâchez les bras et préparez-vous pour la série ' + sportState.currentSet + ' de ' + ex.name + '.';
+            document.getElementById('coachCueText').textContent = 'Inspirez par le nez • Expirez lentement';
+            document.getElementById('sportRepsInfo').textContent = 'Repos : ' + SET_REST_SEC + ' sec avant la série ' + sportState.currentSet;
+          }
         } else {
           document.getElementById('sportExCounter').textContent = 'Exercice ' + (sportState.exIdx + 1) + ' / ' + prog.exercises.length;
           document.getElementById('sportExTitle').textContent = ex.name;
@@ -2993,7 +3122,8 @@
             const left = document.createElement('div');
             left.innerHTML = '<strong>' + (idx + 1) + '. ' + escapeHtml(item.name) + '</strong>' +
               (isDone ? ' <span class="pill-tag tag-free" style="background:#dcfce7;color:#166534;border-color:#86efac;">Terminé ✓</span>' : '') +
-              '<div style="font-size:0.86em;color:var(--muted);">' + itemDur + ' secondes • ' + itemSets + ' séries</div>';
+              '<div style="font-size:0.86em;color:var(--muted);">' + itemDur + ' secondes • ' + itemSets + ' séries' +
+              (idx < prog.exercises.length - 1 ? ' • suivi de ' + INTER_EXERCISE_REST_SEC + 's de repos' : ' • dernier exercice (fin de série)') + '</div>';
             const right = document.createElement('div');
             right.className = 'cluster';
             const btnChoose = document.createElement('button');
@@ -3029,7 +3159,7 @@
           sportState.isWarmup = false;
           saveSportState();
           renderSportUI();
-          slideToElement(document.getElementById('coachArenaBox'));
+          slideToElement(document.getElementById('challengeSeriesDrawer'));
           speak('Programme adapté sélectionné : ' + SPORT_PROGRAMS[sportState.handicap].label);
         });
       });
@@ -3060,6 +3190,7 @@
           stopSportTimer();
           document.getElementById('sportCelebrationBox').classList.remove('show');
           sportState.day--;
+          sportState.exIdx = 0;
           sportState.currentSet = 1;
           sportState.isRestPhase = false;
           saveSportState();
@@ -3071,6 +3202,7 @@
           stopSportTimer();
           document.getElementById('sportCelebrationBox').classList.remove('show');
           sportState.day++;
+          sportState.exIdx = 0;
           sportState.currentSet = 1;
           sportState.isRestPhase = false;
           saveSportState();
@@ -3090,30 +3222,16 @@
         stopSportTimer();
         document.getElementById('sportCelebrationBox').classList.remove('show');
         sportState.isRestPhase = false;
+        sportState.exIdx = 0;
         sportState.currentSet = 1;
         renderSportUI();
-        showToast('Exercice réinitialisé à la série 1');
+        showToast('Série réinitialisée à l’exercice 1');
       });
 
-      function completeCurrentSportExercise() {
+      function finishWholeChallengeSeries() {
         const prog = SPORT_PROGRAMS[sportState.handicap];
-        const ex = prog.exercises[sportState.exIdx] || prog.exercises[0];
         stopSportTimer();
-        document.getElementById('coachPhaseBadge').textContent = 'TERMINÉ !';
-        if (sportState.isWarmup) {
-          sportState.isWarmup = false;
-          sportState.totalMinutes += 0.5;
-          saveSportState();
-          renderSportUI();
-          playTone(659.25, 0.35);
-          speak('Échauffement terminé ! Vous êtes prêt pour le premier exercice.');
-          return;
-        }
-        const dKey = sportState.handicap + '_' + sportState.challenge + '_d' + sportState.day + '_e' + sportState.exIdx;
-        sportState.completed[dKey] = true;
-        const dur = getProgressiveDuration(ex.baseSec);
-        const sets = getProgressiveSets(ex.sets);
-        sportState.totalMinutes += Math.round(((dur * sets) / 60) * 10) / 10;
+        document.getElementById('coachPhaseBadge').textContent = 'SÉRIE TERMINÉE !';
         sportState.currentSet = 1;
         sportState.isRestPhase = false;
         saveSportState();
@@ -3125,49 +3243,72 @@
         flashScreen();
 
         const celebBox = document.getElementById('sportCelebrationBox');
-        document.getElementById('sportCelebTitle').textContent = 'Félicitations ! Exercice terminé !';
-        document.getElementById('sportCelebMsg').textContent = 'Bravo ! Vous avez complété toutes les séries de « ' + ex.name + ' » (Jour ' + sportState.day + ').';
+        document.getElementById('sportCelebTitle').textContent = 'Félicitations ! Série complète du Défi ' + sportState.challenge + ' jours terminée !';
+        document.getElementById('sportCelebMsg').textContent = 'Bravo ! Vous avez terminé les ' + prog.exercises.length + ' exercices du Jour ' + sportState.day + '.';
         celebBox.classList.add('show');
         slideToElement(celebBox);
-        speak('Félicitations ! Exercice terminé ! Bravo pour votre régularité.');
+        speak('Félicitations ! Vous avez terminé tous les exercices de la série !');
       }
 
-      document.getElementById('btnSportSkipPhase').addEventListener('click', function () {
+      function advanceAfterExerciseComplete() {
         const prog = SPORT_PROGRAMS[sportState.handicap];
         const ex = prog.exercises[sportState.exIdx] || prog.exercises[0];
-        const sets = getProgressiveSets(ex.sets);
-        if (sportState.isRestPhase) {
-          sportState.isRestPhase = false;
-          sportState.totalTime = getProgressiveDuration(ex.baseSec);
-          sportState.timeLeft = sportState.totalTime;
-          updateSportChronoUI();
-          renderSportUI();
-          showToast('Repos passé • Reprise série ' + sportState.currentSet);
-        } else if (sportState.currentSet < sets && !sportState.isWarmup) {
-          sportState.currentSet++;
-          sportState.isRestPhase = false;
-          sportState.totalTime = getProgressiveDuration(ex.baseSec);
-          sportState.timeLeft = sportState.totalTime;
-          renderSportUI();
-          showToast('Passage à la série ' + sportState.currentSet);
-        } else {
-          completeCurrentSportExercise();
-        }
-      });
 
-      document.getElementById('btnSportStart').addEventListener('click', function () {
-        if (sportState.running) {
-          stopSportTimer();
-          showToast('Exercice en pause');
+        if (sportState.isWarmup) {
+          sportState.isWarmup = false;
+          sportState.totalMinutes += 0.5;
+          saveSportState();
+          renderSportUI();
+          playTone(659.25, 0.35);
+          speak('Échauffement terminé ! Début de la série avec ' + prog.exercises[0].name);
           return;
         }
+
+        // Valider l'exercice qui vient de se terminer
+        const dKey = sportState.handicap + '_' + sportState.challenge + '_d' + sportState.day + '_e' + sportState.exIdx;
+        sportState.completed[dKey] = true;
+        const dur = getProgressiveDuration(ex.baseSec);
+        const sets = getProgressiveSets(ex.sets);
+        sportState.totalMinutes += Math.round(((dur * sets) / 60) * 10) / 10;
+        saveSportState();
+
+        const autoChain = document.getElementById('sportAutoNextChk').checked;
+        const isLastExercise = sportState.exIdx >= prog.exercises.length - 1;
+
+        if (!isLastExercise) {
+          // Passer à l'exercice suivant AVEC un temps de repos (puisque ce n'est PAS le dernier)
+          sportState.exIdx++;
+          sportState.currentSet = 1;
+          sportState.isRestPhase = true;
+          sportState.restType = 'exercise';
+          sportState.totalTime = INTER_EXERCISE_REST_SEC;
+          sportState.timeLeft = INTER_EXERCISE_REST_SEC;
+          playTone(440, 0.35);
+          renderSportUI();
+          const nextEx = prog.exercises[sportState.exIdx];
+          if (autoChain && sportState.running) {
+            document.getElementById('coachPhaseBadge').textContent = 'REPOS ENTRE EXERCICES';
+            speak('Exercice terminé ! ' + INTER_EXERCISE_REST_SEC + ' secondes de repos avant ' + nextEx.name);
+          } else {
+            stopSportTimer();
+            speak('Exercice terminé ! Prenez votre repos puis appuyez sur Démarrer pour ' + nextEx.name);
+          }
+        } else {
+          // C'était le DERNIER exercice : PAS de repos après, fin directe de la série !
+          finishWholeChallengeSeries();
+        }
+      }
+
+      function startSportRunner() {
+        if (sportState.running) return;
         const prog = SPORT_PROGRAMS[sportState.handicap];
         const ex = prog.exercises[sportState.exIdx] || prog.exercises[0];
         const sets = getProgressiveSets(ex.sets);
         document.getElementById('sportCelebrationBox').classList.remove('show');
         slideToElement(document.getElementById('coachArenaBox'));
         if (sportState.timeLeft <= 0) {
-          sportState.totalTime = sportState.isRestPhase ? 10 : getProgressiveDuration(ex.baseSec);
+          const restSec = sportState.restType === 'exercise' ? INTER_EXERCISE_REST_SEC : SET_REST_SEC;
+          sportState.totalTime = sportState.isRestPhase ? restSec : getProgressiveDuration(ex.baseSec);
           sportState.timeLeft = sportState.totalTime;
         }
         sportState.running = true;
@@ -3176,10 +3317,14 @@
         if (sportState.isWarmup) {
           speak('Échauffement express de 30 secondes. Respirez calmement.');
         } else if (!sportState.isRestPhase) {
-          speak('Série ' + sportState.currentSet + ' sur ' + sets + ' : ' + ex.name);
+          speak('Exercice ' + (sportState.exIdx + 1) + ' sur ' + prog.exercises.length + ', série ' + sportState.currentSet + ' sur ' + sets + ' : ' + ex.name);
         }
 
         sportState.timerId = setInterval(function () {
+          const curProg = SPORT_PROGRAMS[sportState.handicap];
+          const curEx = curProg.exercises[sportState.exIdx] || curProg.exercises[0];
+          const curSets = getProgressiveSets(curEx.sets);
+
           if (sportState.timeLeft > 1) {
             sportState.timeLeft--;
             updateSportChronoUI();
@@ -3195,36 +3340,80 @@
 
             if (sportState.isRestPhase) {
               sportState.isRestPhase = false;
-              sportState.totalTime = getProgressiveDuration(ex.baseSec);
+              sportState.totalTime = getProgressiveDuration(curEx.baseSec);
               sportState.timeLeft = sportState.totalTime;
               playTone(587.33, 0.3);
               renderSportUI();
               if (autoChain) {
                 document.getElementById('coachPhaseBadge').textContent = 'EN COURS';
-                speak('Reprise ! Série ' + sportState.currentSet + ' sur ' + sets);
+                speak('C’est parti ! Exercice ' + (sportState.exIdx + 1) + ' : ' + curEx.name + ', série ' + sportState.currentSet);
               } else {
                 stopSportTimer();
-                speak('Repos terminé. Appuyez sur Démarrer pour la série ' + sportState.currentSet);
+                speak('Repos terminé. Appuyez sur Démarrer.');
               }
-            } else if (!sportState.isWarmup && sportState.currentSet < sets) {
+            } else if (!sportState.isWarmup && sportState.currentSet < curSets) {
               sportState.currentSet++;
               sportState.isRestPhase = true;
-              sportState.totalTime = 10;
-              sportState.timeLeft = 10;
+              sportState.restType = 'set';
+              sportState.totalTime = SET_REST_SEC;
+              sportState.timeLeft = SET_REST_SEC;
               playTone(440, 0.35);
               renderSportUI();
               if (autoChain) {
-                document.getElementById('coachPhaseBadge').textContent = 'REPOS ACTIF';
-                speak('Série terminée ! 10 secondes de repos actif.');
+                document.getElementById('coachPhaseBadge').textContent = 'REPOS SÉRIE';
+                speak('Série terminée ! ' + SET_REST_SEC + ' secondes de repos.');
               } else {
                 stopSportTimer();
-                speak('Série terminée ! Prenez un court repos puis appuyez sur Démarrer.');
+                speak('Série terminée ! Appuyez sur Démarrer pour la série ' + sportState.currentSet);
               }
             } else {
-              completeCurrentSportExercise();
+              advanceAfterExerciseComplete();
             }
           }
         }, 1000);
+      }
+
+      document.getElementById('btnSportSkipPhase').addEventListener('click', function () {
+        const prog = SPORT_PROGRAMS[sportState.handicap];
+        const ex = prog.exercises[sportState.exIdx] || prog.exercises[0];
+        const sets = getProgressiveSets(ex.sets);
+        if (sportState.isRestPhase) {
+          sportState.isRestPhase = false;
+          sportState.totalTime = getProgressiveDuration(ex.baseSec);
+          sportState.timeLeft = sportState.totalTime;
+          updateSportChronoUI();
+          renderSportUI();
+          showToast('Repos passé • Reprise de l’exercice');
+        } else if (sportState.currentSet < sets && !sportState.isWarmup) {
+          sportState.currentSet++;
+          sportState.isRestPhase = false;
+          sportState.totalTime = getProgressiveDuration(ex.baseSec);
+          sportState.timeLeft = sportState.totalTime;
+          renderSportUI();
+          showToast('Passage à la série ' + sportState.currentSet);
+        } else {
+          advanceAfterExerciseComplete();
+        }
+      });
+
+      document.getElementById('btnSportStart').addEventListener('click', function () {
+        if (sportState.running) {
+          stopSportTimer();
+          showToast('Séance en pause');
+          return;
+        }
+        startSportRunner();
+      });
+
+      document.getElementById('btnStartWholeChallenge').addEventListener('click', function () {
+        stopSportTimer();
+        document.getElementById('sportCelebrationBox').classList.remove('show');
+        sportState.isWarmup = false;
+        sportState.isRestPhase = false;
+        sportState.exIdx = 0;
+        sportState.currentSet = 1;
+        renderSportUI();
+        startSportRunner();
       });
 
       document.querySelectorAll('.rpe-btn').forEach(function (btn) {
@@ -3243,26 +3432,17 @@
       });
 
       document.getElementById('btnSportNextSeries').addEventListener('click', function () {
-        const prog = SPORT_PROGRAMS[sportState.handicap];
         document.getElementById('sportCelebrationBox').classList.remove('show');
         sportState.currentSet = 1;
         sportState.isRestPhase = false;
-        if (sportState.exIdx < prog.exercises.length - 1) {
-          sportState.exIdx++;
-          renderSportUI();
-          slideToElement(document.getElementById('coachArenaBox'));
-          const nextEx = prog.exercises[sportState.exIdx];
-          speak('Exercice suivant : ' + nextEx.name);
-        } else {
-          if (sportState.day < sportState.challenge) {
-            sportState.day++;
-          }
-          sportState.exIdx = 0;
-          saveSportState();
-          renderSportUI();
-          slideToElement(document.getElementById('coachArenaBox'));
-          speak('Séance du jour complète ! Passage au Jour ' + sportState.day + '.');
+        sportState.exIdx = 0;
+        if (sportState.day < sportState.challenge) {
+          sportState.day++;
         }
+        saveSportState();
+        renderSportUI();
+        slideToElement(document.getElementById('challengeSeriesDrawer'));
+        speak('Passage au Jour ' + sportState.day + ' du défi ' + sportState.challenge + ' jours.');
       });
 
       document.getElementById('btnSportShareReport').addEventListener('click', function () {
