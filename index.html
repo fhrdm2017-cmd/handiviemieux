@@ -66,7 +66,6 @@ body.mode-dys {
 --word-spacing: 0.16em;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
 body {
 margin: 0;
 min-height: 100vh;
@@ -93,11 +92,8 @@ justify-content: center;
 gap: 8px;
 text-decoration: none;
 touch-action: manipulation;
-position: relative;
-z-index: 2;
-transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
-button:active, .ext-link:active { transform: scale(0.98); }
+button:active, .ext-link:active { opacity: 0.88; }
 button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
 outline: 3px solid var(--primary);
 outline-offset: 2px;
@@ -123,7 +119,6 @@ background: #ffffff;
 opacity: 0;
 pointer-events: none;
 z-index: 1300;
-transition: opacity 0.15s ease;
 }
 .screen-flash.on { opacity: 0.9; }
 .topbar {
@@ -180,7 +175,7 @@ min-height: 42px;
 padding: 7px 13px;
 font-size: 0.88em;
 }
-.shell { max-width: 1160px; margin: 0 auto; padding: 18px 14px 96px; position: relative; z-index: 2; }
+.shell { max-width: 1160px; margin: 0 auto; padding: 18px 14px 96px; }
 .hero-banner {
 background: var(--surface);
 border: 1.5px solid var(--border);
@@ -262,7 +257,6 @@ border: 1.5px solid var(--border);
 border-radius: var(--radius-xl);
 padding: 22px;
 box-shadow: var(--shadow-lg);
-scroll-margin-top: 84px;
 }
 .module-panel.active { display: block; }
 .panel-title { margin: 0 0 6px; font-size: 1.35em; font-weight: 800; }
@@ -279,7 +273,6 @@ border: 1.5px solid var(--border-strong);
 border-radius: var(--radius-lg);
 padding: 16px;
 margin-bottom: 14px;
-scroll-margin-top: 84px;
 }
 .stage-text { font-size: 1.35em; font-weight: 800; min-height: 42px; margin-bottom: 12px; }
 .row-flex { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
@@ -323,7 +316,6 @@ border: 1.5px solid var(--border);
 border-radius: var(--radius-lg);
 padding: 16px;
 margin-bottom: 14px;
-scroll-margin-top: 84px;
 }
 .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
 .item-strip {
@@ -339,7 +331,7 @@ justify-content: space-between;
 gap: 10px;
 }
 .bar-bg { height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; margin: 12px 0; }
-.bar-fill { height: 100%; width: 100%; background: var(--primary); transition: width 0.35s linear; }
+.bar-fill { height: 100%; width: 100%; background: var(--primary); }
 .orb-breath {
 width: 144px;
 height: 144px;
@@ -353,7 +345,6 @@ align-items: center;
 justify-content: center;
 text-align: center;
 padding: 12px;
-transition: transform 3.8s ease-in-out;
 }
 body.mode-contrast .orb-breath { color: #000000; }
 .simon-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 420px; margin: 14px auto; }
@@ -372,7 +363,6 @@ gap: 4px;
 background: var(--primary);
 color: #ffffff;
 border-color: var(--primary-dark);
-transform: scale(1.03);
 }
 body.mode-contrast .simon-pad.lit { color: #000000; }
 .odd-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
@@ -437,7 +427,6 @@ color: #ffffff;
 border-radius: var(--radius-xl);
 padding: 22px;
 margin-bottom: 18px;
-box-shadow: 0 10px 25px rgba(30, 58, 138, 0.18);
 }
 body.mode-contrast .sport-hero { background: #0c0f14; border: 2px solid var(--primary); }
 .sport-stats-ribbon {
@@ -476,7 +465,6 @@ font-size: 0.92em;
 background: var(--primary);
 color: #ffffff;
 border-color: var(--primary-dark);
-box-shadow: 0 6px 14px rgba(30, 58, 138, 0.25);
 }
 body.mode-contrast .sport-h-card.active { color: #000000; }
 .sport-challenges-grid {
@@ -501,7 +489,7 @@ background: var(--success-soft);
 color: var(--text);
 }
 .sport-chal-btn.active {
-background: linear-gradient(135deg, #10b981, #059669);
+background: #059669;
 color: #ffffff;
 border-color: #047857;
 }
@@ -511,7 +499,6 @@ border: 2px solid var(--primary);
 border-radius: var(--radius-lg);
 padding: 16px;
 margin-top: 12px;
-scroll-margin-top: 84px;
 }
 .series-step-row {
 display: flex;
@@ -569,7 +556,6 @@ display: grid;
 grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
 gap: 20px;
 align-items: center;
-scroll-margin-top: 84px;
 }
 .coach-arena.rest-mode {
 background: linear-gradient(180deg, #064e3b 0%, #0f172a 100%);
@@ -581,8 +567,6 @@ border: 1.5px solid rgba(148, 163, 184, 0.3);
 border-radius: var(--radius-lg);
 padding: 14px;
 text-align: center;
-position: relative;
-overflow: hidden;
 }
 .coach-svg { width: 100%; max-width: 240px; height: 240px; display: block; margin: 0 auto; pointer-events: none; }
 .coach-hud { display: flex; flex-direction: column; gap: 12px; }
@@ -604,16 +588,13 @@ display: flex;
 align-items: center;
 justify-content: center;
 flex-shrink: 0;
-transition: background 0.25s linear;
 }
 .chrono-circle.rest-ring {
 background: conic-gradient(#10b981 var(--prog, 100%), rgba(255,255,255,0.12) 0);
 }
 .chrono-circle.countdown-5 {
 background: conic-gradient(#f59e0b var(--prog, 100%), rgba(255,255,255,0.12) 0);
-animation: pulseUrgent 0.6s infinite alternate;
 }
-@keyframes pulseUrgent { from { transform: scale(1); } to { transform: scale(1.07); } }
 .chrono-inner {
 width: 78px;
 height: 78px;
@@ -635,11 +616,8 @@ padding: 18px;
 text-align: center;
 margin-bottom: 14px;
 display: none;
-animation: popIn 0.35s ease;
-scroll-margin-top: 84px;
 }
 .sport-celebration.show { display: block; }
-@keyframes popIn { 0% { transform: scale(0.92); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 .sets-dots { display: inline-flex; gap: 6px; align-items: center; margin-top: 6px; }
 .set-dot {
 width: 14px;
@@ -649,7 +627,7 @@ background: rgba(255,255,255,0.2);
 border: 1.5px solid #38bdf8;
 }
 .set-dot.done { background: #10b981; border-color: #10b981; }
-.set-dot.current { background: #38bdf8; transform: scale(1.2); }
+.set-dot.current { background: #38bdf8; }
 </style>
 </head>
 <body>
@@ -1367,7 +1345,10 @@ border: 1.5px solid #38bdf8;
 </div>
 ​<script>
 (function () {
-const LANGS = {
+function runSafely(name, fn) {
+try { fn(); } catch (err) { console.warn('HandiVie+ [' + name + ']:', err); }
+}
+​const LANGS = {
 fr: {
 dir: 'ltr', voice: 'fr-FR', title: 'HandiVie+',
 sub: "Suite complète d'autonomie, communication, santé, sport adapté et accès prioritaire",
@@ -1492,7 +1473,7 @@ caa: [
 ​const memFallback = {};
 function safeGet(key, fallback) {
 try {
-const v = localStorage.getItem(key);
+const v = window.localStorage.getItem(key);
 return v === null ? (key in memFallback ? memFallback[key] : fallback) : JSON.parse(v);
 } catch () {
 return key in memFallback ? memFallback[key] : fallback;
@@ -1500,7 +1481,7 @@ return key in memFallback ? memFallback[key] : fallback;
 }
 function safeSet(key, val) {
 memFallback[key] = val;
-try { localStorage.setItem(key, JSON.stringify(val)); } catch () {}
+try { window.localStorage.setItem(key, JSON.stringify(val)); } catch () {}
 }
 ​const store = {
 lang: 'fr',
@@ -1530,17 +1511,6 @@ breathCycles: 0,
 scanId: null,
 scanIdx: 0
 };
-​function slideToElement(targetEl) {
-if (!targetEl) return;
-try {
-const topbar = document.querySelector('.topbar');
-const offset = (topbar ? topbar.offsetHeight : 64) + 12;
-const rect = targetEl.getBoundingClientRect();
-const absoluteTop = rect.top + (window.pageYOffset || document.documentElement.scrollTop || 0);
-const destination = Math.max(0, absoluteTop - offset);
-window.scrollTo({ top: destination, behavior: 'auto' });
-} catch (_) {}
-}
 ​function escapeHtml(s) {
 return String(s).replace(/[&<>"']/g, function (m) {
 return { '&': '&', '<': '<', '>': '>', '"': '"', "'": ''' }[m];
@@ -1556,7 +1526,7 @@ if (log) log.textContent = msg;
 if (t) {
 t.textContent = msg;
 t.classList.add('show');
-clearTimeout(showToast._h);
+clearTimeout(showToast.h);
 showToast.h = setTimeout(function () { t.classList.remove('show'); }, 2500);
 }
 }
@@ -1568,9 +1538,11 @@ setTimeout(function () { f.classList.remove('on'); }, 240);
 }
 function copyText(text, label) {
 if (!text) return;
+try {
 if (navigator.clipboard && navigator.clipboard.writeText) {
 navigator.clipboard.writeText(text).catch(function () {});
 }
+} catch () {}
 showToast(label || 'Copié');
 }
 function readConnectionInfo() {
@@ -1594,36 +1566,27 @@ function speak(text, updateStage) {
 if (!text) return;
 if (updateStage) {
 const disp = document.getElementById('phraseDisplay');
-if (disp) {
-disp.textContent = text;
-slideToElement(disp.closest('.stage-box') || disp);
+if (disp) disp.textContent = text;
 }
-}
-if ('speechSynthesis' in window) {
 try {
+if ('speechSynthesis' in window) {
 window.speechSynthesis.cancel();
 const u = new SpeechSynthesisUtterance(text);
 u.lang = LANGS[store.lang].voice;
 const rateEl = document.getElementById('speechRate');
 u.rate = rateEl ? parseFloat(rateEl.value || '1') : 1;
 window.speechSynthesis.speak(u);
-} catch () {}
 }
+} catch () {}
 showToast(text);
 }
-function openTab(key, shouldSlide) {
+function openTab(key) {
 document.querySelectorAll('.module-tab').forEach(function (b) {
 b.classList.toggle('active', b.dataset.tab === key);
 });
-let activePanel = null;
 document.querySelectorAll('.module-panel').forEach(function (p) {
-const isMatch = p.id === 'panel-' + key;
-p.classList.toggle('active', isMatch);
-if (isMatch) activePanel = p;
+p.classList.toggle('active', p.id === 'panel-' + key);
 });
-if (shouldSlide !== false && activePanel) {
-slideToElement(activePanel);
-}
 }
 ​function renderCaa() {
 const wrap = document.getElementById('caaContainer');
@@ -1642,6 +1605,7 @@ function renderWater() {
 const el = document.getElementById('waterCountText');
 if (el) el.textContent = store.water + ' verre(s)';
 }
+function saveMeds() { safeSet('hv5_meds', store.meds); renderMeds(); }
 function renderMeds() {
 const list = document.getElementById('medList');
 if (!list) return;
@@ -1681,7 +1645,6 @@ row.append(left, right);
 list.appendChild(row);
 });
 }
-function saveMeds() { safeSet('hv5_meds', store.meds); renderMeds(); }
 ​function renderPlaces() {
 const box = document.getElementById('placesList');
 if (!box) return;
@@ -1718,16 +1681,21 @@ store.lang = LANGS[code] ? code : 'fr';
 const l = LANGS[store.lang];
 document.documentElement.lang = store.lang;
 document.documentElement.dir = l.dir;
-document.getElementById('uiAppTitle').textContent = l.title;
-document.getElementById('uiAppSub').textContent = l.sub;
-document.getElementById('uiFreeBadge').textContent = l.free;
-document.getElementById('uiSubStatus').textContent = store.subscribed ? l.subOn : l.subOff;
+const tEl = document.getElementById('uiAppTitle');
+const sEl = document.getElementById('uiAppSub');
+const fEl = document.getElementById('uiFreeBadge');
+const subEl = document.getElementById('uiSubStatus');
+const pEl = document.getElementById('phraseDisplay');
+if (tEl) tEl.textContent = l.title;
+if (sEl) sEl.textContent = l.sub;
+if (fEl) fEl.textContent = l.free;
+if (subEl) subEl.textContent = store.subscribed ? l.subOn : l.subOff;
 const tabIds = ['navSpeak', 'navPriority', 'navHealth', 'navFalc', 'navCalm', 'navGames', 'navSport', 'navAids20', 'navPlaces', 'navIce'];
 tabIds.forEach(function (id, i) {
 const el = document.getElementById(id);
 if (el) el.innerHTML = '<span>' + l.nav[i] + '</span>';
 });
-document.getElementById('phraseDisplay').textContent = l.defaultMsg;
+if (pEl) pEl.textContent = l.defaultMsg;
 renderCaa();
 if (!silent) showToast('Langue : ' + store.lang.toUpperCase());
 }
@@ -1765,7 +1733,6 @@ async function runPlaceSearch(queryOverride) {
 const q = (queryOverride || document.getElementById('gpsSearchInput').value || '').trim();
 const box = document.getElementById('gpsResultsBox');
 const mapLink = document.getElementById('gpsMapLink');
-slideToElement(box);
 if (!q) { box.textContent = 'Saisissez un endroit à rechercher (ex. : pharmacie, hôpital, parking, mairie).'; return; }
 if (!navigator.onLine) {
 box.innerHTML = '<span style="color:var(--danger);font-weight:700;">Hors ligne.</span> Activez le Wi-Fi ou les données mobiles pour rechercher des endroits.';
@@ -1812,11 +1779,13 @@ box.innerHTML = 'Touchez <strong>Ouvrir sur Google Maps</strong> pour afficher �
 }
 ​let audioCtx = null;
 function getAudioCtx() {
+try {
 if (!audioCtx) {
 const Ctx = window.AudioContext || window.webkitAudioContext;
 if (Ctx) audioCtx = new Ctx();
 }
 if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(function () {});
+} catch () {}
 return audioCtx;
 }
 function playTone(freq, durSec) {
@@ -1833,9 +1802,10 @@ osc.connect(gain);
 gain.connect(ctx.destination);
 osc.start();
 osc.stop(ctx.currentTime + (durSec || 0.45));
-} catch (_) {}
+} catch () {}
 }
-​const SIMON_FREQS = [261.63, 329.63, 392.00, 523.25];
+​runSafely('games', function () {
+const SIMON_FREQS = [261.63, 329.63, 392.00, 523.25];
 let simonSeq = [];
 let simonUserIdx = 0;
 let simonPlaying = false;
@@ -1946,20 +1916,12 @@ document.getElementById('btnOddSpeak').addEventListener('click', function () {
 if (oddCurrentWords.length) speak('Les mots proposés sont : ' + oddCurrentWords.join(', '));
 });
 document.getElementById('btnOddNext').addEventListener('click', renderOddGame);
+renderOddGame();
 ​const PAIR_WORDS = ['Soleil', 'Arbre', 'Étoile'];
 let pairCards = [];
 let firstPick = null;
 let pairLock = false;
 let pairMatchedCount = 0;
-function initPairsGame() {
-const deck = PAIR_WORDS.concat(PAIR_WORDS).sort(function () { return Math.random() - 0.5; });
-pairCards = deck.map(function (w, idx) { return { id: idx, word: w, matched: false }; });
-firstPick = null;
-pairLock = false;
-pairMatchedCount = 0;
-document.getElementById('pairsStatus').textContent = 'Paires trouvées : 0 / 3';
-renderPairsGrid();
-}
 function renderPairsGrid() {
 const grid = document.getElementById('pairsGrid');
 if (!grid) return;
@@ -1992,7 +1954,17 @@ setTimeout(function () { firstPick = null; pairLock = false; renderPairsGrid(); 
 grid.appendChild(btn);
 });
 }
+function initPairsGame() {
+const deck = PAIR_WORDS.concat(PAIR_WORDS).sort(function () { return Math.random() - 0.5; });
+pairCards = deck.map(function (w, idx) { return { id: idx, word: w, matched: false }; });
+firstPick = null;
+pairLock = false;
+pairMatchedCount = 0;
+document.getElementById('pairsStatus').textContent = 'Paires trouvées : 0 / 3';
+renderPairsGrid();
+}
 document.getElementById('btnPairsReset').addEventListener('click', initPairsGame);
+initPairsGame();
 ​const TF_ITEMS = [
 { s: "Boire de l'eau régulièrement aide à rester hydraté.", ans: true },
 { s: "Il y a 24 heures dans une journée complète.", ans: true },
@@ -2017,6 +1989,7 @@ document.getElementById('btnTfTrue').addEventListener('click', function () { ans
 document.getElementById('btnTfFalse').addEventListener('click', function () { answerTf(false); });
 document.getElementById('btnTfRead').addEventListener('click', function () { speak(TF_ITEMS[tfIdx % TF_ITEMS.length].s); });
 document.getElementById('btnTfNext').addEventListener('click', function () { tfIdx++; renderTf(); });
+renderTf();
 ​let ambientNode = null;
 let ambientFilter = null;
 let ambientInterval = null;
@@ -2089,7 +2062,10 @@ showToast('Ajouté à la liste');
 document.getElementById('btnReadShop').addEventListener('click', function () {
 speak(store.shop.length ? 'Liste : ' + store.shop.join(', ') : 'La liste est vide.');
 });
-​function renderExitCheck() {
+renderShop();
+});
+​runSafely('aids20', function () {
+function renderExitCheck() {
 const box = document.getElementById('exitCheckList');
 if (!box) return;
 box.innerHTML = '';
@@ -2118,6 +2094,7 @@ showToast('Point ajouté');
 document.getElementById('btnReadExitCheck').addEventListener('click', function () {
 speak(store.exitCheck.length ? 'Avant de sortir : ' + store.exitCheck.join(', ') : 'Liste vide');
 });
+renderExitCheck();
 ​function renderRoutine() {
 const box = document.getElementById('routineList');
 if (!box) return;
@@ -2144,6 +2121,7 @@ safeSet('hv20_routine', store.routine);
 renderRoutine();
 showToast('Routine enregistrée');
 });
+renderRoutine();
 ​function renderAppts() {
 const box = document.getElementById('apptList');
 if (!box) return;
@@ -2173,6 +2151,7 @@ safeSet('hv20_appts', store.appts);
 renderAppts();
 showToast('Rendez-vous ajouté');
 });
+renderAppts();
 ​function renderPainEnergy() {
 document.getElementById('painValText').textContent = store.pain;
 document.getElementById('energyValText').textContent = store.energy;
@@ -2186,6 +2165,7 @@ const txt = 'Douleur ' + store.pain + ' sur 10, énergie ' + store.energy + ' su
 copyText(txt, 'Niveau copié');
 speak(txt);
 });
+renderPainEnergy();
 ​function syncQuickSms() {
 const msg = document.getElementById('quickSmsSelect').value;
 document.getElementById('quickSmsLink').href = 'sms:?body=' + encodeURIComponent(msg);
@@ -2194,6 +2174,7 @@ document.getElementById('quickSmsSelect').addEventListener('change', syncQuickSm
 document.getElementById('btnCopyQuickSms').addEventListener('click', function () {
 copyText(document.getElementById('quickSmsSelect').value, 'Message SMS copié');
 });
+syncQuickSms();
 ​document.getElementById('btnRefreshShareGps').addEventListener('click', async function () {
 try { await requestGpsPromise(); showToast('Position GPS actualisée'); } catch (_) { showToast('GPS indisponible'); }
 });
@@ -2202,7 +2183,8 @@ if (!store.coords) { showToast("Actualisez d'abord votre position"); return; }
 const link = 'https://www.google.com/maps/search/?api=1&query=' + store.coords.lat.toFixed(5) + ',' + store.coords.lon.toFixed(5);
 copyText('Ma position : ' + link, 'Position copiée');
 });
-document.querySelectorAll('.transport-phrase').forEach(function (b) {
+updateShareGpsUI();
+​document.querySelectorAll('.transport-phrase').forEach(function (b) {
 b.addEventListener('click', function () { speak(b.dataset.p, true); });
 });
 ​function renderContacts() {
@@ -2240,6 +2222,7 @@ safeSet('hv20_contacts', store.contacts);
 renderContacts();
 showToast('Contact ajouté');
 });
+renderContacts();
 ​function renderClues() {
 const box = document.getElementById('cluesList');
 if (!box) return;
@@ -2268,6 +2251,7 @@ safeSet('hv20_clues', store.clues);
 renderClues();
 showToast('Repère enregistré');
 });
+renderClues();
 ​function renderBudget() {
 const box = document.getElementById('budgetList');
 const totEl = document.getElementById('budgetTotalText');
@@ -2300,6 +2284,7 @@ safeSet('hv20_budget', store.budget);
 renderBudget();
 showToast('Dépense ajoutée');
 });
+renderBudget();
 ​function renderMeals() {
 const box = document.getElementById('mealsList');
 if (!box) return;
@@ -2327,6 +2312,7 @@ safeSet('hv20_meals', store.meals);
 renderMeals();
 showToast('Repas noté');
 });
+renderMeals();
 ​document.querySelectorAll('.weather-tip').forEach(function (b) {
 b.addEventListener('click', function () { speak(b.dataset.w); });
 });
@@ -2345,6 +2331,7 @@ document.getElementById('groundingText').textContent = GROUNDING_STEPS[groundIdx
 document.getElementById('btnGroundingSpeak').addEventListener('click', function () {
 speak(document.getElementById('groundingText').textContent);
 });
+document.getElementById('journalInput').value = store.journal || '';
 document.getElementById('btnSaveJournal').addEventListener('click', function () {
 store.journal = document.getElementById('journalInput').value;
 safeSet('hv20_journal', store.journal);
@@ -2357,8 +2344,10 @@ speak(txt || 'Aucune note enregistrée.');
 document.getElementById('btnCopyJournal').addEventListener('click', function () {
 copyText(document.getElementById('journalInput').value, 'Note copiée');
 });
-​document.querySelectorAll('.module-tab').forEach(function (b) {
-b.addEventListener('click', function () { openTab(b.dataset.tab, true); });
+});
+​runSafely('coreUi', function () {
+document.querySelectorAll('.module-tab').forEach(function (b) {
+b.addEventListener('click', function () { openTab(b.dataset.tab); });
 });
 document.getElementById('langSelect').addEventListener('change', function (e) { setLanguage(e.target.value, false); });
 document.getElementById('btnFontUp').addEventListener('click', function () {
@@ -2401,9 +2390,7 @@ store.scanIdx = 0;
 store.scanId = setInterval(function () {
 targets.forEach(function (el) { el.classList.remove('scan-active'); });
 if (targets.length) {
-const curEl = targets[store.scanIdx % targets.length];
-curEl.classList.add('scan-active');
-slideToElement(curEl);
+targets[store.scanIdx % targets.length].classList.add('scan-active');
 store.scanIdx++;
 }
 }, 1500);
@@ -2422,10 +2409,7 @@ if (cur) { e.preventDefault(); cur.click(); }
 });
 document.getElementById('btnReadScreen').addEventListener('click', function () {
 const active = document.querySelector('.module-panel.active');
-if (active) {
-slideToElement(active);
-speak(active.innerText.slice(0, 260));
-}
+if (active) speak(active.innerText.slice(0, 260));
 });
 document.querySelectorAll('.profile-pill').forEach(function (p) {
 p.addEventListener('click', function () {
@@ -2444,7 +2428,7 @@ store.fontSize = 24;
 store.fontSize = 22;
 } else if (mode === 'hearing') {
 flashScreen();
-openTab('speak', true);
+openTab('speak');
 } else if (mode === 'cognitive') {
 document.body.classList.add('mode-dys', 'ruler-on');
 document.getElementById('btnDys').classList.add('on');
@@ -2454,8 +2438,6 @@ store.fontSize = 20;
 store.fontSize = 18;
 }
 document.body.style.fontSize = store.fontSize + 'px';
-const activePanel = document.querySelector('.module-panel.active');
-if (activePanel) slideToElement(activePanel);
 showToast('Profil appliqué');
 });
 });
@@ -2479,10 +2461,7 @@ if (!SR) { showToast('Sous-titrage micro non disponible sur ce navigateur'); ret
 try {
 const rec = new SR();
 rec.lang = LANGS[store.lang].voice;
-rec.onresult = function (ev) {
-document.getElementById('phraseDisplay').textContent = ev.results[0][0].transcript;
-slideToElement(document.querySelector('#panel-speak .stage-box'));
-};
+rec.onresult = function (ev) { document.getElementById('phraseDisplay').textContent = ev.results[0][0].transcript; };
 rec.start();
 showToast('Écoute active...');
 } catch (_) { showToast('Micro indisponible'); }
@@ -2503,7 +2482,6 @@ if (!name) return;
 store.meds.push({ time: time, name: name, takenAt: '' });
 document.getElementById('medName').value = '';
 saveMeds();
-slideToElement(document.getElementById('medList'));
 showToast('Élément ajouté');
 });
 document.getElementById('btnShareLog').addEventListener('click', function () {
@@ -2523,18 +2501,14 @@ updateFalcStats(raw);
 const syll = raw.split(/\s+/).map(function (w) {
 return w.replace(/([aeiouyàâéèêëîïôùûü])([^aeiouyàâéèêëîïôùûü\s])/gi, '$1·$2');
 }).join(' ');
-const out = document.getElementById('falcOutput');
-out.textContent = syll;
-slideToElement(out);
+document.getElementById('falcOutput').textContent = syll;
 speak(raw);
 });
 document.getElementById('btnReadFalcOnly').addEventListener('click', function () {
 const raw = document.getElementById('falcInput').value.trim();
 if (!raw) return;
 updateFalcStats(raw);
-const out = document.getElementById('falcOutput');
-out.textContent = raw;
-slideToElement(out);
+document.getElementById('falcOutput').textContent = raw;
 speak(raw);
 });
 document.getElementById('btnClearFalc').addEventListener('click', function () {
@@ -2542,6 +2516,7 @@ document.getElementById('falcInput').value = '';
 document.getElementById('falcOutput').textContent = '';
 updateFalcStats('');
 });
+updateFalcStats(document.getElementById('falcInput').value);
 ​function updateClockUI() {
 const m = String(Math.floor(store.timerLeft / 60)).padStart(2, '0');
 const s = String(store.timerLeft % 60).padStart(2, '0');
@@ -2555,13 +2530,11 @@ store.timerId = null;
 store.timerTotal = Number(b.dataset.min) * 60;
 store.timerLeft = store.timerTotal;
 updateClockUI();
-slideToElement(document.getElementById('timerText').closest('.box-card'));
 showToast('Minuteur : ' + b.dataset.min + ' min');
 });
 });
 document.getElementById('btnTimerRun').addEventListener('click', function () {
 if (store.timerId) { clearInterval(store.timerId); store.timerId = null; showToast('Minuteur en pause'); return; }
-slideToElement(document.getElementById('timerText').closest('.box-card'));
 showToast('Minuteur démarré');
 store.timerId = setInterval(function () {
 if (store.timerLeft > 0) {
@@ -2584,6 +2557,7 @@ store.timerLeft = store.timerTotal;
 updateClockUI();
 showToast('Minuteur réinitialisé');
 });
+updateClockUI();
 ​document.getElementById('btnBreathStart').addEventListener('click', function () {
 const orb = document.getElementById('breathCircle');
 if (store.breathId) {
@@ -2594,7 +2568,6 @@ orb.textContent = 'Repos';
 showToast('Respiration arrêtée');
 return;
 }
-slideToElement(orb.closest('.box-card'));
 let step = 0;
 const tick = function () {
 const inhale = step % 2 === 0;
@@ -2613,15 +2586,12 @@ showToast('Respiration démarrée');
 ​document.getElementById('btnCheckConn').addEventListener('click', function () {
 refreshConnectionUI();
 const info = readConnectionInfo();
-const box = document.getElementById('gpsResultsBox');
-box.innerHTML = '<strong>' + escapeHtml(info.text) + '</strong>';
-slideToElement(box);
+document.getElementById('gpsResultsBox').innerHTML = '<strong>' + escapeHtml(info.text) + '</strong>';
 showToast(info.text);
 });
 document.getElementById('btnGpsHere').addEventListener('click', async function () {
 const box = document.getElementById('gpsResultsBox');
 box.textContent = 'Recherche de votre position GPS...';
-slideToElement(box);
 try {
 const c = await requestGpsPromise();
 document.getElementById('gpsMapLink').href = 'https://www.google.com/maps/search/?api=1&query=' + c.lat + ',' + c.lon;
@@ -2649,10 +2619,9 @@ safeSet('hv5_places', store.places);
 document.getElementById('placeName').value = '';
 document.getElementById('placeNote').value = '';
 renderPlaces();
-slideToElement(document.getElementById('placesList'));
 showToast('Lieu enregistré');
 });
-​document.getElementById('btnTopIce').addEventListener('click', function () { openTab('ice', true); });
+​document.getElementById('btnTopIce').addEventListener('click', function () { openTab('ice'); });
 document.getElementById('btnIceSpeak').addEventListener('click', function () { flashScreen(); speak(LANGS[store.lang].iceVoice); });
 document.getElementById('btnCopyIce').addEventListener('click', function () { copyText(buildIceSummary(), 'Fiche ICE copiée'); });
 document.getElementById('btnSaveIce').addEventListener('click', function () {
@@ -2665,7 +2634,6 @@ needs: document.getElementById('iceNeeds').value.trim()
 };
 safeSet('hv5_ice', store.ice);
 renderIce();
-slideToElement(document.getElementById('icePreviewBox'));
 showToast('Fiche ICE enregistrée');
 });
 ​document.getElementById('btnOpenSub').addEventListener('click', function () { document.getElementById('subModal').classList.add('open'); });
@@ -2684,8 +2652,15 @@ document.getElementById('iceContact').value = store.ice.contact || '';
 document.getElementById('icePhone').value = store.ice.phone || '114';
 document.getElementById('iceBlood').value = store.ice.blood || '';
 document.getElementById('iceNeeds').value = store.ice.needs || '';
-document.getElementById('journalInput').value = store.journal || '';
-​const SPORT_CHALLENGES = [30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330, 365];
+​refreshConnectionUI();
+setLanguage('fr', true);
+renderWater();
+renderMeds();
+renderPlaces();
+renderIce();
+});
+​runSafely('sport', function () {
+const SPORT_CHALLENGES = [30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330, 365];
 const INTER_EXERCISE_REST_SEC = 15;
 const SET_REST_SEC = 15;
 ​const SPORT_POOLS = {
@@ -2887,7 +2862,10 @@ armL.setAttribute('transform', 'rotate(' + Math.round(35 + swing * 25) + ' 98 92
 armR.setAttribute('transform', 'rotate(' + Math.round(-35 + swing * 25) + ' 142 92)');
 }
 }
-​function startCoachAnimation() {
+​function stopCoachAnimation() {
+if (sportState.animId) { clearInterval(sportState.animId); sportState.animId = null; }
+}
+function startCoachAnimation() {
 stopCoachAnimation();
 sportState.animId = setInterval(function () {
 const prog = getVariedExercisesForCurrent(sportState.handicap, sportState.challenge, sportState.day);
@@ -2896,9 +2874,6 @@ const step = (sportState.running ? 0.16 : 0.08) * sportState.pace;
 sportState.animPhase += step;
 setCoachPose(sportState.isRestPhase ? 'rest' : ex.pose, sportState.animPhase);
 }, 50);
-}
-function stopCoachAnimation() {
-if (sportState.animId) { clearInterval(sportState.animId); sportState.animId = null; }
 }
 ​function stopSportTimer() {
 if (sportState.timerId) { clearInterval(sportState.timerId); sportState.timerId = null; }
@@ -2983,7 +2958,6 @@ sportState.isRestPhase = false;
 sportState.currentSet = 1;
 sportState.exIdx = idx;
 renderSportUI();
-slideToElement(document.getElementById('coachArenaBox'));
 });
 row.appendChild(btnSelect);
 stepsContainer.appendChild(row);
@@ -3037,7 +3011,6 @@ sportState.challenge = days;
 if (sportState.day > days) sportState.day = days;
 saveSportState();
 renderSportUI();
-slideToElement(document.getElementById('challengeSeriesDrawer'));
 showToast('Défi ' + days + ' jours sélectionné : série variée affichée');
 });
 chalGrid.appendChild(b);
@@ -3138,7 +3111,6 @@ sportState.isRestPhase = false;
 sportState.currentSet = 1;
 sportState.exIdx = idx;
 renderSportUI();
-slideToElement(document.getElementById('coachArenaBox'));
 speak('Exercice sélectionné : ' + item.name + '. ' + item.desc);
 });
 right.appendChild(btnChoose);
@@ -3158,7 +3130,6 @@ sportState.isRestPhase = false;
 sportState.isWarmup = false;
 saveSportState();
 renderSportUI();
-slideToElement(document.getElementById('challengeSeriesDrawer'));
 speak('Programme adapté sélectionné : ' + SPORT_POOLS[sportState.handicap].label);
 });
 });
@@ -3167,7 +3138,6 @@ btn.addEventListener('click', function () {
 stopSportTimer();
 sportState.pace = Number(btn.dataset.pace) || 1;
 renderSportUI();
-slideToElement(document.getElementById('coachArenaBox'));
 showToast('Rythme coach : ' + btn.textContent);
 });
 });
@@ -3178,7 +3148,6 @@ sportState.isWarmup = true;
 sportState.isRestPhase = false;
 sportState.currentSet = 1;
 renderSportUI();
-slideToElement(document.getElementById('coachArenaBox'));
 speak('Échauffement express prêt. Appuyez sur Démarrer pour 30 secondes de mobilité douce.');
 });
 ​document.getElementById('btnSportDayPrev').addEventListener('click', function () {
@@ -3246,7 +3215,6 @@ flashScreen();
 document.getElementById('sportCelebTitle').textContent = 'Félicitations ! Série du Défi ' + sportState.challenge + ' jours terminée et sauvegardée !';
 document.getElementById('sportCelebMsg').textContent = 'Bravo ! Cette série du Jour ' + sportState.day + ' (' + prog.exercises.length + ' exercices) est enregistrée dans vos séries déjà faites.';
 celebBox.classList.add('show');
-slideToElement(celebBox);
 speak('Félicitations ! Série terminée et sauvegardée automatiquement.');
 }
 ​function advanceAfterExerciseComplete() {
@@ -3296,7 +3264,6 @@ const prog = getVariedExercisesForCurrent(sportState.handicap, sportState.challe
 const ex = prog.exercises[sportState.exIdx] || prog.exercises[0];
 const sets = getProgressiveSets(ex.sets);
 document.getElementById('sportCelebrationBox').classList.remove('show');
-slideToElement(document.getElementById('coachArenaBox'));
 if (sportState.timeLeft <= 0) {
 const restSec = sportState.restType === 'exercise' ? INTER_EXERCISE_REST_SEC : SET_REST_SEC;
 sportState.totalTime = sportState.isRestPhase ? restSec : getProgressiveDuration(ex.baseSec);
@@ -3424,7 +3391,6 @@ sportState.day++;
 }
 saveSportState();
 renderSportUI();
-slideToElement(document.getElementById('challengeSeriesDrawer'));
 speak('Passage au Jour ' + sportState.day + ' du défi ' + sportState.challenge + ' jours.');
 });
 ​document.getElementById('btnSportShareReport').addEventListener('click', function () {
@@ -3434,34 +3400,9 @@ const summary = 'Bilan Sport HandiVie+ : Profil ' + prog.label + ' • Jour ' + 
 copyText(summary, 'Bilan sport copié');
 speak(summary);
 });
-​function runSafely(name, fn) {
-try { fn(); } catch (err) { console.warn('HandiVie+ init warning [' + name + ']:', err); }
-}
-runSafely('connection', refreshConnectionUI);
-runSafely('lang', function () { setLanguage('fr', true); });
-runSafely('caa', renderCaa);
-runSafely('water', renderWater);
-runSafely('shop', renderShop);
-runSafely('meds', renderMeds);
-runSafely('places', renderPlaces);
-runSafely('ice', renderIce);
-runSafely('oddGame', renderOddGame);
-runSafely('pairsGame', initPairsGame);
-runSafely('tfGame', renderTf);
-runSafely('clock', updateClockUI);
-runSafely('falcStats', function () { updateFalcStats(document.getElementById('falcInput').value); });
-runSafely('exitCheck', renderExitCheck);
-runSafely('routine', renderRoutine);
-runSafely('appts', renderAppts);
-runSafely('painEnergy', renderPainEnergy);
-runSafely('quickSms', syncQuickSms);
-runSafely('shareGps', updateShareGpsUI);
-runSafely('contacts', renderContacts);
-runSafely('clues', renderClues);
-runSafely('budget', renderBudget);
-runSafely('meals', renderMeals);
-runSafely('sportUI', renderSportUI);
-runSafely('coachAnim', startCoachAnimation);
+​renderSportUI();
+startCoachAnimation();
+});
 })();
 </script>
 </body>
