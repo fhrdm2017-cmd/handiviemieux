@@ -93,6 +93,8 @@ justify-content: center;
 gap: 8px;
 text-decoration: none;
 touch-action: manipulation;
+position: relative;
+z-index: 1;
 transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 button:active, .ext-link:active { transform: scale(0.98); }
@@ -178,7 +180,7 @@ min-height: 42px;
 padding: 7px 13px;
 font-size: 0.88em;
 }
-.shell { max-width: 1160px; margin: 0 auto; padding: 18px 14px 96px; }
+.shell { max-width: 1160px; margin: 0 auto; padding: 18px 14px 96px; position: relative; z-index: 2; }
 .hero-banner {
 background: var(--surface);
 border: 1.5px solid var(--border);
@@ -425,6 +427,7 @@ z-index: 1500;
 display: none;
 max-width: 92vw;
 text-align: center;
+pointer-events: none;
 }
 .toast-msg.show { display: block; }
 ​/* === MODULE SPORT & FITNESS ADAPTÉ === */
@@ -1527,7 +1530,9 @@ breathCycles: 0,
 scanId: null,
 scanIdx: 0
 };
-​function slideToElement(targetEl) {
+​/* Sécurité anti-blocage : si un bouton ou lien est cliqué à l'intérieur d'un conteneur parent,
+on s'assure que rien n'intercepte ou n'annule le clic inutilement */
+function slideToElement(targetEl) {
 if (!targetEl) return;
 requestAnimationFrame(function () {
 const topbar = document.querySelector('.topbar');
@@ -2686,8 +2691,7 @@ document.getElementById('icePhone').value = store.ice.phone || '114';
 document.getElementById('iceBlood').value = store.ice.blood || '';
 document.getElementById('iceNeeds').value = store.ice.needs || '';
 document.getElementById('journalInput').value = store.journal || '';
-​/* === LOGIQUE DU MODULE SPORT AMÉLIORÉE : SÉRIES VARIÉES + REPOS 15s + SAUVEGARDE AUTO === */
-const SPORT_CHALLENGES = [30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330, 365];
+​const SPORT_CHALLENGES = [30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330, 365];
 const INTER_EXERCISE_REST_SEC = 15;
 const SET_REST_SEC = 15;
 ​const SPORT_POOLS = {
