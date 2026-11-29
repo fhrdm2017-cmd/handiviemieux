@@ -427,7 +427,7 @@ max-width: 92vw;
 text-align: center;
 }
 .toast-msg.show { display: block; }
-​/* === MODULE SPORT & FITNESS ADAPTÉ AMÉLIORÉ === */
+​/* === MODULE SPORT & FITNESS ADAPTÉ === */
 .sport-hero {
 background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
 color: #ffffff;
@@ -491,7 +491,6 @@ min-height: 58px;
 flex-direction: column;
 font-size: 0.88em;
 gap: 2px;
-position: relative;
 }
 .sport-chal-btn.done-chal {
 border-color: var(--success);
@@ -918,7 +917,7 @@ border: 1.5px solid #38bdf8;
 <span id="sportStreakBadge" class="pill-tag" style="background:#10b981;color:#ffffff;border:none;">Jour 1 • Série active</span>
 </div>
 <h2 class="panel-title" style="color:#ffffff;margin-bottom:4px;">Sport, Fitness & Santé Adaptés par Handicap</h2>
-<p style="margin:0;opacity:0.92;font-size:0.95em;">Séries variées selon le jour et le défi, temps de repos automatique de <strong>15 secondes</strong> après chaque exercice, et <strong>sauvegarde automatique</strong> des séries déjà faites.</p>
+<p style="margin:0;opacity:0.92;font-size:0.95em;">Séries variées selon le jour et le défi, temps de repos de <strong>15 secondes</strong> après chaque exercice, et <strong>sauvegarde automatique</strong> des séries déjà faites.</p>
 <div class="sport-stats-ribbon">
 <div class="sport-stat-box">
 <span class="sport-stat-val" id="sportStatSessions">0</span>
@@ -997,8 +996,7 @@ border: 1.5px solid #38bdf8;
 <div class="sport-challenges-grid" id="sportChallengesGrid"></div>
 <div class="bar-bg" style="margin:6px 0;"><div class="bar-fill" id="sportProgBar" style="width:3%;"></div></div>
 <div id="sportProgInfo" style="font-size:0.88em;color:var(--muted);font-weight:700;">Intensité progressive du jour : Niveau 1 • Séries variées</div>
-​<!-- SÉRIE D'EXERCICES AFFICHÉE LORS DE LA SÉLECTION D'UN DÉFI -->
-<div class="challenge-series-drawer" id="challengeSeriesDrawer">
+​<div class="challenge-series-drawer" id="challengeSeriesDrawer">
 <div class="row-flex" style="justify-content:space-between;margin-bottom:10px;">
 <div>
 <span class="pill-tag" style="background:var(--primary);color:#ffffff;border:none;margin-bottom:4px;" id="drawerChallengeBadge">SÉRIE DU DÉFI 30 JOURS</span>
@@ -1009,13 +1007,12 @@ border: 1.5px solid #38bdf8;
 <div id="challengeSeriesSteps"></div>
 </div>
 </div>
-​<!-- SAUVEGARDE AUTOMATIQUE DES SÉRIES DÉJÀ FAITES -->
-<div class="box-card" id="savedSeriesCard">
+​<div class="box-card" id="savedSeriesCard">
 <div class="row-flex" style="justify-content:space-between;margin-bottom:8px;">
 <h3 style="margin:0;">Séries déjà faites (Sauvegarde automatique)</h3>
 <button type="button" class="btn-soft" id="btnClearSavedSeries" style="min-height:38px;padding:4px 10px;font-size:0.84em;">Effacer l'historique</button>
 </div>
-<p style="margin:0 0 10px;color:var(--muted);font-size:0.9em;">Chaque série terminée ou chaque exercice validé est automatiquement enregistré sur votre appareil.</p>
+<p style="margin:0 0 10px;color:var(--muted);font-size:0.9em;">Chaque série terminée est automatiquement enregistrée sur votre appareil.</p>
 <div id="savedSeriesList">Aucune série enregistrée pour le moment.</div>
 </div>
 ​<div class="sport-celebration" id="sportCelebrationBox">
@@ -1088,7 +1085,7 @@ border: 1.5px solid #38bdf8;
 ​<div class="coach-hud">
 <div>
 <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
-<span class="pill-tag" style="background:rgba(56,189,248,0.2);color:#7dd3fc;border-color:#38bdf8;" id="sportExCounter">Exercice 1 / 6</span>
+<span class="pill-tag" style="background:rgba(56,189,248,0.2);color:#7dd3fc;border-color:#38bdf8;" id="sportExCounter">Exercice 1 / 5</span>
 <div class="sets-dots" id="sportSetsDots" aria-label="Progression des séries"></div>
 </div>
 <h3 id="sportExTitle" style="margin:8px 0 6px;font-size:1.4em;color:#ffffff;">Élévations frontales des bras</h3>
@@ -2705,7 +2702,7 @@ pool: [
 { name: 'Gainage assis & auto-grandissement', pose: 'arms_up', baseSec: 20, sets: 2, desc: 'Poussez le sommet du crâne vers le ciel en rentrant légèrement le nombril et en gardant les bras allongés.', cue: 'Dos long • Respiration calme' },
 { name: 'Cercles dynamiques des épaules', pose: 'arms_open', baseSec: 25, sets: 3, desc: 'Dessinez des cercles amples et contrôlés vers l’arrière pour soulager les épaules et améliorer la mobilité.', cue: 'Cercles amples • Détente trapèzes' },
 { name: 'Allonge frontale croisée', pose: 'arms_front', baseSec: 25, sets: 3, desc: 'Tendez un bras en diagonale devant vous en expirant, puis alternez avec l’autre bras en gardant le bassin stable.', cue: 'Diagonale douce • Bassin fixe' },
-{ name: 'Inclinaison latérale assise', pose: 'twist', baseSec: 25, sets: 2, desc: 'Inclinez légèrement le buste sur le côté droit puis gauche en gardant les deux roues ou appuis bien stables.', cue: 'Flancs souples • Stabilité' }
+{ name: 'Inclinaison latérale assise', pose: 'twist', baseSec: 25, sets: 2, desc: 'Inclinez légèrement le buste sur le côté droit puis gauche en gardant les appuis bien stables.', cue: 'Flancs souples • Stabilité' }
 ]
 },
 moteur: {
