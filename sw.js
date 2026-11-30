@@ -1,12 +1,9 @@
-const CACHE_NAME = 'handivie-plus-v2';
+const CACHE_NAME = 'handivie-plus-v3';
 const PRECACHE_URLS = [
   '/handiviemieux/',
   '/handiviemieux/index.html',
   '/handiviemieux/manifest.json',
-  '/handiviemieux/playstore-adapt.js',
-  '/handiviemieux/icons/icon-192.png',
-  '/handiviemieux/icons/icon-512.png',
-  '/handiviemieux/icons/icon-512-maskable.png'
+  '/handiviemieux/playstore-adapt.js'
 ];
 
 self.addEventListener('install', (event) => {
