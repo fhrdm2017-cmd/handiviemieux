@@ -2,13 +2,19 @@
   "name": "HandiVie+ — Autonomie & Accessibilité",
   "short_name": "HandiVie+",
   "description": "Suite complète d'autonomie, communication, santé, sport adapté, lieux PMR et urgence ICE.",
+  "id": "/handiviemieux/",
   "start_url": "/handiviemieux/",
   "scope": "/handiviemieux/",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait-primary",
   "background_color": "#ffffff",
-  "theme_color": "#1e40af",
+  "theme_color": "#173a8a",
   "lang": "fr",
+  "dir": "ltr",
   "categories": [
     "health",
     "medical",

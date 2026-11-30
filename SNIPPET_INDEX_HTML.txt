@@ -1,0 +1,4 @@
+<!-- À coller dans le <head> de votre index.html (avant la fermeture </head>) -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#173a8a">
+<script src="playstore-adapt.js" defer></script>
