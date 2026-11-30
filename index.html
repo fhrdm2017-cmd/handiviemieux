@@ -4116,5 +4116,424 @@
       runSafely('coachAnim', startCoachAnimation);
     })();
   </script>
-</body>
+</body><!-- Barre fixe Urgence ICE -->
+<div id="ice-sticky-bar" role="region" aria-label="Accès rapide Urgence ICE">
+  <button
+    type="button"
+    id="ice-open-btn"
+    class="ice-trigger-btn"
+    aria-haspopup="dialog"
+    aria-controls="ice-fullscreen-modal"
+  >
+    <span aria-hidden="true">🚨</span>
+    <span>Urgence ICE</span>
+  </button>
+
+  <a href="tel:114" class="ice-quick-num" aria-label="Appeler le 114 urgence sourds et malentendants">114</a>
+  <a href="tel:15" class="ice-quick-num" aria-label="Appeler le 15 SAMU">15</a>
+  <a href="tel:112" class="ice-quick-num" aria-label="Appeler le 112 numéro d'urgence européen">112</a>
+</div>
+
+<!-- Fiche Urgence ICE plein écran -->
+<div
+  id="ice-fullscreen-modal"
+  class="ice-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="ice-modal-title"
+  hidden
+>
+  <div class="ice-modal-header">
+    <h2 id="ice-modal-title">🚨 Fiche Urgence ICE</h2>
+    <button type="button" id="ice-close-btn" class="ice-close-btn" aria-label="Fermer la fiche Urgence ICE">
+      ✕ Fermer
+    </button>
+  </div>
+
+  <div class="ice-modal-body">
+    <div id="ice-card-display" class="ice-card-box">
+      <p class="ice-label">Identité</p>
+      <p id="ice-out-name" class="ice-value">Non renseigné</p>
+
+      <p class="ice-label">Contact d'urgence</p>
+      <p id="ice-out-contact" class="ice-value">Non renseigné</p>
+      <a id="ice-call-link" href="tel:" class="ice-action-btn ice-call-btn">
+        📞 Appeler le proche ICE
+      </a>
+
+      <p class="ice-label">Groupe sanguin, allergies, traitements</p>
+      <p id="ice-out-medical" class="ice-value-sm">Aucune information enregistrée</p>
+
+      <p class="ice-label">Consignes aux secours / accessibilité</p>
+      <p id="ice-out-notes" class="ice-value-sm">Aucune consigne enregistrée</p>
+
+      <div class="ice-actions-row">
+        <button type="button" id="ice-speak-btn" class="ice-action-btn ice-secondary-btn">
+          🔊 Lire à voix haute
+        </button>
+        <button type="button" id="ice-toggle-edit-btn" class="ice-action-btn ice-secondary-btn">
+          ✏️ Modifier la fiche
+        </button>
+      </div>
+    </div>
+
+    <form id="ice-edit-form" class="ice-form-box" hidden>
+      <h3>Modifier ma fiche ICE</h3>
+
+      <label for="ice-in-name">Nom et prénom</label>
+      <input id="ice-in-name" type="text" autocomplete="name" placeholder="Ex. Camille Dupont">
+
+      <label for="ice-in-contact">Nom du proche à prévenir</label>
+      <input id="ice-in-contact" type="text" placeholder="Ex. Marc Dupont (conjoint)">
+
+      <label for="ice-in-phone">Téléphone d'urgence</label>
+      <input id="ice-in-phone" type="tel" autocomplete="tel" placeholder="Ex. 0612345678">
+
+      <label for="ice-in-medical">Groupe sanguin, allergies ou traitement</label>
+      <textarea id="ice-in-medical" rows="3" placeholder="Ex. O+, allergie pénicilline, traitement..."></textarea>
+
+      <label for="ice-in-notes">Consignes aux secours / communication</label>
+      <textarea id="ice-in-notes" rows="3" placeholder="Ex. Parler lentement, aide auditive à gauche..."></textarea>
+
+      <div class="ice-actions-row">
+        <button type="submit" class="ice-action-btn ice-call-btn">💾 Enregistrer</button>
+        <button type="button" id="ice-cancel-edit-btn" class="ice-action-btn ice-secondary-btn">Annuler</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<style>
+  #ice-sticky-bar {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #111827;
+    color: #ffffff;
+    border-bottom: 3px solid #b71c1c;
+    box-sizing: border-box;
+  }
+
+  .ice-trigger-btn {
+    flex: 1;
+    min-height: 48px;
+    padding: 10px 14px;
+    background: #b71c1c;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    border-radius: 8px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+
+  .ice-trigger-btn:hover,
+  .ice-trigger-btn:focus-visible {
+    background: #8e0000;
+    outline: 3px solid #ffd54f;
+    outline-offset: 2px;
+  }
+
+  .ice-quick-num {
+    min-width: 48px;
+    min-height: 48px;
+    padding: 0 10px;
+    background: #1f2937;
+    color: #ffffff;
+    border: 1px solid #9ca3af;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ice-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: #ffffff;
+    color: #111827;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    box-sizing: border-box;
+  }
+
+  .ice-modal[hidden] {
+    display: none;
+  }
+
+  .ice-modal-header {
+    position: sticky;
+    top: 0;
+    background: #b71c1c;
+    color: #ffffff;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .ice-modal-header h2 {
+    margin: 0;
+    font-size: 1.35rem;
+  }
+
+  .ice-close-btn {
+    min-height: 48px;
+    padding: 10px 16px;
+    background: #ffffff;
+    color: #b71c1c;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .ice-modal-body {
+    padding: 16px;
+    max-width: 720px;
+    width: 100%;
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+
+  .ice-card-box,
+  .ice-form-box {
+    background: #f9fafb;
+    border: 2px solid #d1d5db;
+    border-radius: 12px;
+    padding: 16px;
+  }
+
+  .ice-label {
+    margin: 14px 0 4px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #4b5563;
+    text-transform: uppercase;
+  }
+
+  .ice-label:first-child {
+    margin-top: 0;
+  }
+
+  .ice-value {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #111827;
+  }
+
+  .ice-value-sm {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: #111827;
+    white-space: pre-line;
+  }
+
+  .ice-actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .ice-action-btn {
+    flex: 1 1 180px;
+    min-height: 50px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  .ice-call-btn {
+    background: #1b5e20;
+    color: #ffffff;
+    border: none;
+  }
+
+  .ice-secondary-btn {
+    background: #ffffff;
+    color: #111827;
+    border: 2px solid #111827;
+  }
+
+  .ice-form-box label {
+    display: block;
+    margin: 12px 0 6px;
+    font-weight: 700;
+  }
+
+  .ice-form-box input,
+  .ice-form-box textarea {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    border: 2px solid #6b7280;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #111827;
+    box-sizing: border-box;
+  }
+</style>
+
+<script>
+  (function () {
+    const STORAGE_KEY = "handivie_ice_profile_v1";
+
+    const openBtn = document.getElementById("ice-open-btn");
+    const closeBtn = document.getElementById("ice-close-btn");
+    const modal = document.getElementById("ice-fullscreen-modal");
+    const cardDisplay = document.getElementById("ice-card-display");
+    const editForm = document.getElementById("ice-edit-form");
+    const toggleEditBtn = document.getElementById("ice-toggle-edit-btn");
+    const cancelEditBtn = document.getElementById("ice-cancel-edit-btn");
+    const speakBtn = document.getElementById("ice-speak-btn");
+
+    const outName = document.getElementById("ice-out-name");
+    const outContact = document.getElementById("ice-out-contact");
+    const callLink = document.getElementById("ice-call-link");
+    const outMedical = document.getElementById("ice-out-medical");
+    const outNotes = document.getElementById("ice-out-notes");
+
+    const inName = document.getElementById("ice-in-name");
+    const inContact = document.getElementById("ice-in-contact");
+    const inPhone = document.getElementById("ice-in-phone");
+    const inMedical = document.getElementById("ice-in-medical");
+    const inNotes = document.getElementById("ice-in-notes");
+
+    function loadProfile() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveProfile(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    function renderProfile() {
+      const p = loadProfile();
+      outName.textContent = p.name || "Non renseigné";
+      outContact.textContent = p.contact || p.phone || "Non renseigné";
+      outMedical.textContent = p.medical || "Aucune information enregistrée";
+      outNotes.textContent = p.notes || "Aucune consigne enregistrée";
+
+      const cleanPhone = (p.phone || "").replace(/[^\d+]/g, "");
+      if (cleanPhone) {
+        callLink.href = "tel:" + cleanPhone;
+        callLink.textContent = "📞 Appeler " + (p.contact || cleanPhone);
+        callLink.style.pointerEvents = "auto";
+        callLink.style.opacity = "1";
+      } else {
+        callLink.href = "#";
+        callLink.textContent = "📞 Aucun numéro ICE enregistré";
+        callLink.style.pointerEvents = "none";
+        callLink.style.opacity = "0.55";
+      }
+    }
+
+    function openModal() {
+      renderProfile();
+      editForm.hidden = true;
+      cardDisplay.hidden = false;
+      modal.hidden = false;
+      closeBtn.focus();
+    }
+
+    function closeModal() {
+      modal.hidden = true;
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      openBtn.focus();
+    }
+
+    openBtn.addEventListener("click", openModal);
+    closeBtn.addEventListener("click", closeModal);
+
+    toggleEditBtn.addEventListener("click", function () {
+      const p = loadProfile();
+      inName.value = p.name || "";
+      inContact.value = p.contact || "";
+      inPhone.value = p.phone || "";
+      inMedical.value = p.medical || "";
+      inNotes.value = p.notes || "";
+      cardDisplay.hidden = true;
+      editForm.hidden = false;
+      inName.focus();
+    });
+
+    cancelEditBtn.addEventListener("click", function () {
+      editForm.hidden = true;
+      cardDisplay.hidden = false;
+    });
+
+    editForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      saveProfile({
+        name: inName.value.trim(),
+        contact: inContact.value.trim(),
+        phone: inPhone.value.trim(),
+        medical: inMedical.value.trim(),
+        notes: inNotes.value.trim()
+      });
+      renderProfile();
+      editForm.hidden = true;
+      cardDisplay.hidden = false;
+    });
+
+    speakBtn.addEventListener("click", function () {
+      if (!("speechSynthesis" in window)) return;
+      const p = loadProfile();
+      const text = [
+        "Fiche urgence I C E.",
+        p.name ? "Personne concernée : " + p.name : "",
+        p.contact ? "Contact d'urgence : " + p.contact : "",
+        p.medical ? "Informations médicales : " + p.medical : "",
+        p.notes ? "Consignes : " + p.notes : ""
+      ].filter(Boolean).join(". ");
+
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text || "Aucune fiche urgence enregistrée.");
+      utterance.lang = "fr-FR";
+      utterance.rate = 0.92;
+      window.speechSynthesis.speak(utterance);
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !modal.hidden) {
+        closeModal();
+      }
+    });
+
+    renderProfile();
+  })();
+</script>
 </html>
