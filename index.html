@@ -232,14 +232,6 @@
     }
     body.mode-contrast .btn-pro-badge.active-sub { color: #000000; }
 
-    .btn-dl-badge {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1.5px solid var(--primary);
-      min-height: 42px;
-      padding: 7px 12px;
-      font-size: 0.86em;
-    }
     .btn-ice-badge {
       background: var(--danger);
       color: #ffffff;
@@ -830,7 +822,6 @@
           <option value="de">Deutsch</option>
           <option value="it">Italiano</option>
         </select>
-        <button type="button" class="btn-dl-badge" id="btnDownloadApp">Télécharger</button>
         <button type="button" class="btn-pro-badge" id="btnOpenSub">2,00 €/mois</button>
         <button type="button" class="btn-ice-badge" id="btnTopIce">Urgence ICE</button>
       </div>
@@ -1621,7 +1612,7 @@
       <ul style="margin:0 0 14px;padding-inline-start:20px;font-size:0.94em;">
         <li>Essai gratuit de 7 jours avec accès complet, puis <strong>2,00 €/mois</strong></li>
         <li>Déverrouillage instantané de toutes les fonctionnalités dès validation du paiement</li>
-        <li>Application téléchargeable (fichier HTML autonome & PWA)</li>
+        <li>Suite complète d'autonomie, communication, santé, sport adapté et accès prioritaire</li>
       </ul>
 
       <div style="font-weight:800;margin-bottom:6px;">Choisissez votre mode de paiement (2,00 € / mois) :</div>
@@ -1923,7 +1914,7 @@
           if (trialBanner) {
             trialBanner.className = 'trial-banner';
             trialBanner.style.borderColor = 'var(--primary)';
-            trialBannerText.innerHTML = '<strong>Essai gratuit de 7 jours actif (' + remText + ' restants) :</strong> toutes les fonctionnalités sont accessibles. Après la fin des 7 jours, elles se bloquent jusqu\'à l\'activation à <strong>2,00 €/mois</strong>.';
+            trialBannerText.innerHTML = '<strong>Essai gratuit de 7 jours actif (' + remText + ' restants) :</strong> toutes les fonctionnalités sont accessibles. Après la fin des 7 jours, elles se bloquent jusqu'à l'activation à <strong>2,00 €/mois</strong>.';
           }
           if (modalTrialStatus) {
             modalTrialStatus.textContent = 'Essai gratuit : ' + remText + ' restants • Ensuite 2,00 €/mois.';
@@ -1939,10 +1930,10 @@
           }
           if (trialBanner) {
             trialBanner.className = 'trial-banner expired';
-            trialBannerText.innerHTML = '<strong>Période d\'essai de 7 jours terminée :</strong> les fonctionnalités sont bloquées. Activez l\'abonnement à <strong>2,00 €/mois</strong> pour déverrouiller immédiatement.';
+            trialBannerText.innerHTML = '<strong>Période d'essai de 7 jours terminée :</strong> les fonctionnalités sont bloquées. Activez l'abonnement à <strong>2,00 €/mois</strong> pour déverrouiller immédiatement.';
           }
           if (modalTrialStatus) {
-            modalTrialStatus.textContent = 'Période d\'essai expirée : activez à 2,00 €/mois pour déverrouiller immédiatement.';
+            modalTrialStatus.textContent = 'Période d'essai expirée : activez à 2,00 €/mois pour déverrouiller immédiatement.';
           }
         }
 
@@ -2064,25 +2055,6 @@
           slideToElement(activePanel);
         }
       }
-
-      document.getElementById('btnDownloadApp').addEventListener('click', function () {
-        try {
-          const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-          const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
-          const url = URL.createObjectURL(urlOrBlob(blob));
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = 'HandiVie-Plus.html';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-          showToast('Téléchargement de HandiVie-Plus.html lancé');
-        } catch (_) {
-          showToast('Utilisez Enregistrer sous dans votre navigateur');
-        }
-      });
-      function urlOrBlob(blob) { return URL.createObjectURL(blob); }
 
       function renderCaa() {
         const wrap = document.getElementById('caaContainer');
