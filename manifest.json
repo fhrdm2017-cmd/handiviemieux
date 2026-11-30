@@ -1,15 +1,14 @@
 {
-  "name": "HandiVie+",
+  "name": "HandiVie+ — Autonomie & Accessibilité",
   "short_name": "HandiVie+",
-  "description": "Suite complète d'autonomie, communication CAA, sous-titrage, santé, lecteur FALC, sport adapté et urgence ICE.",
-  "start_url": "./index.html",
-  "scope": "./",
+  "description": "Suite complète d'autonomie, communication, santé, sport adapté, lieux PMR et urgence ICE.",
+  "start_url": "/handiviemieux/",
+  "scope": "/handiviemieux/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#f4f6f9",
-  "theme_color": "#1e3a8a",
+  "background_color": "#ffffff",
+  "theme_color": "#1e40af",
   "lang": "fr",
-  "dir": "ltr",
   "categories": [
     "health",
     "medical",
@@ -18,16 +17,22 @@
   ],
   "icons": [
     {
-      "src": "icons/icon-192.svg",
+      "src": "icons/icon-192.png",
       "sizes": "192x192",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "icons/icon-512.svg",
+      "src": "icons/icon-512.png",
       "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
