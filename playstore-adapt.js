@@ -50,7 +50,21 @@
     return isDownloadLabel && (tag === 'button' || tag === 'a' || el.getAttribute('role') === 'button');
   }
 
-  function hideDownloadControls() {
+  function cleanSubscriptionDownloadMentions() {
+    document.querySelectorAll('li, p, span, div').forEach((el) => {
+      if (el.children.length > 0) return;
+      const raw = (el.textContent || '').trim();
+      const lower = raw.toLowerCase();
+      if (lower.includes('application téléchargeable') || lower.includes('fichier html autonome')) {
+        el.textContent = raw
+          .replace(/Application téléchargeable\s*\(fichier HTML autonome\s*&\s*PWA\)/gi, 'Application disponible sur Google Play & PWA')
+          .replace(/Application téléchargeable/gi, 'Application disponible sur Google Play')
+          .replace(/\(fichier HTML autonome\s*&\s*PWA\)/gi, '(Google Play & PWA)');
+      }
+    });
+  }
+
+  function applyAdaptations() {
     document.querySelectorAll('button, a, [role="button"]').forEach((el) => {
       if (isDownloadControl(el)) {
         el.style.setProperty('display', 'none', 'important');
@@ -58,16 +72,17 @@
         el.setAttribute('tabindex', '-1');
       }
     });
+    cleanSubscriptionDownloadMentions();
   }
 
   ensureManifestAndSW();
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', hideDownloadControls);
+    document.addEventListener('DOMContentLoaded', applyAdaptations);
   } else {
-    hideDownloadControls();
+    applyAdaptations();
   }
 
-  const observer = new MutationObserver(hideDownloadControls);
+  const observer = new MutationObserver(applyAdaptations);
   observer.observe(document.documentElement, { childList: true, subtree: true });
 })();
