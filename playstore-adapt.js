@@ -1,11 +1,3 @@
-/**
- * HandiVie+ v2 — Script d'adaptation Google Play Store
- * - Supprime/masque uniquement le bouton / lien "Télécharger"
- * - Conserve l'intégralité des fonctionnalités (Parler & Écouter, Pass Prioritaire,
- *   Pilulier & Jour, Lecteur FALC, Calme & Temps, Loisirs & Jeux, Sport & Santé,
- *   20 Aides, GPS & Lieux PMR, Urgence ICE, accessibilité & langues)
- * - Enregistre le Service Worker et injecte le lien manifest si absent
- */
 (function () {
   function ensureManifestAndSW() {
     if (!document.querySelector('link[rel="manifest"]')) {
@@ -26,8 +18,6 @@
     if (!el || !(el instanceof Element)) return false;
     const tag = el.tagName.toLowerCase();
     if (!['button', 'a', 'div', 'span'].includes(tag)) return false;
-
-    // Éviter de toucher aux grands conteneurs
     if (el.children.length > 2) return false;
 
     const id = (el.id || '').toLowerCase();
@@ -47,8 +37,7 @@
       return true;
     }
 
-    // Correspondance ciblée sur le bouton "Télécharger" / "Télécharger l'application" (sans toucher à "2,00 €/mois")
-    const isExactOrShortDownloadLabel =
+    const isDownloadLabel =
       text === 'télécharger' ||
       text === 'telecharger' ||
       text === "télécharger l'application" ||
@@ -58,11 +47,7 @@
       ariaLabel === 'télécharger' ||
       ariaLabel === 'telecharger';
 
-    if (isExactOrShortDownloadLabel && (tag === 'button' || tag === 'a' || el.getAttribute('role') === 'button')) {
-      return true;
-    }
-
-    return false;
+    return isDownloadLabel && (tag === 'button' || tag === 'a' || el.getAttribute('role') === 'button');
   }
 
   function hideDownloadControls() {
@@ -83,17 +68,6 @@
     hideDownloadControls();
   }
 
-  const observer = new MutationObserver(() => {
-    hideDownloadControls();
-  });
+  const observer = new MutationObserver(hideDownloadControls);
   observer.observe(document.documentElement, { childList: true, subtree: true });
-
-  // Passerelle d'abonnement prête pour Google Play Billing
-  window.HandiViePlay = {
-    sku: 'handivie_plus_2eur_month',
-    priceEurPerMonth: 2.0,
-    isAndroidWrapper: () =>
-      document.referrer.includes('android-app://') ||
-      window.matchMedia('(display-mode: standalone)').matches
-  };
 })();
