@@ -1,16 +1,29 @@
 (function () {
+  const SW_URL = '/handiviemieux/sw.js';
+  const SW_SCOPE = '/handiviemieux/';
+  let isApplying = false;
+  let scheduled = false;
+
   function ensureManifestAndSW() {
     if (!document.querySelector('link[rel="manifest"]')) {
       const link = document.createElement('link');
       link.rel = 'manifest';
-      link.href = 'manifest.json';
+      link.href = '/handiviemieux/manifest.json';
       document.head.appendChild(link);
     }
 
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/handiviemieux/sw.js', { scope: '/handiviemieux/' }).catch(() => {});
-      });
+      const registerSW = () => {
+        navigator.serviceWorker.register(SW_URL, { scope: SW_SCOPE }).catch((err) => {
+          console.warn('[PlayStoreAdapt] SW registration failed:', err);
+        });
+      };
+
+      if (document.readyState === 'complete') {
+        registerSW();
+      } else {
+        window.addEventListener('load', registerSW, { once: true });
+      }
     }
   }
 
@@ -56,33 +69,69 @@
       const raw = (el.textContent || '').trim();
       const lower = raw.toLowerCase();
       if (lower.includes('application téléchargeable') || lower.includes('fichier html autonome')) {
-        el.textContent = raw
+        const nextText = raw
           .replace(/Application téléchargeable\s*\(fichier HTML autonome\s*&\s*PWA\)/gi, 'Application disponible sur Google Play & PWA')
           .replace(/Application téléchargeable/gi, 'Application disponible sur Google Play')
           .replace(/\(fichier HTML autonome\s*&\s*PWA\)/gi, '(Google Play & PWA)');
+
+        if (nextText !== raw) {
+          el.textContent = nextText;
+        }
       }
     });
   }
 
-  function applyAdaptations() {
-    document.querySelectorAll('button, a, [role="button"]').forEach((el) => {
-      if (isDownloadControl(el)) {
-        el.style.setProperty('display', 'none', 'important');
-        el.setAttribute('aria-hidden', 'true');
-        el.setAttribute('tabindex', '-1');
-      }
+  function runAdaptations() {
+    if (isApplying) return;
+    isApplying = true;
+    try {
+      document.querySelectorAll('button, a, [role="button"]').forEach((el) => {
+        if (isDownloadControl(el) && el.style.display !== 'none') {
+          el.style.setProperty('display', 'none', 'important');
+          el.setAttribute('aria-hidden', 'true');
+          el.setAttribute('tabindex', '-1');
+        }
+      });
+      cleanSubscriptionDownloadMentions();
+    } finally {
+      isApplying = false;
+    }
+  }
+
+  function scheduleAdaptations() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(() => {
+      scheduled = false;
+      runAdaptations();
     });
-    cleanSubscriptionDownloadMentions();
   }
 
   ensureManifestAndSW();
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', applyAdaptations);
+    document.addEventListener('DOMContentLoaded', runAdaptations, { once: true });
   } else {
-    applyAdaptations();
+    runAdaptations();
   }
 
-  const observer = new MutationObserver(applyAdaptations);
-  observer.observe(document.documentElement, { childList: true, subtree: true });
+  const observer = new MutationObserver(() => {
+    if (!isApplying) {
+      scheduleAdaptations();
+    }
+  });
+
+  if (document.body) {
+    observer.observe(document.body, { childList: true, subtree: true });
+  } else {
+    document.addEventListener(
+      'DOMContentLoaded',
+      () => {
+        if (document.body) {
+          observer.observe(document.body, { childList: true, subtree: true });
+        }
+      },
+      { once: true }
+    );
+  }
 })();
