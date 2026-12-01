@@ -72,7 +72,7 @@
 html { scroll-behavior: auto; }
 *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
-​* { box-sizing: border-box; }
+​{ box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 ​body {
 margin: 0;
@@ -1783,13 +1783,13 @@ function safeGet(key, fallback) {
 try {
 const v = localStorage.getItem(key);
 return v === null ? (key in memFallback ? memFallback[key] : fallback) : JSON.parse(v);
-} catch () {
+} catch (e) {
 return key in memFallback ? memFallback[key] : fallback;
 }
 }
 function safeSet(key, val) {
 memFallback[key] = val;
-try { localStorage.setItem(key, JSON.stringify(val)); } catch () {}
+try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
 }
 ​let initTrialStart = safeGet('hv_trial_start_v2', null);
 if (!initTrialStart) {
@@ -1944,7 +1944,7 @@ const absoluteTop = rect.top + (window.pageYOffset || document.documentElement.s
 const destination = Math.max(0, absoluteTop - offset);
 try {
 window.scrollTo({ top: destination, behavior: 'smooth' });
-} catch (_) {
+} catch (e) {
 window.scrollTo(0, destination);
 }
 });
@@ -1965,7 +1965,7 @@ if (t) {
 t.textContent = msg;
 t.classList.add('show');
 clearTimeout(showToast._h);
-showToast.h = setTimeout(function () { t.classList.remove('show'); }, 2600);
+showToast._h = setTimeout(function () { t.classList.remove('show'); }, 2600);
 }
 }
 function flashScreen() {
@@ -2015,7 +2015,7 @@ u.lang = LANGS[store.lang].voice;
 const rateEl = document.getElementById('speechRate');
 u.rate = rateEl ? parseFloat(rateEl.value || '1') : 1;
 window.speechSynthesis.speak(u);
-} catch () {}
+} catch (e) {}
 }
 showToast(text);
 }
@@ -2049,7 +2049,7 @@ a.click();
 document.body.removeChild(a);
 setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
 showToast('Téléchargement de HandiVie-Plus.html lancé');
-} catch (_) {
+} catch (e) {
 showToast('Utilisez Enregistrer sous dans votre navigateur');
 }
 });
@@ -2201,7 +2201,7 @@ return;
 }
 if (!store.coords) {
 box.textContent = 'Localisation GPS en cours pour chercher autour de vous...';
-try { await requestGpsPromise(); } catch () {
+try { await requestGpsPromise(); } catch (e) {
 box.innerHTML = 'Autorisez la localisation GPS sur votre téléphone pour trouver uniquement les lieux près de chez vous, ou touchez <strong>Ouvrir sur Google Maps</strong>.';
 mapLink.href = 'https://www.google.com/maps/search/' + encodeURIComponent(q + ' près de moi') + '/';
 return;
@@ -2234,7 +2234,7 @@ return '<div style="padding:8px 0;border-bottom:1px solid var(--border);">' +
 '<div style="margin-top:6px;"><a class="ext-link btn-blue" href="' + urlPlace + '" target="_blank" rel="noopener">Itinéraire GPS</a></div>' +
 '</div>';
 }).join('');
-} catch () {
+} catch (e) {
 box.innerHTML = 'Touchez <strong>Ouvrir sur Google Maps</strong> pour afficher « ' + escapeHtml(q) + ' » autour de votre position GPS.';
 }
 }
@@ -2261,7 +2261,7 @@ osc.connect(gain);
 gain.connect(ctx.destination);
 osc.start();
 osc.stop(ctx.currentTime + (durSec || 0.45));
-} catch (_) {}
+} catch (e) {}
 }
 ​const SIMON_FREQS = [261.63, 329.63, 392.00, 523.25];
 let simonSeq = [];
@@ -2450,8 +2450,8 @@ let ambientFilter = null;
 let ambientInterval = null;
 function stopAmbientSound() {
 if (ambientInterval) { clearInterval(ambientInterval); ambientInterval = null; }
-if (ambientNode) { try { ambientNode.stop(); ambientNode.disconnect(); } catch () {} ambientNode = null; }
-if (ambientFilter) { try { ambientFilter.disconnect(); } catch () {} ambientFilter = null; }
+if (ambientNode) { try { ambientNode.stop(); ambientNode.disconnect(); } catch (e) {} ambientNode = null; }
+if (ambientFilter) { try { ambientFilter.disconnect(); } catch (e) {} ambientFilter = null; }
 document.getElementById('soundStatus').textContent = 'Son : arrêté';
 }
 function startAmbientSound(kind) {
@@ -2623,7 +2623,7 @@ document.getElementById('btnCopyQuickSms').addEventListener('click', function ()
 copyText(document.getElementById('quickSmsSelect').value, 'Message SMS copié');
 });
 ​document.getElementById('btnRefreshShareGps').addEventListener('click', async function () {
-try { await requestGpsPromise(); showToast('Position GPS actualisée'); } catch (_) { showToast('GPS indisponible'); }
+try { await requestGpsPromise(); showToast('Position GPS actualisée'); } catch (e) { showToast('GPS indisponible'); }
 });
 document.getElementById('btnCopyShareGps').addEventListener('click', function () {
 if (!store.coords) { showToast("Actualisez d'abord votre position"); return; }
@@ -2949,7 +2949,7 @@ slideToElement(document.querySelector('#panel-speak .stage-box'));
 };
 rec.start();
 showToast('Écoute active...');
-} catch (_) { showToast('Micro indisponible'); }
+} catch (e) { showToast('Micro indisponible'); }
 });
 ​document.getElementById('prioPresetSelect').addEventListener('change', function (e) { document.getElementById('prioCardBody').textContent = e.target.value; });
 document.getElementById('btnTriggerSignal').addEventListener('click', function () { flashScreen(); speak(document.getElementById('prioCardBody').textContent); });
