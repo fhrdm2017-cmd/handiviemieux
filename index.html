@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="fr" dir="ltr"><link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#143480">
-<script src="playstore-adapt.js" defer></script>
+<html lang="fr" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HandiVie+ — Compagnon d'Autonomie, Accessibilité, Sport & Loisirs</title>
+  <title>HandiVie+ — Compagnon d'Autonomie, Accessibilité, Sport &amp; Loisirs</title>
   <meta name="theme-color" content="#1e3a8a" />
   <meta name="description" content="Suite complète d'autonomie, communication CAA, sous-titrage, santé, lecteur FALC, sport adapté et urgence ICE pour personnes en situation de handicap." />
+  <link rel="manifest" href="manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="playstore-adapt.js" defer></script>
   <style>
     :root {
       --bg-page: #f4f6f9;
@@ -249,6 +249,15 @@
       min-height: 42px;
       padding: 7px 13px;
       font-size: 0.88em;
+    }
+    .btn-ice-quick-num {
+      background: var(--surface-2);
+      color: var(--danger-dark);
+      border: 1.5px solid var(--danger);
+      min-height: 42px;
+      min-width: 44px;
+      padding: 6px 10px;
+      font-size: 0.86em;
     }
 
     .shell { max-width: 1180px; margin: 0 auto; padding: 18px 14px 104px; }
@@ -606,7 +615,7 @@
     }
     .toast-msg.show { display: block; }
 
-    /* === MODULE SPORT & FITNESS ADAPTÉ AMÉLIORÉ === */
+    /* === MODULE SPORT & FITNESS ADAPTÉ === */
     .sport-hero {
       background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
       color: #ffffff;
@@ -812,7 +821,7 @@
   <div class="screen-flash" id="screenFlash" aria-hidden="true"></div>
   <div class="toast-msg" id="toastMsg" role="status" aria-live="polite"></div>
 
-  <header class="topbar" aria-label="Outils d'accessibilité et langue">
+  <header class="topbar" aria-label="Outils d'accessibilité, langue et urgence ICE">
     <div class="topbar-inner">
       <div class="cluster">
         <button type="button" class="chip-btn" id="btnFontDown" aria-label="Réduire la taille du texte">A-</button>
@@ -835,6 +844,9 @@
         <button type="button" class="btn-dl-badge" id="btnDownloadApp">Télécharger</button>
         <button type="button" class="btn-pro-badge" id="btnOpenSub">2,00 €/mois</button>
         <button type="button" class="btn-ice-badge" id="btnTopIce">Urgence ICE</button>
+        <a href="tel:114" class="ext-link btn-ice-quick-num" aria-label="Appeler le 114 urgence sourds et malentendants">114</a>
+        <a href="tel:15" class="ext-link btn-ice-quick-num" aria-label="Appeler le 15 SAMU">15</a>
+        <a href="tel:112" class="ext-link btn-ice-quick-num" aria-label="Appeler le 112 numéro d'urgence européen">112</a>
       </div>
     </div>
   </header>
@@ -871,15 +883,15 @@
     </div>
 
     <nav class="module-nav" aria-label="Navigation principale">
-      <button type="button" class="module-tab active" data-tab="speak" id="navSpeak"><span>Parler & Écouter</span></button>
+      <button type="button" class="module-tab active" data-tab="speak" id="navSpeak"><span>Parler &amp; Écouter</span></button>
       <button type="button" class="module-tab" data-tab="priority" id="navPriority"><span>Pass Prioritaire</span></button>
-      <button type="button" class="module-tab" data-tab="health" id="navHealth"><span>Pilulier & Jour</span></button>
+      <button type="button" class="module-tab" data-tab="health" id="navHealth"><span>Pilulier &amp; Jour</span></button>
       <button type="button" class="module-tab" data-tab="falc" id="navFalc"><span>Lecteur FALC</span></button>
-      <button type="button" class="module-tab" data-tab="calm" id="navCalm"><span>Calme & Temps</span></button>
-      <button type="button" class="module-tab" data-tab="games" id="navGames"><span>Loisirs & Jeux</span></button>
-      <button type="button" class="module-tab" data-tab="sport" id="navSport"><span>Sport & Santé</span></button>
+      <button type="button" class="module-tab" data-tab="calm" id="navCalm"><span>Calme &amp; Temps</span></button>
+      <button type="button" class="module-tab" data-tab="games" id="navGames"><span>Loisirs &amp; Jeux</span></button>
+      <button type="button" class="module-tab" data-tab="sport" id="navSport"><span>Sport &amp; Santé</span></button>
       <button type="button" class="module-tab" data-tab="aids20" id="navAids20"><span>20 Aides</span></button>
-      <button type="button" class="module-tab" data-tab="places" id="navPlaces"><span>GPS & Lieux PMR</span></button>
+      <button type="button" class="module-tab" data-tab="places" id="navPlaces"><span>GPS &amp; Lieux PMR</span></button>
       <button type="button" class="module-tab" data-tab="ice" id="navIce"><span>Urgence ICE</span></button>
     </nav>
 
@@ -887,11 +899,11 @@
     <section class="module-panel active" id="panel-speak" aria-labelledby="speakHead">
       <div class="locked-gate-card" id="lock-speak" style="display:none;">
         <h3 style="margin:0 0 8px;">Période d'essai de 7 jours terminée — Fonctionnalité verrouillée</h3>
-        <p style="margin:0 0 14px;">Activez l'abonnement à <strong>2,00 €/mois</strong> pour déverrouiller immédiatement Parler & Écouter et toutes les fonctionnalités.</p>
+        <p style="margin:0 0 14px;">Activez l'abonnement à <strong>2,00 €/mois</strong> pour déverrouiller immédiatement Parler &amp; Écouter et toutes les fonctionnalités.</p>
         <button type="button" class="btn-green btn-unlock-trigger">Déverrouiller immédiatement (2,00 €/mois)</button>
       </div>
       <div class="module-content-body">
-        <h2 class="panel-title" id="speakHead">Communication Parlée, Pictogrammes & Sous-titres</h2>
+        <h2 class="panel-title" id="speakHead">Communication Parlée, Pictogrammes &amp; Sous-titres</h2>
         <p class="panel-sub" id="speakLead">Construisez une phrase avec les cartes, faites-la lire à voix haute ou transcrivez la voix de votre interlocuteur.</p>
         <div class="stage-box">
           <div class="stage-text" id="phraseDisplay" aria-live="polite">Bonjour, j'ai besoin d'aide s'il vous plaît.</div>
@@ -925,14 +937,14 @@
         <button type="button" class="btn-green btn-unlock-trigger">Déverrouiller immédiatement (2,00 €/mois)</button>
       </div>
       <div class="module-content-body">
-        <h2 class="panel-title" id="prioHead">Pass Prioritaire Visuel & Sonore (File d'attente / Caisse)</h2>
+        <h2 class="panel-title" id="prioHead">Pass Prioritaire Visuel &amp; Sonore (File d'attente / Caisse)</h2>
         <p class="panel-sub" id="prioLead">Signalez votre priorité ou votre besoin d'aménagement sans avoir à vous justifier oralement.</p>
         <div class="priority-card">
           <span class="pill-tag tag-warn" style="margin-bottom:8px;">CARTE MOBILITÉ INCLUSION / PRIORITÉ</span>
           <h3 id="prioCardTitle" style="margin:6px 0 10px;font-size:1.5em;">Accès Prioritaire Demandé</h3>
           <p id="prioCardBody" style="margin:0 0 16px;">Je suis titulaire d'une carte de priorité / mobilité inclusion. Merci de me faciliter le passage ou de m'accorder un accueil adapté.</p>
           <div class="row-flex" style="justify-content:center;margin-bottom:0;">
-            <button type="button" class="btn-blue" id="btnTriggerSignal">Signal Visuel & Vocal</button>
+            <button type="button" class="btn-blue" id="btnTriggerSignal">Signal Visuel &amp; Vocal</button>
             <button type="button" class="btn-amber" id="btnQuickAlarm">Alerte Visuelle</button>
             <button type="button" class="btn-soft" id="btnShowPrioFull">Montrer en Plein Écran</button>
           </div>
@@ -956,11 +968,11 @@
     <section class="module-panel" id="panel-health" aria-labelledby="healthHead">
       <div class="locked-gate-card" id="lock-health" style="display:none;">
         <h3 style="margin:0 0 8px;">Période d'essai de 7 jours terminée — Fonctionnalité verrouillée</h3>
-        <p style="margin:0 0 14px;">Activez l'abonnement à <strong>2,00 €/mois</strong> pour déverrouiller immédiatement Pilulier & Jour.</p>
+        <p style="margin:0 0 14px;">Activez l'abonnement à <strong>2,00 €/mois</strong> pour déverrouiller immédiatement Pilulier &amp; Jour.</p>
         <button type="button" class="btn-green btn-unlock-trigger">Déverrouiller immédiatement (2,00 €/mois)</button>
       </div>
       <div class="module-content-body">
-        <h2 class="panel-title" id="healthHead">Pilulier Horodaté, Hydratation & Routine Quotidienne</h2>
+        <h2 class="panel-title" id="healthHead">Pilulier Horodaté, Hydratation &amp; Routine Quotidienne</h2>
         <p class="panel-sub" id="healthLead">Suivez vos prises de médicaments, votre hydratation et vos rendez-vous puis partagez le bilan.</p>
         <div class="box-card">
           <div class="row-flex" style="justify-content:space-between;margin-bottom:0;">
@@ -991,13 +1003,13 @@
         <button type="button" class="btn-green btn-unlock-trigger">Déverrouiller immédiatement (2,00 €/mois)</button>
       </div>
       <div class="module-content-body">
-        <h2 class="panel-title" id="falcHead">Assistant de Lecture Facile (FALC / DYS) & Numéros Utiles</h2>
+        <h2 class="panel-title" id="falcHead">Assistant de Lecture Facile (FALC / DYS) &amp; Numéros Utiles</h2>
         <p class="panel-sub" id="falcLead">Collez un courrier administratif, une ordonnance ou une notice : l'outil découpe les syllabes et le lit lentement.</p>
         <div class="box-card">
           <label class="sr-only" for="falcInput">Texte à lire ou découper</label>
           <textarea id="falcInput" rows="3" style="width:100%;margin-bottom:10px;" placeholder="Collez ici un texte difficile à lire...">Votre dossier de renouvellement de Carte Mobilité Inclusion est en cours de traitement par la maison départementale.</textarea>
           <div class="row-flex" style="margin-bottom:10px;">
-            <button type="button" class="btn-blue" id="btnProcessFalc">Découper en syllabes & Lire</button>
+            <button type="button" class="btn-blue" id="btnProcessFalc">Découper en syllabes &amp; Lire</button>
             <button type="button" class="btn-soft" id="btnReadFalcOnly">Lire sans découper</button>
             <button type="button" class="btn-soft" id="btnClearFalc">Effacer</button>
           </div>
@@ -1016,11 +1028,11 @@
     <section class="module-panel" id="panel-calm" aria-labelledby="calmHead">
       <div class="locked-gate-card" id="lock-calm" style="display:none;">
         <h3 style="margin:0 0 8px;">Période d'essai de 7 jours terminée — Fonctionnalité verrouillée</h3>
-        <p style="margin:0 0 14px;">Activez l'abonnement à <strong>2,00 €/mois</strong> pour déverrouiller immédiatement Calme & Temps.</p>
+        <p style="margin:0 0 14px;">Activez l'abonnement à <strong>2,00 €/mois</strong> pour déverrouiller immédiatement Calme &amp; Temps.</p>
         <button type="button" class="btn-green btn-unlock-trigger">Déverrouiller immédiatement (2,00 €/mois)</button>
       </div>
       <div class="module-content-body">
-        <h2 class="panel-title" id="calmHead">Minuteur Visuel & Cohérence Cardiaque</h2>
+        <h2 class="panel-title" id="calmHead">Minuteur Visuel &amp; Cohérence Cardiaque</h2>
         <p class="panel-sub" id="calmLead">Structurer le temps visuellement et apaiser le stress ou la surcharge sensorielle.</p>
         <div class="grid-2">
           <div class="box-card" style="text-align:center;">
@@ -1053,15 +1065,15 @@
     <section class="module-panel" id="panel-games" aria-labelledby="gamesHead">
       <div class="locked-gate-card" id="lock-games" style="display:none;">
         <h3 style="margin:0 0 8px;">Période d'essai de 7 jours terminée — Fonctionnalité verrouillée</h3>
-        <p style="margin:0 0 14px;">Activez l'abonnement à <strong>2,00 €/mois</strong> pour déverrouiller immédiatement Loisirs & Jeux.</p>
+        <p style="margin:0 0 14px;">Activez l'abonnement à <strong>2,00 €/mois</strong> pour déverrouiller immédiatement Loisirs &amp; Jeux.</p>
         <button type="button" class="btn-green btn-unlock-trigger">Déverrouiller immédiatement (2,00 €/mois)</button>
       </div>
       <div class="module-content-body">
-        <h2 class="panel-title" id="gamesHead">Loisirs, Jeux Adaptés & Aides du Quotidien</h2>
+        <h2 class="panel-title" id="gamesHead">Loisirs, Jeux Adaptés &amp; Aides du Quotidien</h2>
         <p class="panel-sub" id="gamesLead">Jeux accessibles sans limite de temps stressante, sons doux et aides pratiques pour la maison ou les sorties.</p>
         <div class="grid-2">
           <div class="box-card" style="text-align:center;">
-            <h3 style="margin-top:0;">1. Mémoire Visuelle & Sonore</h3>
+            <h3 style="margin-top:0;">1. Mémoire Visuelle &amp; Sonore</h3>
             <p id="simonStatus" style="color:var(--muted);margin:0 0 8px;">Appuyez sur Démarrer pour observer la suite.</p>
             <div class="simon-grid">
               <button type="button" class="simon-pad" data-pad="0">1 • Nord</button>
@@ -1121,7 +1133,7 @@
             </div>
           </div>
           <div class="box-card">
-            <h3 style="margin-top:0;">6. Aide : Courses & Avant de Sortir</h3>
+            <h3 style="margin-top:0;">6. Aide : Courses &amp; Avant de Sortir</h3>
             <div class="row-flex">
               <label class="sr-only" for="shopInput">Ajouter un article à la liste</label>
               <input type="text" id="shopInput" placeholder="Ajouter un article (ex. Pain, Eau, Clés)..." />
@@ -1138,16 +1150,16 @@
     <section class="module-panel" id="panel-sport" aria-labelledby="sportHead">
       <div class="locked-gate-card" id="lock-sport" style="display:none;">
         <h3 style="margin:0 0 8px;">Période d'essai de 7 jours terminée — Fonctionnalité verrouillée</h3>
-        <p style="margin:0 0 14px;">Activez l'abonnement à <strong>2,00 €/mois</strong> pour déverrouiller immédiatement Sport & Santé.</p>
+        <p style="margin:0 0 14px;">Activez l'abonnement à <strong>2,00 €/mois</strong> pour déverrouiller immédiatement Sport &amp; Santé.</p>
         <button type="button" class="btn-green btn-unlock-trigger">Déverrouiller immédiatement (2,00 €/mois)</button>
       </div>
       <div class="module-content-body">
         <div class="sport-hero">
           <div class="row-flex" style="justify-content:space-between;margin-bottom:6px;">
-            <span class="pill-tag" style="background:rgba(255,255,255,0.16);color:#ffffff;border-color:rgba(255,255,255,0.3);">COACH FITNESS ADAPTÉ & SANTÉ PRO</span>
+            <span class="pill-tag" style="background:rgba(255,255,255,0.16);color:#ffffff;border-color:rgba(255,255,255,0.3);">COACH FITNESS ADAPTÉ &amp; SANTÉ PRO</span>
             <span id="sportStreakBadge" class="pill-tag" style="background:#10b981;color:#ffffff;border:none;">Jour 1 • Série active</span>
           </div>
-          <h2 class="panel-title" id="sportHead" style="color:#ffffff;margin-bottom:4px;">Sport, Fitness & Santé Adaptés par Handicap</h2>
+          <h2 class="panel-title" id="sportHead" style="color:#ffffff;margin-bottom:4px;">Sport, Fitness &amp; Santé Adaptés par Handicap</h2>
           <p style="margin:0;opacity:0.92;font-size:0.95em;">Votre série du jour est sélectionnée et sauvegardée automatiquement : le lendemain, vous retrouvez directement la série du jour suivant prête à démarrer avec un repos après chaque exercice sauf le dernier.</p>
           <div class="sport-stats-ribbon">
             <div class="sport-stat-box">
@@ -1181,11 +1193,11 @@
           <div class="sport-handicap-grid" id="sportHandicapGrid">
             <button type="button" class="sport-h-card active" data-sh="fauteuil">
               <strong>Fauteuil / Assise</strong>
-              <span style="font-size:0.8em;opacity:0.85;">Haut du corps & tronc</span>
+              <span style="font-size:0.8em;opacity:0.85;">Haut du corps &amp; tronc</span>
             </button>
             <button type="button" class="sport-h-card" data-sh="moteur">
               <strong>Mobilité Réduite</strong>
-              <span style="font-size:0.8em;opacity:0.85;">Équilibre & douceur</span>
+              <span style="font-size:0.8em;opacity:0.85;">Équilibre &amp; douceur</span>
             </button>
             <button type="button" class="sport-h-card" data-sh="visuel">
               <strong>Handicap Visuel</strong>
@@ -1193,15 +1205,15 @@
             </button>
             <button type="button" class="sport-h-card" data-sh="auditif">
               <strong>Handicap Auditif</strong>
-              <span style="font-size:0.8em;opacity:0.85;">Repères visuels & flash</span>
+              <span style="font-size:0.8em;opacity:0.85;">Repères visuels &amp; flash</span>
             </button>
             <button type="button" class="sport-h-card" data-sh="cognitif">
               <strong>Cognitif / DYS</strong>
-              <span style="font-size:0.8em;opacity:0.85;">Étapes simples & rythme</span>
+              <span style="font-size:0.8em;opacity:0.85;">Étapes simples &amp; rythme</span>
             </button>
             <button type="button" class="sport-h-card" data-sh="fatigue">
               <strong>Fatigue / Douleur</strong>
-              <span style="font-size:0.8em;opacity:0.85;">Respiration & mobilité</span>
+              <span style="font-size:0.8em;opacity:0.85;">Respiration &amp; mobilité</span>
             </button>
           </div>
           <div class="row-flex" style="margin-bottom:0;">
@@ -1356,7 +1368,7 @@
         <button type="button" class="btn-green btn-unlock-trigger">Déverrouiller immédiatement (2,00 €/mois)</button>
       </div>
       <div class="module-content-body">
-        <h2 class="panel-title" id="aids20Head">20 Fonctions & Aides du Quotidien</h2>
+        <h2 class="panel-title" id="aids20Head">20 Fonctions &amp; Aides du Quotidien</h2>
         <p class="panel-sub" id="aids20Lead">Les 6 fonctions de base et les 14 nouvelles aides réunies pour l'autonomie, la santé, les trajets, les proches et le calme.</p>
         <div class="box-card">
           <h3 style="margin-top:0;">7. Check-list Avant de Sortir</h3>
@@ -1370,7 +1382,7 @@
         </div>
         <div class="grid-2">
           <div class="box-card">
-            <h3 style="margin-top:0;">8. Routine Matin & Soir</h3>
+            <h3 style="margin-top:0;">8. Routine Matin &amp; Soir</h3>
             <div class="row-flex">
               <label class="sr-only" for="routineInput">Ajouter une routine</label>
               <input type="text" id="routineInput" placeholder="Ex. Brosser les dents, Préparer le sac..." />
@@ -1379,7 +1391,7 @@
             <div id="routineList"></div>
           </div>
           <div class="box-card">
-            <h3 style="margin-top:0;">9. Rendez-vous Médicaux & Kiné</h3>
+            <h3 style="margin-top:0;">9. Rendez-vous Médicaux &amp; Kiné</h3>
             <div class="row-flex">
               <label class="sr-only" for="apptDate">Date du rendez-vous</label>
               <input type="date" id="apptDate" />
@@ -1394,7 +1406,7 @@
         </div>
         <div class="grid-2">
           <div class="box-card">
-            <h3 style="margin-top:0;">10. Suivi Douleur & Énergie (0 à 10)</h3>
+            <h3 style="margin-top:0;">10. Suivi Douleur &amp; Énergie (0 à 10)</h3>
             <p style="margin:0 0 8px;">Douleur : <strong id="painValText">0</strong>/10 • Énergie : <strong id="energyValText">5</strong>/10</p>
             <div class="row-flex">
               <button type="button" class="btn-soft" id="btnPainDown">Douleur -</button>
@@ -1402,7 +1414,7 @@
               <button type="button" class="btn-soft" id="btnEnergyDown">Énergie -</button>
               <button type="button" class="btn-soft" id="btnEnergyUp">Énergie +</button>
             </div>
-            <button type="button" class="btn-blue" id="btnSpeakHealthScore">Dire & Copier le niveau</button>
+            <button type="button" class="btn-blue" id="btnSpeakHealthScore">Dire &amp; Copier le niveau</button>
           </div>
           <div class="box-card">
             <h3 style="margin-top:0;">11. Message SMS Rapide à un Proche</h3>
@@ -1431,7 +1443,7 @@
             </div>
           </div>
           <div class="box-card">
-            <h3 style="margin-top:0;">13. Aide Transport & Accessibilité</h3>
+            <h3 style="margin-top:0;">13. Aide Transport &amp; Accessibilité</h3>
             <div class="row-flex" style="margin-bottom:0;">
               <button type="button" class="btn-soft transport-phrase" data-p="Merci de déployer la rampe d'accès s'il vous plaît.">Rampe d'accès</button>
               <button type="button" class="btn-soft transport-phrase" data-p="Où se trouve l'ascenseur ou le chemin accessible le plus proche ?">Ascenseur / Accès</button>
@@ -1452,7 +1464,7 @@
             <div id="contactsList"></div>
           </div>
           <div class="box-card">
-            <h3 style="margin-top:0;">15. Carnet de Repères & Codes</h3>
+            <h3 style="margin-top:0;">15. Carnet de Repères &amp; Codes</h3>
             <div class="row-flex">
               <label class="sr-only" for="clueTitle">Intitulé du repère</label>
               <input type="text" id="clueTitle" placeholder="Repère (ex. Digicode, Place parking)" />
@@ -1465,7 +1477,7 @@
         </div>
         <div class="grid-2">
           <div class="box-card">
-            <h3 style="margin-top:0;">16. Aide Budget & Dépenses du Jour</h3>
+            <h3 style="margin-top:0;">16. Aide Budget &amp; Dépenses du Jour</h3>
             <div class="row-flex">
               <label class="sr-only" for="budgetLabel">Libellé de dépense</label>
               <input type="text" id="budgetLabel" placeholder="Dépense (ex. Boulangerie, Bus)" />
@@ -1477,7 +1489,7 @@
             <div id="budgetList"></div>
           </div>
           <div class="box-card">
-            <h3 style="margin-top:0;">17. Menu & Repas de la Journée</h3>
+            <h3 style="margin-top:0;">17. Menu &amp; Repas de la Journée</h3>
             <div class="row-flex">
               <label class="sr-only" for="mealSlot">Moment du repas</label>
               <select class="std-select" id="mealSlot">
@@ -1495,7 +1507,7 @@
         </div>
         <div class="grid-2">
           <div class="box-card">
-            <h3 style="margin-top:0;">18. Météo & Tenue Adaptée</h3>
+            <h3 style="margin-top:0;">18. Météo &amp; Tenue Adaptée</h3>
             <div class="row-flex" style="margin-bottom:0;">
               <button type="button" class="btn-soft weather-tip" data-w="Soleil et chaleur : pensez à l'eau, chapeau ou lunettes et crème solaire.">Soleil / Chaleur</button>
               <button type="button" class="btn-soft weather-tip" data-w="Pluie ou humidité : pensez au parapluie ou imperméable et chaussures antidérapantes.">Pluie</button>
@@ -1503,7 +1515,7 @@
             </div>
           </div>
           <div class="box-card">
-            <h3 style="margin-top:0;">19. Anti-Stress & Ancrage (5-4-3-2-1)</h3>
+            <h3 style="margin-top:0;">19. Anti-Stress &amp; Ancrage (5-4-3-2-1)</h3>
             <p id="groundingText" style="font-weight:700;margin:0 0 10px;">5 choses à voir • 4 à toucher • 3 à entendre • 2 à sentir • 1 respiration lente.</p>
             <div class="row-flex" style="margin-bottom:0;">
               <button type="button" class="btn-green" id="btnGroundingNext">Étape suivante</button>
@@ -1528,11 +1540,11 @@
     <section class="module-panel" id="panel-places" aria-labelledby="placesHead">
       <div class="locked-gate-card" id="lock-places" style="display:none;">
         <h3 style="margin:0 0 8px;">Période d'essai de 7 jours terminée — Fonctionnalité verrouillée</h3>
-        <p style="margin:0 0 14px;">Activez l'abonnement à <strong>2,00 €/mois</strong> pour déverrouiller immédiatement GPS & Lieux PMR.</p>
+        <p style="margin:0 0 14px;">Activez l'abonnement à <strong>2,00 €/mois</strong> pour déverrouiller immédiatement GPS &amp; Lieux PMR.</p>
         <button type="button" class="btn-green btn-unlock-trigger">Déverrouiller immédiatement (2,00 €/mois)</button>
       </div>
       <div class="module-content-body">
-        <h2 class="panel-title" id="placesHead">Recherche GPS d'Endroits & Lieux Accessibles PMR</h2>
+        <h2 class="panel-title" id="placesHead">Recherche GPS d'Endroits &amp; Lieux Accessibles PMR</h2>
         <p class="panel-sub" id="placesLead">La recherche utilise votre position GPS pour trouver uniquement les lieux proches autour de vous.</p>
         <div class="row-flex">
           <button type="button" class="btn-blue" id="btnGpsHere">Ma position GPS</button>
@@ -1570,26 +1582,27 @@
       </div>
     </section>
 
-    <!-- MODULE 10: URGENCE ICE (TOUJOURS ACCESSIBLE EN CAS D'URGENCE) -->
+    <!-- MODULE 10: URGENCE ICE (UNIQUE ET TOUJOURS ACCESSIBLE) -->
     <section class="module-panel" id="panel-ice" aria-labelledby="iceTitle">
       <div class="ice-hero">
-        <span class="pill-tag tag-free" style="margin-bottom:8px;">100 % GRATUIT & TOUJOURS DISPONIBLE</span>
+        <span class="pill-tag tag-free" style="margin-bottom:8px;">100 % GRATUIT &amp; TOUJOURS DISPONIBLE</span>
         <h2 style="margin:0 0 6px;font-size:1.5em;" id="iceTitle">Urgence ICE (In Case of Emergency)</h2>
         <p style="margin:0 0 12px;" id="iceSub">Vos informations vitales et l'appel d'urgence restent accessibles même après la fin de l'essai.</p>
         <div class="row-flex" style="margin-bottom:0;">
-          <button type="button" class="btn-soft" style="background:#ffffff;color:var(--danger-dark);" id="btnIceSpeak">Alerte Vocale & Flash</button>
+          <button type="button" class="btn-soft" style="background:#ffffff;color:var(--danger-dark);" id="btnIceSpeak">Alerte Vocale &amp; Flash</button>
           <button type="button" class="btn-soft" style="background:#ffffff;color:var(--danger-dark);" id="btnCopyIce">Copier fiche ICE</button>
+          <button type="button" class="btn-soft" style="background:#ffffff;color:var(--danger-dark);" id="btnShowIceFull">Afficher en Plein Écran</button>
         </div>
       </div>
       <div class="row-flex">
         <label class="sr-only" for="iceName">Votre nom et prénom</label>
-        <input type="text" id="iceName" placeholder="Votre nom et prénom" />
+        <input type="text" id="iceName" autocomplete="name" placeholder="Votre nom et prénom" />
         <label class="sr-only" for="iceContact">Proche à prévenir</label>
         <input type="text" id="iceContact" placeholder="Proche à prévenir (ex. Samira — Sœur)" />
       </div>
       <div class="row-flex">
         <label class="sr-only" for="icePhone">Téléphone d'urgence</label>
-        <input type="tel" id="icePhone" placeholder="Téléphone d'urgence (ex. 0612345678)" />
+        <input type="tel" id="icePhone" autocomplete="tel" placeholder="Téléphone d'urgence (ex. 0612345678)" />
         <label class="sr-only" for="iceBlood">Groupe sanguin, allergies ou traitement</label>
         <input type="text" id="iceBlood" placeholder="Groupe sanguin / Allergies / Traitement" />
       </div>
@@ -1614,7 +1627,7 @@
     </div>
   </div>
 
-  <!-- MODALE D'ABONNEMENT 2,00 €/MOIS AVEC PLUSIEURS MODES DE PAIEMENT -->
+  <!-- MODALE D'ABONNEMENT 2,00 €/MOIS -->
   <div class="modal-overlay" id="subModal" role="dialog" aria-modal="true" aria-labelledby="subTitle">
     <div class="modal-box">
       <span class="pill-tag tag-ok">ESSAI GRATUIT 7 JOURS • PUIS 2,00 €/MOIS</span>
@@ -1623,7 +1636,7 @@
       <ul style="margin:0 0 14px;padding-inline-start:20px;font-size:0.94em;">
         <li>Essai gratuit de 7 jours avec accès complet, puis <strong>2,00 €/mois</strong></li>
         <li>Déverrouillage instantané de toutes les fonctionnalités dès validation du paiement</li>
-        <li>Application téléchargeable (fichier HTML autonome & PWA)</li>
+        <li>Application téléchargeable (fichier HTML autonome &amp; PWA)</li>
       </ul>
 
       <div style="font-weight:800;margin-bottom:6px;">Choisissez votre mode de paiement (2,00 € / mois) :</div>
@@ -1677,7 +1690,7 @@
       <div id="payErrorMsg" role="alert" style="color:var(--danger-dark);font-weight:700;font-size:0.9em;margin-bottom:10px;min-height:20px;"></div>
 
       <div class="row-flex" style="margin-bottom:0;">
-        <button type="button" class="btn-green" id="btnActivateSub">Payer 2,00 € & Déverrouiller</button>
+        <button type="button" class="btn-green" id="btnActivateSub">Payer 2,00 € &amp; Déverrouiller</button>
         <button type="button" class="btn-soft" id="btnCloseSub">Fermer</button>
       </div>
     </div>
@@ -1835,6 +1848,24 @@
         safeSet('hv_trial_start_v2', initTrialStart);
       }
 
+      // Migration d'une éventuelle ancienne fiche ICE dupliquée vers hv5_ice
+      let storedIce = safeGet('hv5_ice', null);
+      if (!storedIce) {
+        const legacyIce = safeGet('handivie_ice_profile_v1', null);
+        if (legacyIce && (legacyIce.name || legacyIce.contact || legacyIce.phone || legacyIce.medical || legacyIce.notes)) {
+          storedIce = {
+            name: legacyIce.name || '',
+            contact: legacyIce.contact || '',
+            phone: legacyIce.phone || '114',
+            blood: legacyIce.medical || '',
+            needs: legacyIce.notes || ''
+          };
+          safeSet('hv5_ice', storedIce);
+        } else {
+          storedIce = { name: '', contact: '', phone: '114', blood: '', needs: '' };
+        }
+      }
+
       const store = {
         lang: 'fr',
         fontSize: safeGet('hv_font_size', 18),
@@ -1843,7 +1874,7 @@
         shop: safeGet('hv5_shop', ['Clés & Téléphone', 'Eau']),
         meds: safeGet('hv5_meds', [{ time: '08:30', name: 'Traitement du matin', takenAt: '' }]),
         places: safeGet('hv5_places', [{ name: 'Mairie & Accueil', note: 'Rampe douce + toilettes PMR' }]),
-        ice: safeGet('hv5_ice', { name: '', contact: '', phone: '114', blood: '', needs: '' }),
+        ice: storedIce,
         subscribed: safeGet('hv5_sub_2eur', false) === true,
         paymentMethod: safeGet('hv5_pay_method', 'card'),
         trialStartMs: initTrialStart,
@@ -2071,7 +2102,7 @@
         try {
           const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
           const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
-          const url = URL.createObjectURL(urlOrBlob(blob));
+          const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
           a.download = 'HandiVie-Plus.html';
@@ -2084,7 +2115,6 @@
           showToast('Utilisez Enregistrer sous dans votre navigateur');
         }
       });
-      function urlOrBlob(blob) { return URL.createObjectURL(blob); }
 
       function renderCaa() {
         const wrap = document.getElementById('caaContainer');
@@ -2188,7 +2218,7 @@
         const tabIds = ['navSpeak', 'navPriority', 'navHealth', 'navFalc', 'navCalm', 'navGames', 'navSport', 'navAids20', 'navPlaces', 'navIce'];
         tabIds.forEach(function (id, i) {
           const el = document.getElementById(id);
-          if (el) el.innerHTML = '<span>' + l.nav[i] + '</span>';
+          if (el) el.innerHTML = '<span>' + escapeHtml(l.nav[i]) + '</span>';
         });
         document.getElementById('phraseDisplay').textContent = l.defaultMsg;
         renderCaa();
@@ -3187,6 +3217,10 @@
       document.getElementById('btnTopIce').addEventListener('click', function () { openTab('ice', true); });
       document.getElementById('btnIceSpeak').addEventListener('click', function () { flashScreen(); speak(LANGS[store.lang].iceVoice); });
       document.getElementById('btnCopyIce').addEventListener('click', function () { copyText(buildIceSummary(), 'Fiche ICE copiée'); });
+      document.getElementById('btnShowIceFull').addEventListener('click', function () {
+        document.getElementById('fullModalContent').textContent = 'URGENCE ICE — ' + buildIceSummary();
+        document.getElementById('fullModal').classList.add('open');
+      });
       document.getElementById('btnSaveIce').addEventListener('click', function () {
         store.ice = {
           name: document.getElementById('iceName').value.trim(),
@@ -3301,7 +3335,7 @@
       document.getElementById('iceNeeds').value = store.ice.needs || '';
       document.getElementById('journalInput').value = store.journal || '';
 
-      /* === LOGIQUE DU MODULE SPORT : SAUVEGARDE AUTO DU JOUR SUIVANT + REPOS SAUF DERNIER === */
+      /* === LOGIQUE DU MODULE SPORT === */
       const SPORT_CHALLENGES = [30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330, 365];
       const INTER_EXERCISE_REST_SEC = 15;
       const SET_REST_SEC = 10;
@@ -4116,425 +4150,5 @@
       runSafely('coachAnim', startCoachAnimation);
     })();
   </script>
-</body><!-- Barre fixe Urgence ICE -->
-<div id="ice-sticky-bar" role="region" aria-label="Accès rapide Urgence ICE">
-  <button
-    type="button"
-    id="ice-open-btn"
-    class="ice-trigger-btn"
-    aria-haspopup="dialog"
-    aria-controls="ice-fullscreen-modal"
-  >
-    <span aria-hidden="true">🚨</span>
-    <span>Urgence ICE</span>
-  </button>
-
-  <a href="tel:114" class="ice-quick-num" aria-label="Appeler le 114 urgence sourds et malentendants">114</a>
-  <a href="tel:15" class="ice-quick-num" aria-label="Appeler le 15 SAMU">15</a>
-  <a href="tel:112" class="ice-quick-num" aria-label="Appeler le 112 numéro d'urgence européen">112</a>
-</div>
-
-<!-- Fiche Urgence ICE plein écran -->
-<div
-  id="ice-fullscreen-modal"
-  class="ice-modal"
-  role="dialog"
-  aria-modal="true"
-  aria-labelledby="ice-modal-title"
-  hidden
->
-  <div class="ice-modal-header">
-    <h2 id="ice-modal-title">🚨 Fiche Urgence ICE</h2>
-    <button type="button" id="ice-close-btn" class="ice-close-btn" aria-label="Fermer la fiche Urgence ICE">
-      ✕ Fermer
-    </button>
-  </div>
-
-  <div class="ice-modal-body">
-    <div id="ice-card-display" class="ice-card-box">
-      <p class="ice-label">Identité</p>
-      <p id="ice-out-name" class="ice-value">Non renseigné</p>
-
-      <p class="ice-label">Contact d'urgence</p>
-      <p id="ice-out-contact" class="ice-value">Non renseigné</p>
-      <a id="ice-call-link" href="tel:" class="ice-action-btn ice-call-btn">
-        📞 Appeler le proche ICE
-      </a>
-
-      <p class="ice-label">Groupe sanguin, allergies, traitements</p>
-      <p id="ice-out-medical" class="ice-value-sm">Aucune information enregistrée</p>
-
-      <p class="ice-label">Consignes aux secours / accessibilité</p>
-      <p id="ice-out-notes" class="ice-value-sm">Aucune consigne enregistrée</p>
-
-      <div class="ice-actions-row">
-        <button type="button" id="ice-speak-btn" class="ice-action-btn ice-secondary-btn">
-          🔊 Lire à voix haute
-        </button>
-        <button type="button" id="ice-toggle-edit-btn" class="ice-action-btn ice-secondary-btn">
-          ✏️ Modifier la fiche
-        </button>
-      </div>
-    </div>
-
-    <form id="ice-edit-form" class="ice-form-box" hidden>
-      <h3>Modifier ma fiche ICE</h3>
-
-      <label for="ice-in-name">Nom et prénom</label>
-      <input id="ice-in-name" type="text" autocomplete="name" placeholder="Ex. Camille Dupont">
-
-      <label for="ice-in-contact">Nom du proche à prévenir</label>
-      <input id="ice-in-contact" type="text" placeholder="Ex. Marc Dupont (conjoint)">
-
-      <label for="ice-in-phone">Téléphone d'urgence</label>
-      <input id="ice-in-phone" type="tel" autocomplete="tel" placeholder="Ex. 0612345678">
-
-      <label for="ice-in-medical">Groupe sanguin, allergies ou traitement</label>
-      <textarea id="ice-in-medical" rows="3" placeholder="Ex. O+, allergie pénicilline, traitement..."></textarea>
-
-      <label for="ice-in-notes">Consignes aux secours / communication</label>
-      <textarea id="ice-in-notes" rows="3" placeholder="Ex. Parler lentement, aide auditive à gauche..."></textarea>
-
-      <div class="ice-actions-row">
-        <button type="submit" class="ice-action-btn ice-call-btn">💾 Enregistrer</button>
-        <button type="button" id="ice-cancel-edit-btn" class="ice-action-btn ice-secondary-btn">Annuler</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<style>
-  #ice-sticky-bar {
-    position: sticky;
-    top: 0;
-    z-index: 9999;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 12px;
-    background: #111827;
-    color: #ffffff;
-    border-bottom: 3px solid #b71c1c;
-    box-sizing: border-box;
-  }
-
-  .ice-trigger-btn {
-    flex: 1;
-    min-height: 48px;
-    padding: 10px 14px;
-    background: #b71c1c;
-    color: #ffffff;
-    border: 2px solid #ffffff;
-    border-radius: 8px;
-    font-size: 1.05rem;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    cursor: pointer;
-  }
-
-  .ice-trigger-btn:hover,
-  .ice-trigger-btn:focus-visible {
-    background: #8e0000;
-    outline: 3px solid #ffd54f;
-    outline-offset: 2px;
-  }
-
-  .ice-quick-num {
-    min-width: 48px;
-    min-height: 48px;
-    padding: 0 10px;
-    background: #1f2937;
-    color: #ffffff;
-    border: 1px solid #9ca3af;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .ice-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 10000;
-    background: #ffffff;
-    color: #111827;
-    display: flex;
-    flex-direction: column;
-    overflow-y: auto;
-    box-sizing: border-box;
-  }
-
-  .ice-modal[hidden] {
-    display: none;
-  }
-
-  .ice-modal-header {
-    position: sticky;
-    top: 0;
-    background: #b71c1c;
-    color: #ffffff;
-    padding: 14px 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-
-  .ice-modal-header h2 {
-    margin: 0;
-    font-size: 1.35rem;
-  }
-
-  .ice-close-btn {
-    min-height: 48px;
-    padding: 10px 16px;
-    background: #ffffff;
-    color: #b71c1c;
-    border: none;
-    border-radius: 8px;
-    font-size: 1rem;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .ice-modal-body {
-    padding: 16px;
-    max-width: 720px;
-    width: 100%;
-    margin: 0 auto;
-    box-sizing: border-box;
-  }
-
-  .ice-card-box,
-  .ice-form-box {
-    background: #f9fafb;
-    border: 2px solid #d1d5db;
-    border-radius: 12px;
-    padding: 16px;
-  }
-
-  .ice-label {
-    margin: 14px 0 4px;
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: #4b5563;
-    text-transform: uppercase;
-  }
-
-  .ice-label:first-child {
-    margin-top: 0;
-  }
-
-  .ice-value {
-    margin: 0;
-    font-size: 1.4rem;
-    font-weight: 700;
-    color: #111827;
-  }
-
-  .ice-value-sm {
-    margin: 0;
-    font-size: 1.1rem;
-    line-height: 1.5;
-    color: #111827;
-    white-space: pre-line;
-  }
-
-  .ice-actions-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 18px;
-  }
-
-  .ice-action-btn {
-    flex: 1 1 180px;
-    min-height: 50px;
-    padding: 12px 16px;
-    border-radius: 8px;
-    font-size: 1rem;
-    font-weight: 700;
-    cursor: pointer;
-    text-align: center;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-  }
-
-  .ice-call-btn {
-    background: #1b5e20;
-    color: #ffffff;
-    border: none;
-  }
-
-  .ice-secondary-btn {
-    background: #ffffff;
-    color: #111827;
-    border: 2px solid #111827;
-  }
-
-  .ice-form-box label {
-    display: block;
-    margin: 12px 0 6px;
-    font-weight: 700;
-  }
-
-  .ice-form-box input,
-  .ice-form-box textarea {
-    width: 100%;
-    padding: 12px;
-    font-size: 1rem;
-    border: 2px solid #6b7280;
-    border-radius: 8px;
-    background: #ffffff;
-    color: #111827;
-    box-sizing: border-box;
-  }
-</style>
-
-<script>
-  (function () {
-    const STORAGE_KEY = "handivie_ice_profile_v1";
-
-    const openBtn = document.getElementById("ice-open-btn");
-    const closeBtn = document.getElementById("ice-close-btn");
-    const modal = document.getElementById("ice-fullscreen-modal");
-    const cardDisplay = document.getElementById("ice-card-display");
-    const editForm = document.getElementById("ice-edit-form");
-    const toggleEditBtn = document.getElementById("ice-toggle-edit-btn");
-    const cancelEditBtn = document.getElementById("ice-cancel-edit-btn");
-    const speakBtn = document.getElementById("ice-speak-btn");
-
-    const outName = document.getElementById("ice-out-name");
-    const outContact = document.getElementById("ice-out-contact");
-    const callLink = document.getElementById("ice-call-link");
-    const outMedical = document.getElementById("ice-out-medical");
-    const outNotes = document.getElementById("ice-out-notes");
-
-    const inName = document.getElementById("ice-in-name");
-    const inContact = document.getElementById("ice-in-contact");
-    const inPhone = document.getElementById("ice-in-phone");
-    const inMedical = document.getElementById("ice-in-medical");
-    const inNotes = document.getElementById("ice-in-notes");
-
-    function loadProfile() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
-      } catch (e) {
-        return {};
-      }
-    }
-
-    function saveProfile(data) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-      } catch (e) {}
-    }
-
-    function renderProfile() {
-      const p = loadProfile();
-      outName.textContent = p.name || "Non renseigné";
-      outContact.textContent = p.contact || p.phone || "Non renseigné";
-      outMedical.textContent = p.medical || "Aucune information enregistrée";
-      outNotes.textContent = p.notes || "Aucune consigne enregistrée";
-
-      const cleanPhone = (p.phone || "").replace(/[^\d+]/g, "");
-      if (cleanPhone) {
-        callLink.href = "tel:" + cleanPhone;
-        callLink.textContent = "📞 Appeler " + (p.contact || cleanPhone);
-        callLink.style.pointerEvents = "auto";
-        callLink.style.opacity = "1";
-      } else {
-        callLink.href = "#";
-        callLink.textContent = "📞 Aucun numéro ICE enregistré";
-        callLink.style.pointerEvents = "none";
-        callLink.style.opacity = "0.55";
-      }
-    }
-
-    function openModal() {
-      renderProfile();
-      editForm.hidden = true;
-      cardDisplay.hidden = false;
-      modal.hidden = false;
-      closeBtn.focus();
-    }
-
-    function closeModal() {
-      modal.hidden = true;
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
-      openBtn.focus();
-    }
-
-    openBtn.addEventListener("click", openModal);
-    closeBtn.addEventListener("click", closeModal);
-
-    toggleEditBtn.addEventListener("click", function () {
-      const p = loadProfile();
-      inName.value = p.name || "";
-      inContact.value = p.contact || "";
-      inPhone.value = p.phone || "";
-      inMedical.value = p.medical || "";
-      inNotes.value = p.notes || "";
-      cardDisplay.hidden = true;
-      editForm.hidden = false;
-      inName.focus();
-    });
-
-    cancelEditBtn.addEventListener("click", function () {
-      editForm.hidden = true;
-      cardDisplay.hidden = false;
-    });
-
-    editForm.addEventListener("submit", function (event) {
-      event.preventDefault();
-      saveProfile({
-        name: inName.value.trim(),
-        contact: inContact.value.trim(),
-        phone: inPhone.value.trim(),
-        medical: inMedical.value.trim(),
-        notes: inNotes.value.trim()
-      });
-      renderProfile();
-      editForm.hidden = true;
-      cardDisplay.hidden = false;
-    });
-
-    speakBtn.addEventListener("click", function () {
-      if (!("speechSynthesis" in window)) return;
-      const p = loadProfile();
-      const text = [
-        "Fiche urgence I C E.",
-        p.name ? "Personne concernée : " + p.name : "",
-        p.contact ? "Contact d'urgence : " + p.contact : "",
-        p.medical ? "Informations médicales : " + p.medical : "",
-        p.notes ? "Consignes : " + p.notes : ""
-      ].filter(Boolean).join(". ");
-
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text || "Aucune fiche urgence enregistrée.");
-      utterance.lang = "fr-FR";
-      utterance.rate = 0.92;
-      window.speechSynthesis.speak(utterance);
-    });
-
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && !modal.hidden) {
-        closeModal();
-      }
-    });
-
-    renderProfile();
-  })();
-</script>
+</body>
 </html>
-
